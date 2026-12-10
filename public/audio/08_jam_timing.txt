@@ -1,0 +1,29 @@
+JAM TANGAN YANG MATI (08_jam) — voice mix timing
+Mix: public/audio/08_jam_voice.mp3 — 60.00 dtk, 44.1kHz stereo, voice-only
+Total ucapan 56.66 dtk + 12 jeda x 0.15 dtk = 58.46 dtk (VO8 berakhir 58.46, sisa 1.54 dtk hening di s10 untuk CTA + SFX "tik... tok...")
+Jeda antar klip: 0.15 dtk. Silencedetect (-40dB): 12/12 jeda bersih, tanpa tabrakan.
+
+Klip                Voice              Speed  Durasi   Start    End
+08_vo1_s1.mp3      Miles (avocado_v2)   140    4.42   0.00   4.42
+08_tio_s2.mp3      qvd_00173            130    3.62   4.57   8.18
+08_vo2_s2.mp3      Miles                140    4.25   8.33   12.58
+08_vo3_s3.mp3      Miles                130    3.71   12.73  16.44
+08_vo4_s4.mp3      Miles                140    5.59   16.59  22.18
+08_vo5_s5.mp3      Miles                130    4.17   22.33  26.50
+08_harun_s6.mp3    Heartfelt Boot       140    6.39   26.65  33.04
+08_vo6_s6.mp3      Miles                130    3.59   33.19  36.77
+08_vo7_s7.mp3      Miles                130    3.03   36.92  39.95
+08_widya_s7.mp3    Aria (MAI_01)        130    4.02   40.10  44.12
+08_ningsih_s8a.mp3 Aria                 125    3.60   44.27  47.87
+08_ningsih_s8b.mp3 Aria                 140    5.59   48.02  53.61
+08_vo8_s9.mp3      Miles                140    4.70   53.76  58.46
+
+Catatan speed: baseline total 63.90 dtk (melebihi 60 dtk). Semua klip dipercepat +10;
+tiga klip terpanjang dipercepat +20 (vo4 120->140, harun 120->140, ningsih_s8b 120->140)
+-> total 56.66 dtk. VO Raka dewasa tetap Miles (suara no. 2, WAJIB).
+Adegan nominal bergeser mengikuti audio (VO mengalir melewati cut, pola kursi);
+dialog Tio/Harun/Widya/Ningsih berurutan tanpa tumpang tindih.
+s10 (58.46-60): CTA teks saja, VO8 berakhir 58.46 — 1.54 dtk hening untuk SFX "tik... tok...".
+Raka kecil TIDAK ada dialog yang diucapkan (hanya bersenandung "Nina Bobo" — visual saja).
+Tanda "..." (elipsis) dihapus dari teks TTS (menimbulkan jeda panjang di TTS);
+jedanya digantikan jeda antar-klip 0.15 dtk. Kata-kata di WORDS timeline tetap verbatim naskah.

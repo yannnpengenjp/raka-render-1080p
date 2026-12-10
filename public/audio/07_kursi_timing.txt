@@ -1,0 +1,25 @@
+KURSI NOMOR 13 (07_kursi) — voice mix timing
+Mix: public/audio/07_kursi_voice.mp3 — 60.00 dtk, 44.1kHz stereo, voice-only
+Total ucapan 57.91 dtk + 12 jeda x 0.15 dtk = 59.71 dtk (VO6 berakhir 59.71, sisa 0.29 dtk hening)
+Jeda antar klip: 0.15 dtk. Silencedetect (-40dB): 12/12 jeda bersih, tanpa tabrakan.
+
+Klip                Voice              Speed  Durasi   Start    End
+07_vo1_s1.mp3      Miles (avocado_v2)   130    5.34   0.00   5.34
+07_ibu_s2.mp3      Aria (MAI_01)        115    2.66   5.49   8.15
+07_vo2_s2.mp3      Miles                130    4.79   8.30  13.08
+07_dodi_s3.mp3     qvd_00173            120    5.15  13.23  18.38
+07_vo3_s4.mp3      Miles                120    3.92  18.53  22.45
+07_vo4_s5.mp3      Miles                120    4.85  22.60  27.45
+07_vo5_s6.mp3      Miles                120    2.78  27.60  30.38
+07_lastri_s7a.mp3  Aria                 115    4.15  30.53  34.68
+07_lastri_s7b.mp3  Aria                 125    4.40  34.83  39.23
+07_lastri_s8a.mp3  Aria                 120    6.02  39.38  45.40
+07_lastri_s8b.mp3  Aria                 110    1.65  45.55  47.20
+07_lastri_s8c.mp3  Aria                 110    3.21  47.35  50.56
+07_vo6_s9.mp3      Miles                130    9.00  50.71  59.71
+
+Catatan speed: baseline total 60.76 dtk (melebihi 60 dtk). 6 klip terpanjang
+dipercepat +10 (vo1, vo2, vo6, dodi, s7b, s8a) -> total 57.91 dtk.
+Adegan nominal bergeser mengikuti audio (VO mengalir melewati cut, pola
+episode sebelumnya); dialog Ibu/Dodi/Lastri berurutan tanpa tumpang tindih.
+s10 (56-60): CTA teks saja, VO6 mengalir sampai 59.71.

@@ -1,0 +1,31 @@
+PENCURI ROTI (11_roti) — voice mix timing
+Mix: public/audio/11_roti_voice.mp3 — 60.00 dtk, 44.1kHz stereo, voice-only
+Total ucapan 55.95 dtk + 17 jeda x 0.15 dtk = 58.50 dtk (VO9 berakhir 58.50, sisa 1.50 dtk hening di s10 untuk CTA + SFX "ting" terakhir)
+Jeda antar klip: 0.15 dtk.
+
+Klip                 Voice              Spd   Start    End
+11_vo1_s1.mp3        Miles (avocado_v2) 145    0.00   4.79
+11_raka_s2.mp3       Miles              145    4.94   6.14
+11_tole_s2.mp3       qvd_00173          145    6.29   7.33
+11_vo2_s2.mp3        Miles              145    7.48   9.90
+11_sinta_s3.mp3      Aria               145   10.05  11.64
+11_raka_s3.mp3       Miles              145   11.79  12.25
+11_vo3_s3.mp3        Miles              145   12.40  15.67
+11_vo4_s4.mp3        Miles              145   15.82  20.80
+11_raka_s5.mp3       Miles              140   20.95  23.25
+11_vo5_s5.mp3        Miles              145   23.40  25.93
+11_harun_s6.mp3      Heartfelt Boot     145   26.08  28.25
+11_vo6_s6.mp3        Miles              145   28.40  32.25
+11_vo7_s7.mp3        Miles              145   32.40  38.05
+11_vo8_s8.mp3        Miles              145   38.20  42.33
+11_vo8b_s8.mp3       Miles              140   42.48  48.98
+11_tole_s9.mp3       qvd_00173          145   49.13  51.41
+11_harun_s9.mp3      Heartfelt Boot     145   51.56  53.70
+11_vo9_s9.mp3        Miles              145   53.85  58.50
+
+Catatan speed: baseline speed 145; Raka s5 (marah) + VO8b (tulisan buku) 140.
+VO Raka dewasa tetap Miles (suara no. 2, WAJIB). Raka kecil + Tole = qvd_00173 (suara anak).
+Sinta = Aria. Pak Harun = Heartfelt Boot ID LENGKAP avocado_v2:vd2_r82_rep5k_0294_v068_28k_g5k.
+Tanda "..." (elipsis) dihapus dari teks TTS (menimbulkan jeda panjang di TTS);
+jedanya digantikan jeda antar-klip 0.15 dtk. Kata-kata di WORDS timeline tetap verbatim naskah.
+VO6 mengalir s6a -> s6b (flashback sepia); VO9 mengalir s9 -> s10 (CTA).

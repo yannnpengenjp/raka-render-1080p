@@ -1,0 +1,100 @@
+# Render video Raka (1080p) di GitHub Actions — gratis.
+# Cara pakai: repo ini = isi folder kit-raka di root (package.json di root).
+# Jalankan manual: Actions tab → "Render Raka 1080p" → Run workflow → pilih video-id.
+# Satu video per run; 5 video bisa di-dispatch paralel (runner gratis: maks 20 job bersamaan).
+# Repo PUBLIK = runner standar gratis tanpa batas menit.
+# Repo PRIVAT (akun gratis) = jatah $12/bulan ≈ 2.000 menit Linux 2-core.
+# Per job maks 6 jam (timeout-minutes di bawah diset 330 menit).
+# Render = CPU (Chromium headless, tanpa GPU) — sama kayak fallback Kaggle/Oracle.
+name: Render Raka 1080p
+
+on:
+  workflow_dispatch:
+    inputs:
+      video:
+        description: "Video ID (folder src/videos/<id>)"
+        required: true
+        type: choice
+        options:
+          - 11_roti
+          - 07_kursi
+          - 08_jam
+          - 09_pemenang
+          - 10_pesan
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      VIDEO: ${{ inputs.video }}
+      REMOTION_LOOK: lite
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install ffmpeg + library Chrome
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64 libpango-1.0-0 libcairo2 libatspi2.0-0 || true
+          ffmpeg -version | head -1
+          node --version && npm --version
+
+      - name: Pre-flight (folder video + audio final)
+        run: |
+          test -d "src/videos/$VIDEO" || { echo "folder src/videos/$VIDEO tidak ada"; exit 1; }
+          test -f "public/audio/${VIDEO}_final_audio.wav" || { echo "audio ${VIDEO}_final_audio.wav tidak ada"; exit 1; }
+          echo "pre-flight OK: $VIDEO"
+
+      - name: npm ci + browser Remotion
+        run: |
+          npm ci --no-audit --no-fund
+          npx remotion browser ensure
+          npx remotion versions || true
+
+      - name: Render 1080p (chunk 6x300, resume)
+        run: |
+          set -e
+          mkdir -p output tmp
+          CONCURRENCY=2
+          FINAL="output/${VIDEO}_final.mp4"
+          if [ -s "$FINAL" ]; then echo "final sudah ada, skip render"; exit 0; fi
+          AUDIO="public/audio/${VIDEO}_final_audio.wav"
+          VDIR="output/$VIDEO"
+          mkdir -p "$VDIR"
+          T0=$SECONDS
+          for i in 0 1 2 3 4 5; do
+            A=$((i * 300))
+            B=$(( (i + 1) * 300 - 1 ))
+            CHUNK="$VDIR/chunk-$((i + 1)).mp4"
+            if [ -s "$CHUNK" ]; then echo "chunk $((i+1)) ($A-$B) sudah ada, skip"; continue; fi
+            BASE="npx remotion render src/index.ts Preview \"$CHUNK\" --codec h264 --concurrency=$CONCURRENCY --frames=\"$A-$B\" --muted --scale=2 --timeout=120000"
+            echo "chunk $((i+1)) ($A-$B)..."
+            if ! TMPDIR="$PWD/tmp" timeout 3600 bash -c "$BASE --gl=angle"; then
+              echo "--gl=angle gagal, coba tanpa flag GPU..."
+              TMPDIR="$PWD/tmp" timeout 3600 bash -c "$BASE" || { echo "GAGAL chunk $((i+1))"; exit 1; }
+            fi
+            [ -s "$CHUNK" ] || { echo "GAGAL chunk $((i+1)): file kosong"; exit 1; }
+            echo "chunk $((i+1)) OK ($((SECONDS - T0))s)"
+          done
+          SILENT="output/${VIDEO}_silent.mp4"
+          : > "$VDIR/concat.txt"
+          for j in 1 2 3 4 5 6; do echo "file '$VDIR/chunk-$j.mp4'" >> "$VDIR/concat.txt"; done
+          ffmpeg -y -f concat -safe 0 -i "$VDIR/concat.txt" -c copy "$SILENT" \
+            || ffmpeg -y -f concat -safe 0 -i "$VDIR/concat.txt" -c:v libx264 -crf 18 -preset veryfast "$SILENT"
+          ffmpeg -y -i "$SILENT" -i "$AUDIO" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest "$FINAL"
+          ls -la "$FINAL"
+          ffprobe -v error -show_entries format=duration,size -of csv=p=0 "$FINAL"
+          echo "total waktu: $((SECONDS - T0)) detik"
+
+      - name: Upload hasil
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.video }}-final-1080p
+          path: output/${{ inputs.video }}_final.mp4
+          retention-days: 30

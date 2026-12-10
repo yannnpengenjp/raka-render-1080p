@@ -1,0 +1,32 @@
+PESAN DARI NOMOR ASING (10_pesan) — voice mix timing
+Mix: public/audio/10_pesan_voice.mp3 — 60.00 dtk, 44.1kHz stereo, voice-only
+Total ucapan 55.86 dtk + 16 jeda x 0.15 dtk = 58.26 dtk (VO8 berakhir 58.26, sisa 1.74 dtk hening di s10 untuk CTA + SFX "ting" terakhir)
+Jeda antar klip: 0.15 dtk.
+
+Klip                 Voice              Spd   Start    End
+10_vo1_s1.mp3        Miles (avocado_v2) 145    0.00   3.33
+10_raka8_s2.mp3      qvd_00173          145    3.48   4.87
+10_vo2_s2.mp3        Miles              145    5.02   8.08
+10_raka_s3.mp3       Miles              145    8.23   9.43
+10_vo3_s3.mp3        Miles              145    9.58  16.33
+10_nadia_s4.mp3      Aria               145   16.48  18.40
+10_vo4_s4.mp3        Miles              145   18.55  20.11
+10_nadia_s5.mp3      Aria               145   20.26  22.62
+10_vo5_s5.mp3        Miles              145   22.77  25.49
+10_udin_s6.mp3       Heartfelt Boot     145   25.64  28.56
+10_udin_s7.mp3       Heartfelt Boot     130   28.71  38.17
+10_raka_s8.mp3       Miles              140   38.32  39.91
+10_udin_s8.mp3       Heartfelt Boot     145   40.06  45.51
+10_vo6_s8.mp3        Miles              145   45.66  48.52
+10_ayah_s9.mp3       Heartfelt Boot     145   48.67  51.61
+10_vo7_s9.mp3        Miles              145   51.76  54.76
+10_vo8_s10.mp3       Miles              145   54.91  58.26
+
+Catatan speed: baseline speed 145; klip terpanjang (udin_s7, 27 kata) diperlambat ke 130;
+Raka s8 (serak) 140. VO Raka dewasa tetap Miles (suara no. 2, WAJIB).
+Pak Udin + Ayah sama-sama Heartfelt Boot (tidak pernah satu adegan).
+Nadia = Aria. Raka kecil (flashback s2) = qvd_00173 (suara anak).
+Tanda "..." (elipsis) dihapus dari teks TTS (menimbulkan jeda panjang di TTS);
+jedanya digantikan jeda antar-klip 0.15 dtk. Kata-kata di WORDS timeline tetap verbatim naskah.
+Pesan HP di layar ("Sudah makan?", "Orang yang ingin kamu sehat", "Jangan lupa minum juga",
+"Lampumu masih nyala. Sudah makan?") TIDAK disuarakan — hanya teks layar, supaya pengirim tetap misterius.
