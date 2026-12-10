@@ -1,0 +1,24 @@
+SEDANG MENGETIK... (17_mengetik) — voice mix timing
+Mix: public/audio/17_mengetik_voice.mp3 — 60.00 dtk, 44.1kHz stereo, voice-only
+Total ucapan 57.20 dtk + 11 jeda x 0.15 dtk = 58.85 dtk (klip terakhir berakhir 58.85, sisa 1.15 dtk hening di s10 untuk CTA + SFX pesan masuk)
+Jeda antar klip: 0.15 dtk.
+
+Klip                 Voice              Spd   Start    End
+17_vo1_s1.mp3        Miles              120    0.00   6.38
+17_vo2_s2.mp3        Miles              120    6.53  12.01
+17_dimas_s3.mp3      qvd_00173          115   12.16  16.67
+17_vo3_s4.mp3        Miles              110   16.82  21.19
+17_senja_s5.mp3      MAI_03             115   21.34  24.00
+17_vo4_s5.mp3        Miles              110   24.15  29.37
+17_nadia_s6.mp3      MAI_03             115   29.52  34.23
+17_vo5_s6.mp3        Miles              110   34.38  39.52
+17_nadia_s7.mp3      MAI_03             115   39.67  42.29
+17_nadia_s8.mp3      MAI_03             110   42.44  48.06
+17_vo6_s8.mp3        Miles              120   48.21  53.49
+17_vo7_s9.mp3        Miles              120   53.64  58.85
+
+Catatan speed: VO Miles 110-120 (Miles cepat — 135 hanya 48,24 dtk); Dimas/Nadia 115; Nadia s8 110.
+VO Raka dewasa = Miles WAJIB. Dimas = qvd_00173. Nadia remaja + dewasa + Kak Senja = MAI_03 (satu identitas).
+Tanda "..." (elipsis) dihapus dari teks TTS. Kata-kata di WORDS timeline tetap verbatim naskah.
+s7 tanpa klip baru? TIDAK — Nadia s7 ada (kalimat yang sama, lancar). s10 tanpa dialog (visual + CTA).
+VO6 mengalir s8 -> s9? TIDAK — VO6 berakhir di s8, VO7 di s9. Flashback s8b di atas Nadia s8 + VO6.

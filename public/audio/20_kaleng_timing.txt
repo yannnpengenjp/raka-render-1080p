@@ -1,0 +1,30 @@
+KALENG GOCENG DIMAS (20_kaleng) — voice mix timing
+Mix: public/audio/20_kaleng_voice.mp3 — 60.00 dtk, 44.1kHz stereo, voice-only
+Total ucapan 55.95 dtk + 16 jeda x 0.15 dtk = 58.35 dtk (VO terakhir berakhir 58.35, sisa 1.65 dtk hening di s10 untuk CTA + SFX "cring" terakhir)
+Jeda antar klip: 0.15 dtk.
+
+Klip                 Voice              Spd   Start    End
+20_vo1_s1.mp3        qvd_00173 (VO remaja) 130    0.00   5.25
+20_ibu_s2.mp3        Aria               145    5.40   6.35
+20_dimas_s2.mp3      qvd_00173          145    6.50   9.44
+20_vo2_s2.mp3        qvd_00173 (VO remaja) 130    9.59  13.43
+20_vo3_s3.mp3        qvd_00173 (VO remaja) 130   13.58  16.73
+20_dimas_s4.mp3      qvd_00173          145   16.88  18.17
+20_vo4_s4.mp3        qvd_00173 (VO remaja) 130   18.32  21.90
+20_seno_s5.mp3       Heartfelt Boot     145   22.05  25.13
+20_vo5_s5.mp3        qvd_00173 (VO remaja) 130   25.28  28.65
+20_raka_s5.mp3       qvd_00173          145   28.80  30.97
+20_vo6_s6.mp3        qvd_00173 (VO remaja) 130   31.12  33.54
+20_dimas_s7.mp3      qvd_00173          145   33.69  38.31
+20_ibu_s8.mp3        Aria               140   38.46  44.65
+20_dimas_s8.mp3      qvd_00173          140   44.80  48.02
+20_vo8_s8.mp3        qvd_00173 (VO remaja) 130   48.17  55.20
+20_dimas_s9.mp3      qvd_00173          145   55.35  56.58
+20_raka_s9.mp3       qvd_00173          145   56.73  58.35
+
+Catatan speed: VO Raka REMAJA (qvd_00173) 130; dialog 145, Ibu s8 + Dimas s8 140.
+Narator episode ini Raka REMAJA (naskah) — jadi VO pakai qvd_00173, BUKAN Miles.
+Ibu = Aria (surat s8 dibacakan suara Ibu). Pak Guru Seno = Heartfelt Boot ID LENGKAP avocado_v2:vd2_r82_rep5k_0294_v068_28k_g5k.
+Tanda "..." (elipsis) dihapus dari teks TTS (menimbulkan jeda panjang di TTS);
+jedanya digantikan jeda antar-klip 0.15 dtk. Kata-kata di WORDS timeline tetap verbatim naskah.
+VO8 mengalir di s8 (surat + kilas balik sepia); Raka s9 menutup di s9, s10 CTA teks saja.

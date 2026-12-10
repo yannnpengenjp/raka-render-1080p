@@ -1,0 +1,29 @@
+JAWABAN YANG SAMA (19_jawaban) — voice mix timing
+Mix: public/audio/19_jawaban_voice.mp3 — 60.00 dtk, 44.1kHz stereo, voice-only
+Total ucapan 56.94 dtk + 15 jeda x 0.15 dtk = 59.19 dtk (VO9 berakhir 59.19, sisa 0.81 dtk hening di s10 untuk CTA + SFX "srek" terakhir)
+Jeda antar klip: 0.15 dtk.
+
+Klip                 Voice              Spd   Start    End
+19_vo1_s1.mp3        Miles (avocado_v2) 135    0.00   4.91
+19_vo2_s2.mp3        Miles              145    5.06   9.71
+19_dodi_s2.mp3       qvd_00173          145    9.86  12.27
+19_ratna_s3.mp3      Aria               145   12.42  15.20
+19_dodi_s3.mp3       qvd_00173          145   15.35  18.62
+19_vo3_s3.mp3        Miles              135   18.77  23.35
+19_vo4_s4.mp3        Miles              135   23.50  27.79
+19_vo5_s5.mp3        Miles              145   27.94  32.51
+19_ratna_s6.mp3      Aria               145   32.66  34.58
+19_bima_s6.mp3       qvd_00173          145   34.73  35.24
+19_ratna_s7.mp3      Aria               145   35.39  39.88
+19_vo7_s7.mp3        Miles              135   40.03  43.48
+19_raka_s8.mp3       qvd_00173          145   43.63  44.97
+19_bima_s8.mp3       qvd_00173          145   45.12  48.95
+19_bima2_s8.mp3      qvd_00173          140   49.10  54.00
+19_vo9_s9.mp3        Miles              145   54.15  59.19
+
+Catatan speed: VO Miles 135 (VO2/VO5/VO9 145 supaya total muat 60 dtk); dialog 145, Bima s8b 140.
+VO Raka dewasa tetap Miles (suara no. 2, WAJIB). Raka remaja + Dodi + Bima = qvd_00173 (suara anak/remaja).
+Bu Ratna = Aria. Pak Hendra TIDAK ada dialog (visual saja, sopir berpeci di s4/s8).
+Tanda "..." (elipsis) dihapus dari teks TTS (menimbulkan jeda panjang di TTS);
+jedanya digantikan jeda antar-klip 0.15 dtk. Kata-kata di WORDS timeline tetap verbatim naskah.
+VO9 mengalir s9 -> s10 (CTA). Pak Hendra tanpa dialog — kehadirannya visual (mencium tangan, kursi depan).

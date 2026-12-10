@@ -1,0 +1,28 @@
+OJOL MALAIKAT (15_ojol) — voice mix timing
+Mix: public/audio/15_ojol_voice.mp3 — 60.00 dtk, 44.1kHz stereo, voice-only
+Total ucapan 56.74 dtk + 14 jeda x 0.15 dtk = 58.84 dtk (klip terakhir berakhir 58.84, sisa 1.16 dtk hening di s10 untuk CTA + SFX "tin-tin" terakhir)
+Jeda antar klip: 0.15 dtk.
+
+Klip                 Voice              Spd   Start    End
+15_vo1_s1.mp3        qvd_00173          130    0.00   6.97
+15_raka_s2.mp3       qvd_00173          145    7.12   9.54
+15_vo2_s2.mp3        qvd_00173          135    9.69  13.38
+15_ayah_s3.mp3       Heartfelt Boot     145   13.53  15.67
+15_vo3_s4.mp3        qvd_00173          135   15.82  19.69
+15_dion_s5.mp3       qvd_00173          130   19.84  25.55
+15_vo4_s5.mp3        qvd_00173          135   25.70  30.10
+15_vo5_s6.mp3        qvd_00173          135   30.25  34.47
+15_ayah_s7.mp3       Heartfelt Boot     145   34.62  36.54
+15_vo6_s7.mp3        qvd_00173          135   36.69  39.23
+15_pakrt_s8a.mp3     Heartfelt Boot     135   39.38  44.05
+15_pakrt_s8b.mp3     Heartfelt Boot     135   44.20  48.42
+15_raka_s9.mp3       qvd_00173          135   48.57  52.17
+15_vo7_s9.mp3        qvd_00173          135   52.32  56.55
+15_raka_s10.mp3      qvd_00173          145   56.70  58.84
+
+Catatan speed: baseline 145 untuk dialog pendek; VO panjang + Dion 130; VO lain + Pak RT 135.
+Narator episode ini RAKA REMAJA (16 th) — VO = qvd_00173 (sinkron umur; Miles hanya untuk VO Raka dewasa).
+Ayah + Pak RT = Heartfelt Boot ID LENGKAP avocado_v2:vd2_r82_rep5k_0294_v068_28k_g5k.
+Dion = qvd_00173 (remaja laki-laki). Tanda "..." (elipsis) dihapus dari teks TTS;
+jedanya digantikan jeda antar-klip 0.15 dtk. Kata-kata di WORDS timeline tetap verbatim naskah.
+VO6 mengalir s7a -> s7b (visor terangkat, wajah Ayah); Pak RT s8b mengalir di atas flashback s8b.

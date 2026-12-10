@@ -1,0 +1,27 @@
+PENONTON JAM DUA PAGI (13_bintang) — voice mix timing
+Mix: public/audio/13_bintang_voice.mp3 — 60.00 dtk, 44.1kHz stereo, voice-only
+Total ucapan 56.39 dtk + 13 jeda x 0.15 dtk = 58.34 dtk (VO8 berakhir 58.34, sisa 1.66 dtk hening di s10 untuk CTA + SFX "ting" terakhir + senandung)
+Jeda antar klip: 0.15 dtk.
+
+Klip                 Voice              Spd   Start    End
+13_vo1_s1.mp3        Miles (avocado_v2) 135    0.00   5.47
+13_raka_s2.mp3       qvd_00173          135    5.62   7.15
+13_vo2_s2.mp3        Miles              130    7.30  12.51
+13_dimas_s3.mp3      qvd_00173          135   12.66  16.83
+13_vo3_s3.mp3        Miles              130   16.98  19.98
+13_vo4_s4.mp3        Miles              130   20.13  23.90
+13_vo5_s5.mp3        Miles              140   24.05  29.38
+13_raka_s6.mp3       qvd_00173          135   29.53  32.75
+13_nek_s6.mp3        Aria               130   32.90  35.71
+13_vo6_s7.mp3        Miles              140   35.86  41.62
+13_nek_s8.mp3        Aria               130   41.77  44.37
+13_vo7_s8.mp3        Miles              140   44.52  50.57
+13_raka_s9.mp3       qvd_00173          135   50.72  53.02
+13_vo8_s9.mp3        Miles              135   53.17  58.34
+
+Catatan speed: baseline VO Miles 130, dialog 135; VO1 135; VO5 + VO6 + VO7 140 (klip terpanjang dipercepat).
+VO Raka dewasa tetap Miles (suara no. 2, WAJIB). Raka remaja + Dimas = qvd_00173 (suara remaja).
+Nek Ijah = Aria (suara perempuan dewasa, pola Ibu/nenek episode sebelumnya).
+Tanda "..." (elipsis) dihapus dari teks TTS (menimbulkan jeda panjang di TTS);
+jedanya digantikan jeda antar-klip 0.15 dtk. Kata-kata di WORDS timeline tetap verbatim naskah.
+VO1 mengalir s1 -> s2a; VO8 mengalir s9b -> s10 (CTA).

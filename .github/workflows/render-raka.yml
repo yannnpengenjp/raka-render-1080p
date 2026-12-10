@@ -21,6 +21,16 @@ on:
           - 08_jam
           - 09_pemenang
           - 10_pesan
+          - 12_mabar
+          - 13_bintang
+          - 14_komentar
+          - 15_ojol
+          - 16_layar
+          - 17_mengetik
+          - 18_paket
+          - 19_jawaban
+          - 20_kaleng
+          - 21_lumi
 
 jobs:
   render:

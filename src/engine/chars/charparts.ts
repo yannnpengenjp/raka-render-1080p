@@ -33,7 +33,10 @@ export type Who = 'goldman' | 'woman' | 'man' | 'grandma' | 'youngman' | 'youngw
   | 'buningsih' | 'widya' | 'pakharun' | 'tio' | 'teman1' | 'teman2'   // JAM TANGAN YANG MATI (8 Des): Bu Ningsih, Nyonya Widya, Pak Harun, Tio + 2 teman
   | 'paktris' | 'pakhendra' | 'arya'   // PEMENANG YANG KALAH (8 Des): Pak Tris (Ayah), Pak Hendra (kepala juri), Arya (pelari unggulan)
   | 'pakrahmat' | 'penjaga' | 'nadia' | 'pakudin'   // PESAN DARI NOMOR ASING (9 Des): Pak Rahmat (Ayah), Penjaga malam kos, Nadia (rekan kantor), Pak Udin (tetangga Ayah)
-  | 'tole' | 'sinta' | 'harun' | 'rakabaker';   // PENCURI ROTI (9 Des): Tole (±8 th, kaos merah kebesaran), Sinta (karyawan toko, kerudung oranye), Harun (Pak Harun pemilik lama toko, jas panjang + topi rajut + celemek), Raka dewasa bercelemek (toko roti). CATATAN: 'pakharun' SUDAH ADA dari JAM (kepala panti, rompi rajut) — roti pakai 'harun' agar tidak mengubah jam.
+  | 'tole' | 'sinta' | 'harun' | 'rakabaker'   // PENCURI ROTI (9 Des): Tole (±8 th, kaos merah kebesaran), Sinta (karyawan toko, kerudung oranye), Harun (Pak Harun pemilik lama toko, jas panjang + topi rajut + celemek), Raka dewasa bercelemek (toko roti). CATATAN: 'pakharun' SUDAH ADA dari JAM (kepala panti, rompi rajut) — roti pakai 'harun' agar tidak mengubah jam.
+  | 'bayu' | 'ayahgame' | 'senja' | 'mbakkasir' | 'nekijah' | 'dimas' | 'mila' | 'bima15' | 'nayla'   // GEN Z 001-003 (10 Des): Bayu, Ayah game center (petugas kebersihan), ksatria SENJA_09, Mbak Kasir, Nek Ijah, Dimas, Mila, Bima teman sekelas, Nayla
+  | 'ayahojol' | 'dion' | 'pakrt' | 'ibubiru' | 'nadiamuda' | 'nadiadew'   // GEN Z 004-006 (10 Des): Ayah ojol, Dion, Pak RT, Ibu 005, Nadia remaja + dewasa
+  | 'ibupaket' | 'kurir' | 'sopir' | 'buratna' | 'ibucuci' | 'pakguru' | 'ayahtruk';   // GEN Z 007-010 (10 Des): Ibu 007, kurir misterius, sopir Pak Hendra, Bu Ratna, Ibu 009, Pak Guru Seno, Ayah sopir truk
 export type View = 'front' | 'side' | 'back';
 type HairStyle = 'part' | 'bob' | 'bun' | 'slick' | 'kid' | 'wave';
 type HatKind = 'fedora' | 'cloche' | 'cap' | 'boater';
@@ -88,6 +91,29 @@ export const LOOKS: Record<Who, Look> = {
   sinta: {skin: '#f8e6d6', hair: '#e07830', hairStyle: 'bob', outfit: 'dress', main: '#e07830', second: '#f4ead6', accent: '#2f6f73', scale: 0.95, shoe: '#4a2418'},   // SINTA (Pencuri Roti): karyawan toko ±20 th, kerudung oranye (rambut bob oranye), ceplas-ceplos
   harun: {skin: '#f4dcc6', hair: '#eceae6', hairStyle: 'part', hat: 'cap', hatCol: '#8a8a8a', outfit: 'suit', main: '#6b4a2a', second: '#efe4cc', accent: '#2f6f73', pants: '#4a4038', mustache: true, apron: true, scale: 0.95, shoe: '#2a1d1a'},   // PAK HARUN (Pencuri Roti): ±70 th, jas panjang cokelat lusuh, topi rajut abu-abu (cap), kumis putih, celemek pudar (apron); bekas tepung di lengan = prop SetAfter
   rakabaker: {skin: '#f0d2b6', hair: '#17120f', hairStyle: 'part', outfit: 'vest', main: '#f6c90e', second: '#f8f4ea', accent: '#2f6f73', pants: '#1c1c1e', apron: true, shoe: '#2a1d1a'},   // RAKA DEWASA BERCELEMEK (Pencuri Roti): pemilik toko roti, kaos kuning 3 kancing + celemek krem bertabur tepung
+  // ---- GEN Z 001-010 (10 Des) ----
+  bayu: {skin: '#f0d2b6', hair: '#17120f', hairStyle: 'kid', outfit: 'kid', main: '#4a6a9a', second: '#f4ead6', accent: '#f2b234', glasses: true, scale: 0.82, headK: 1.05, shoe: '#2a1d1a'},   // BAYU (001): sahabat Raka, rambut jabrik, kacamata bulat
+  ayahgame: {skin: '#e8cfae', hair: '#17120f', hairStyle: 'part', hat: 'cap', hatCol: '#8a8a8a', outfit: 'vest', main: '#2f6f73', second: '#efe4cc', accent: '#f2b234', pants: '#3a3a40', mustache: true, scale: 0.95, shoe: '#2a1d1a'},   // AYAH GAME CENTER (001): petugas kebersihan, topi abu, rompi biru; wajah terungkap pakai 'darso'
+  senja: {skin: '#f0d2b6', hair: '#17120f', hairStyle: 'part', outfit: 'suit', main: '#e07830', second: '#f4ead6', accent: '#2f6f73', pants: '#6b4a2a', scale: 0.95, shoe: '#2a1d1a'},   // SENJA_09 (001): ksatria game berjubah jingga, perisai bergambar perahu (prop)
+  mbakkasir: {skin: '#f8e6d6', hair: '#8f6aa8', hairStyle: 'bob', outfit: 'dress', main: '#8f6aa8', second: '#f4ead6', accent: '#f2b234', scale: 0.95, shoe: '#4a2418'},   // MBAK KASIR (001): penjaga game center, kerudung ungu, selalu mengunyah permen
+  nekijah: {skin: '#f8e9dc', hair: '#e8dcc0', hairStyle: 'bun', outfit: 'dress', main: '#c8a86a', second: '#f7f0e2', accent: '#f2b234', dots: '#e8dcc0', glasses: true, scale: 0.95, shoe: '#2a1d1a'},   // NEK IJAH (002): nenek ±70 th, kerudung krem, kacamata tebal, daster bunga
+  dimas: {skin: '#f0d2b6', hair: '#2a1f1a', hairStyle: 'slick', outfit: 'vest', main: '#3a3a48', second: '#f4ead6', accent: '#c8432a', pants: '#3a3a48', scale: 0.82, headK: 1.05, shoe: '#3a2620'},   // DIMAS (002/005/006/009): teman sekelas, rambut klimis, kaos abu kebesaran (009: tas selempang biru = prop)
+  mila: {skin: '#f8e6d6', hair: '#2a1a12', hairStyle: 'kid', outfit: 'kid', main: '#4a6a9a', second: '#f4ead6', accent: '#f2b234', dots: '#f2b234', scale: 0.58, headK: 1.14, shoe: '#3a2620'},   // MILA (003): adik Raka ±8 th, piyama biru bergambar bintang (dots kuning)
+  bima15: {skin: '#f0d2b6', hair: '#17120f', hairStyle: 'kid', outfit: 'kid', main: '#6e7280', second: '#f4ead6', accent: '#2f6f73', scale: 0.82, headK: 1.05, shoe: '#3a2620'},   // BIMA TEMAN SEKELAS (003/008/010): ±14-15 th, jaket abu-abu; 008: jam tangan digital besar (prop); 010: topi miring (view/pose)
+  nayla: {skin: '#f8e6d6', hair: '#2a1a12', hairStyle: 'bob', outfit: 'kid', main: '#c8a8e0', second: '#f4ead6', accent: '#2f6f73', scale: 0.82, headK: 1.05, shoe: '#3a2620'},   // NAYLA (003): ±15 th, rambut pendek sebahu, hoodie lilac
+  ayahojol: {skin: '#d8b088', hair: '#17120f', hairStyle: 'part', hat: 'cap', hatCol: '#1c1c1e', outfit: 'suit', main: '#e07830', second: '#f4ead6', accent: '#f2b234', pants: '#3a3a40', mustache: true, scale: 0.95, shoe: '#2a1d1a'},   // AYAH OJOL (004): kurus, kulit legam, kumis tipis, jaket oranye, helm hitam (cap); wajah terungkap pakai 'darso'
+  dion: {skin: '#f0d2b6', hair: '#2a1f1a', hairStyle: 'slick', outfit: 'vest', main: '#2e3c62', second: '#f4ead6', accent: '#d8b040', pants: '#26324e', scale: 0.82, headK: 1.05, shoe: '#16161c'},   // DION (004): teman sekelas kaya, rambut klimis, ketua OSIS
+  pakrt: {skin: '#f4dcc6', hair: '#eceae6', hairStyle: 'part', hat: 'cap', hatCol: '#1c1c1e', outfit: 'vest', main: '#7a5a3a', second: '#efe4cc', accent: '#2f6f73', pants: '#4a4038', mustache: true, scale: 0.95, shoe: '#2a1d1a'},   // PAK RT (004): tetangga ±55 th, peci hitam
+  ibubiru: {skin: '#f8e6d6', hair: '#2e3c62', hairStyle: 'bob', outfit: 'dress', main: '#2f6f73', second: '#f4ead6', accent: '#c8432a', dots: '#e8dcc0', glasses: true, scale: 0.95, shoe: '#4a2418'},   // IBU 005: ±40 th, kerudung biru tua, daster bunga, kacamata baca melorot
+  nadiamuda: {skin: '#f8e6d6', hair: '#3a2a1e', hairStyle: 'bob', outfit: 'kid', main: '#a8c8e0', second: '#f4ead6', accent: '#2f6f73', scale: 0.82, headK: 1.05, shoe: '#3a2620'},   // NADIA REMAJA (006/007): rambut sebahu, jepit bintang biru (prop), kardigan biru muda
+  nadiadew: {skin: '#f8e6d6', hair: '#3a2a1e', hairStyle: 'bob', outfit: 'dress', main: '#a8c8e0', second: '#f4ead6', accent: '#2f6f73', scale: 0.95, shoe: '#4a2418'},   // NADIA DEWASA (006): ±27 th, penyiar radio "Kak Senja", jepit bintang biru yang sama
+  ibupaket: {skin: '#f8e6d6', hair: '#8a8a8a', hairStyle: 'bob', outfit: 'dress', main: '#8a6b46', second: '#f4ead6', accent: '#f2b234', scale: 0.95, shoe: '#4a2418'},   // IBU 007: ±42 th, kerudung abu-abu, daster cokelat, plester bintang di telunjuk (prop)
+  kurir: {skin: '#e8cfae', hair: '#17120f', hairStyle: 'part', hat: 'cap', hatCol: '#2e3c62', outfit: 'suit', main: '#2f6f73', second: '#f4ead6', accent: '#f2b234', pants: '#3a3a40', scale: 0.9, shoe: '#2a1d1a'},   // KURIR MISTERIUS (007): jaket hujan biru kebesaran, helm full-face (cap gelap), sarung tangan hitam, badan kecil — sebenarnya Ibu 007
+  sopir: {skin: '#e8cfae', hair: '#17120f', hairStyle: 'part', hat: 'cap', hatCol: '#1c1c1e', outfit: 'vest', main: '#6a5a3a', second: '#f4ead6', accent: '#f2b234', pants: '#3a3a40', mustache: true, scale: 0.95, shoe: '#2a1d1a'},   // SOPIR PAK HENDRA (008): ayah Bima ±45 th, kemeja batik pudar, peci
+  buratna: {skin: '#f8e6d6', hair: '#8f6aa8', hairStyle: 'bob', outfit: 'dress', main: '#8f6aa8', second: '#f4ead6', accent: '#f2b234', glasses: true, scale: 0.95, shoe: '#4a2418'},   // BU RATNA (008): wali kelas ±40 th, kacamata bulat, kerudung ungu
+  ibucuci: {skin: '#f8e6d6', hair: '#8f6aa8', hairStyle: 'bob', outfit: 'dress', main: '#8f6aa8', second: '#f4ead6', accent: '#c8432a', dots: '#e8dcc0', scale: 0.95, shoe: '#4a2418'},   // IBU 009: ±40 th, buruh cuci setrika, kerudung ungu pudar, daster bunga
+  pakguru: {skin: '#f4dcc6', hair: '#2a1f1a', hairStyle: 'part', outfit: 'vest', main: '#6a5a3a', second: '#f4ead6', accent: '#2f6f73', pants: '#3a3a40', mustache: true, scale: 0.95, shoe: '#2a1d1a'},   // PAK GURU SENO (009): wali kelas, kumis tipis, membawa map (prop)
+  ayahtruk: {skin: '#e8cfae', hair: '#17120f', hairStyle: 'part', outfit: 'vest', main: '#2f4a3a', second: '#efe4cc', accent: '#f2b234', pants: '#3a3a40', mustache: true, glasses: true, wide: 1.1, scale: 0.98, shoe: '#2a1d1a'},   // AYAH SOPIR TRUK (010): ±45 th, badan besar, kumis tebal, jaket parasut hijau tua, kacamata baca retak
   youngwoman: {skin: '#fbeadb', hair: '#e0a040', hairStyle: 'wave', outfit: 'dress', main: '#3f9a8c', second: '#f4ead6', accent: '#2f6f73', dots: '#bfe3d8', scale: 0.97, shoe: '#7a3b22'},
   shopper: {skin: '#f7e4d2', hair: '#4a2a1e', hairStyle: 'bob', hat: 'cloche', hatCol: '#d0532f', hatBand: '#f2b234', outfit: 'dress', main: '#5b7fb5', second: '#f4ead6', accent: '#2c3449', dots: '#e9dcc0', shoe: '#2a1d1a'},
   shopper2: {skin: '#dcae8c', hair: '#1e1612', hairStyle: 'part', hat: 'fedora', hatCol: '#4a4a58', hatBand: '#d0532f', outfit: 'suit', main: '#a8443a', second: '#f4ead6', accent: '#2f6f73', pants: '#3a3a48', mustache: true, shoe: '#2a1d1a'},
@@ -155,6 +181,29 @@ export const SHAPES: Record<Who, Shape> = {   // FACES: all heads are balls now 
   sinta:      {w: 1.0, h: 0.98, jaw: -0.04, sq: 2.05, sk: -0.03, lean: -0.014, tilt: 0},  // round egg, kerudung oranye
   harun:      {w: 1.01, h: 0.97, jaw: 0.1, sq: 2.05, sk: -0.03, lean: 0.03, tilt: -0.05},  // old, slightly hunched (lean 0.03), topi rajut
   rakabaker:  {w: 1.0, h: 1.0, jaw: -0.03, sq: 2.2, sk: 0.04, lean: -0.022, tilt: 0},     // RAKA ball head, no hat
+  // ---- GEN Z 001-010 (10 Des) ----
+  bayu:       {w: 1.02, h: 0.97, jaw: 0.04, sq: 2.0, sk: 0.03, lean: 0.0, tilt: 0},      // round teen head, no hat
+  ayahgame:   {w: 1.0, h: 0.98, jaw: 0.08, sq: 2.1, sk: -0.02, lean: 0.03, tilt: 0},     // tired, slightly hunched, topi abu
+  senja:      {w: 1.0, h: 1.0, jaw: -0.03, sq: 2.2, sk: 0.04, lean: -0.022, tilt: 0},    // ball, ksatria
+  mbakkasir:  {w: 1.0, h: 0.98, jaw: -0.04, sq: 2.05, sk: -0.03, lean: -0.014, tilt: 0},  // round egg, kerudung ungu
+  nekijah:    {w: 1.02, h: 0.96, jaw: 0.14, sq: 2.05, sk: -0.02, lean: 0.022, tilt: 0},   // soft pear, nenek
+  dimas:      {w: 1.02, h: 0.97, jaw: 0.04, sq: 2.0, sk: 0.03, lean: 0.0, tilt: 0},      // round teen head, no hat
+  mila:       {w: 1.02, h: 0.97, jaw: 0.04, sq: 2.0, sk: 0.03, lean: 0.0, tilt: 0},      // round kid head, no hat
+  bima15:     {w: 1.02, h: 0.97, jaw: 0.04, sq: 2.0, sk: 0.03, lean: 0.0, tilt: 0},      // round teen head, no hat
+  nayla:      {w: 1.0, h: 0.98, jaw: -0.04, sq: 2.05, sk: -0.03, lean: -0.014, tilt: 0},  // round egg, hoodie lilac
+  ayahojol:   {w: 1.0, h: 0.98, jaw: 0.08, sq: 2.1, sk: -0.02, lean: 0.03, tilt: 0},     // tired, slightly hunched, helm hitam
+  dion:       {w: 1.02, h: 0.97, jaw: 0.04, sq: 2.0, sk: 0.03, lean: 0.0, tilt: 0},      // round teen head, no hat
+  pakrt:      {w: 1.01, h: 0.97, jaw: 0.1, sq: 2.05, sk: -0.03, lean: 0.03, tilt: -0.05},  // old, slightly hunched, peci
+  ibubiru:    {w: 1.0, h: 0.98, jaw: -0.04, sq: 2.05, sk: -0.03, lean: -0.014, tilt: 0},  // round egg, kerudung biru
+  nadiamuda:  {w: 1.0, h: 0.98, jaw: -0.04, sq: 2.05, sk: -0.03, lean: -0.014, tilt: 0},  // round egg, kardigan biru
+  nadiadew:   {w: 1.0, h: 0.98, jaw: -0.04, sq: 2.05, sk: -0.03, lean: -0.014, tilt: 0},  // round egg, penyiar
+  ibupaket:   {w: 1.0, h: 0.98, jaw: -0.04, sq: 2.05, sk: -0.03, lean: -0.014, tilt: 0},  // round egg, kerudung abu
+  kurir:      {w: 1.0, h: 0.98, jaw: 0.08, sq: 2.1, sk: -0.02, lean: 0.03, tilt: 0},     // tired, hunched, helm
+  sopir:      {w: 1.0, h: 0.98, jaw: 0.08, sq: 2.1, sk: -0.02, lean: 0.03, tilt: 0},     // tired, slightly hunched, peci
+  buratna:    {w: 1.0, h: 0.98, jaw: -0.04, sq: 2.05, sk: -0.03, lean: -0.014, tilt: 0},  // round egg, kerudung ungu
+  ibucuci:    {w: 1.0, h: 0.98, jaw: -0.04, sq: 2.05, sk: -0.03, lean: -0.014, tilt: 0},  // round egg, kerudung ungu pudar
+  pakguru:    {w: 1.01, h: 0.97, jaw: 0.1, sq: 2.05, sk: -0.03, lean: 0.03, tilt: -0.05},  // old, slightly hunched
+  ayahtruk:   {w: 1.03, h: 0.97, jaw: 0.12, sq: 2.35, sk: 0.02, lean: 0.0, tilt: 0},     // square jaw, big, upright
   youngwoman: {w: 1.0, h: 0.99, jaw: -0.06, sq: 2.0, sk: -0.03, lean: 0.018, tilt: 0.0},     // round egg
   shopper:    {w: 1.02, h: 0.98, jaw: 0.03, sq: 2.1, sk: 0.025, lean: 0.014, tilt: -0.16},   // round
   shopper2:   {w: 1.03, h: 0.98, jaw: 0.08, sq: 2.35, sk: -0.03, lean: -0.018, tilt: 0.14},  // squarish

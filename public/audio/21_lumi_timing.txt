@@ -1,0 +1,33 @@
+LUMI YANG MENGETIK PELAN (21_lumi) — voice mix timing
+Mix: public/audio/21_lumi_voice.mp3 — 60.00 dtk, 44.1kHz stereo, voice-only
+Total ucapan 55.05 dtk + 16 jeda x 0.15 dtk = 57.45 dtk (Klip terakhir berakhir 57.45, sisa 2.55 dtk hening di s10 untuk CTA + SFX "drrrt" terakhir)
+Jeda antar klip: 0.15 dtk.
+
+Klip                 Voice              Spd   Start    End
+21_vo1_s1.mp3        qvd_00173 (VO remaja) 145    0.00   5.48
+21_ayah_s2.mp3       Heartfelt Boot     145    5.63   6.53
+21_vo2_s2.mp3        qvd_00173 (VO remaja) 145    6.68   9.95
+21_lumi_s3.mp3       Heartfelt Boot (Lumi) 150   10.10  12.33
+21_lumi2_s3.mp3      Heartfelt Boot (Lumi) 150   12.48  15.01
+21_lumi3_s3.mp3      Heartfelt Boot (Lumi) 150   15.16  18.05
+21_vo3_s3.mp3        qvd_00173 (VO remaja) 145   18.20  20.48
+21_bima_s4.mp3       qvd_00173          145   20.63  22.55
+21_raka_s4.mp3       qvd_00173          145   22.70  24.73
+21_vo4_s4.mp3        qvd_00173 (VO remaja) 145   24.88  29.01
+21_vo5_s5.mp3        qvd_00173 (VO remaja) 145   29.16  33.51
+21_vo6_s6.mp3        qvd_00173 (VO remaja) 145   33.66  37.48
+21_ayah_s7.mp3       Heartfelt Boot     150   37.63  42.64
+21_ayah_s8.mp3       Heartfelt Boot     150   42.79  47.82
+21_vo8_s8.mp3        qvd_00173 (VO remaja) 145   47.97  53.86
+21_ayah_s9.mp3       Heartfelt Boot     145   54.01  55.93
+21_raka_s9.mp3       qvd_00173          145   56.08  57.45
+
+Catatan speed: VO Raka REMAJA (qvd_00173) 145; Lumi/Ayah 150 (klip panjang), Ayah s2/s9 145.
+Narator episode ini Raka REMAJA (naskah) — jadi VO pakai qvd_00173, BUKAN Miles.
+Lumi = Ayah = Heartfelt Boot ID LENGKAP avocado_v2:vd2_r82_rep5k_0294_v068_28k_g5k (Lumi ADALAH Ayah — suara sama, sengaja).
+Pemotongan teks (supaya muat 60 dtk): VO2 dipotong jadi 'Ayah cuma punya satu kalimat buat saya. Jadi saya cerita ke Lumi.';
+VO1 'untuk menjawab satu kata' -> 'untuk satu kata'; ayah_s7 tanpa 'dibantu teman sopir';
+VO8 'Selama ini saya kira' -> 'Saya kira'. Daftar lengkap tetap di naskah 21_lumi-script.md.
+Tanda "..." (elipsis) dihapus dari teks TTS (menimbulkan jeda panjang di TTS);
+jedanya digantikan jeda antar-klip 0.15 dtk. Kata-kata di WORDS timeline tetap verbatim naskah.
+VO8 mengalir di s8 (buku tulis + kilas balik sepia kabin truk); s10 CTA teks saja.

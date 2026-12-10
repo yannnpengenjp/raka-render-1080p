@@ -1,0 +1,27 @@
+PAKET TANPA PENGIRIM (18_paket) — voice mix timing
+Mix: public/audio/18_paket_voice.mp3 — 60.00 dtk, 44.1kHz stereo, voice-only
+Total ucapan 57.08 dtk + 13 jeda x 0.15 dtk = 59.03 dtk (VO9 berakhir 59.03, sisa 0.97 dtk hening di s10 untuk CTA + SFX "tin-tin" terakhir)
+Jeda antar klip: 0.15 dtk.
+
+Klip                 Voice              Spd   Start    End
+18_vo1_s1.mp3        Miles (avocado_v2) 135    0.00   6.83
+18_ibu_s2.mp3        Aria               145    6.98   9.34
+18_vo2_s2.mp3        Miles              135    9.49  13.21
+18_dodi_s3.mp3       qvd_00173          145   13.36  16.75
+18_vo3_s3.mp3        Miles              135   16.90  21.80
+18_kurir_s4.mp3      Aria               145   21.95  25.00
+18_vo5_s5.mp3        Miles              135   25.15  28.02
+18_penjaga_s6.mp3    MAI_03             145   28.17  31.11
+18_vo6_s6.mp3        Miles              135   31.26  36.16
+18_vo7_s7.mp3        Miles              135   36.31  41.34
+18_raka_s8.mp3       qvd_00173          145   41.49  43.13
+18_ibu_s8.mp3        Aria               140   43.28  48.36
+18_vo8_s8.mp3        Miles              135   48.51  53.62
+18_vo9_s9.mp3        Miles              135   53.77  59.03
+
+Catatan speed: VO Miles 135 (supaya total muat 60 dtk); dialog 145, Ibu s8 140.
+VO Raka dewasa tetap Miles (suara no. 2, WAJIB). Raka remaja + Dodi = qvd_00173 (suara anak/remaja).
+Ibu + kurir = Aria (kurir ADALAH Ibu — suara sama, sengaja). Penjaga laundry = MAI_03.
+Tanda "..." (elipsis) dihapus dari teks TTS (menimbulkan jeda panjang di TTS);
+jedanya digantikan jeda antar-klip 0.15 dtk. Kata-kata di WORDS timeline tetap verbatim naskah.
+VO8 (flashback lampu merah) mengalir di dalam s8; VO9 mengalir s9 -> s10 (CTA).

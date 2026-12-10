@@ -1,0 +1,27 @@
+IBU DAN LAYAR YANG TAK PERNAH MATI (16_layar) — voice mix timing
+Mix: public/audio/16_layar_voice.mp3 — 60.00 dtk, 44.1kHz stereo, voice-only
+Total ucapan 56.39 dtk + 14 jeda x 0.15 dtk = 58.49 dtk (klip terakhir berakhir 58.49, sisa 1.51 dtk hening di s10 untuk CTA + SFX "ting-ting" terakhir)
+Jeda antar klip: 0.15 dtk.
+
+Klip                 Voice              Spd   Start    End
+16_vo1_s1.mp3        Miles              115    0.00   6.48
+16_raka_s2.mp3       qvd_00173          125    6.63   8.92
+16_ibu_s2.mp3        Aria               125    9.07  10.85
+16_vo2_s2.mp3        Miles              115   11.00  15.40
+16_bintang_s3.mp3    Aria               125   15.55  17.83
+16_vo3_s3.mp3        Miles              115   17.98  22.76
+16_dimas_s4.mp3      qvd_00173          125   22.91  26.16
+16_vo4_s4.mp3        Miles              115   26.31  30.71
+16_raka_s5.mp3       qvd_00173          125   30.86  32.92
+16_ibu_s5.mp3        Aria               125   33.07  34.31
+16_ibu_s6.mp3        Aria               125   34.46  38.06
+16_vo5_s6.mp3        Miles              115   38.21  42.50
+16_ibu_s8a.mp3       Aria               140   42.65  45.67
+16_ibu_s8b.mp3       Aria               140   45.82  48.83
+16_vo6_s9.mp3        Miles              115   48.98  58.49
+
+Catatan speed: VO Miles 115 (Miles cepat di 145 — baseline roti tidak muat); dialog 125; Ibu s8 140.
+VO Raka dewasa = Miles WAJIB. Raka remaja + Dimas = qvd_00173. Ibu + Bintang_77 = Aria (sama — Bintang memang Ibu).
+Tanda "..." (elipsis) dihapus dari teks TTS; "td" dibaca "tadi" di TTS Bintang.
+Kata-kata di WORDS timeline tetap verbatim naskah.
+s7 tanpa klip audio sendiri (visual di atas jeda VO5->Ibu s8a); s10 tanpa dialog (visual + CTA).

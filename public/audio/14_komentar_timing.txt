@@ -1,0 +1,26 @@
+KOMENTAR PERTAMA (14_komentar) — voice mix timing
+Mix: public/audio/14_komentar_voice.mp3 — 60.00 dtk, 44.1kHz stereo, voice-only
+Total ucapan 55.44 dtk + 12 jeda x 0.15 dtk = 57.24 dtk (VO7 berakhir 57.24, sisa 2.76 dtk hening di s10 untuk CTA + SFX "ting-ting" terakhir + hening)
+Jeda antar klip: 0.15 dtk.
+
+Klip                 Voice                  Spd   Start    End
+14_vo1_s1.mp3        qvd_00173 (Raka remaja) 130    0.00   5.77
+14_vo2_s2.mp3        qvd_00173              130    5.92   9.35
+14_bima_s3.mp3       qvd_00173              135    9.50  12.39
+14_ibu_s4.mp3        Aria                   130   12.54  14.96
+14_vo3_s4.mp3        qvd_00173              130   15.11  19.80
+14_raka_s5.mp3       qvd_00173              135   19.95  23.26
+14_bima2_s5.mp3      qvd_00173              135   23.41  25.05
+14_vo4_s6.mp3        qvd_00173              130   25.20  29.19
+14_vo5_s7.mp3        qvd_00173              130   29.34  36.22
+14_mila_s8.mp3       qvd_00173              135   36.37  42.31
+14_vo6_s8.mp3        qvd_00173              130   42.46  48.14
+14_raka_s9.mp3       qvd_00173              135   48.29  51.59
+14_vo7_s9.mp3        qvd_00173              130   51.74  57.24
+
+NARATOR = Raka REMAJA: SEMUA VO = qvd_00173 (suara remaja, WAJIB sinkron umur —
+naskah 003 menunjuk Raka remaja sebagai narator, BUKAN Raka dewasa/Miles).
+Mila (8 th) + Bima = qvd_00173. Ibu (hanya suara dari dapur) = Aria.
+Tanda "..." (elipsis) dihapus dari teks TTS (menimbulkan jeda panjang di TTS);
+jedanya digantikan jeda antar-klip 0.15 dtk. Kata-kata di WORDS timeline tetap verbatim naskah.
+VO7 mengalir s9b -> s10 (CTA).

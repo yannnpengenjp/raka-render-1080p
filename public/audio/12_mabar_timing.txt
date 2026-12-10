@@ -1,0 +1,28 @@
+TEMAN MABAR RANK SATU (12_mabar) — voice mix timing
+Mix: public/audio/12_mabar_voice.mp3 — 60.00 dtk, 44.1kHz stereo, voice-only
+Total ucapan 54.54 dtk + 11 jeda x 0.15 dtk + jeda ekstra s6 2.00 dtk = 58.19 dtk (VO6 berakhir 58.19, sisa 1.81 dtk hening di s10 untuk CTA + SFX "tring-tring" terakhir)
+Jeda antar klip: 0.15 dtk; jeda ekstra 2.00 dtk sebelum VO5 (beat s6 TOLAK, hening).
+
+Klip                 Voice              Spd   Start    End
+12_vo1_s1.mp3        Miles (avocado_v2) 130    0.00   4.85
+12_vo2_s2.mp3        Miles              130    5.00   9.78
+12_bayu_s3.mp3       qvd_00173          135    9.93  13.62
+12_vo3_s4.mp3        Miles              135   13.77  20.31
+12_kasir_s4.mp3      Aria               135   20.46  22.22
+12_bayu_s5.mp3       qvd_00173          135   22.37  24.85
+12_vo4_s5.mp3        Miles              130   25.00  30.62
+12_vo5_s7.mp3        Miles              135   32.77  37.79
+12_ayah_s8.mp3       Heartfelt Boot     130   37.94  42.08
+12_ayah2_s8.mp3      Heartfelt Boot     130   42.23  46.99
+12_raka_s9.mp3       qvd_00173          135   47.14  49.76
+12_vo6_s9.mp3        Miles              135   49.91  58.19
+
+Catatan speed: baseline VO Miles 130, dialog 135; VO3 + VO6 135.
+VO Raka dewasa tetap Miles (suara no. 2, WAJIB). Raka remaja + Bayu = qvd_00173 (suara remaja).
+Mbak Kasir = Aria. Ayah = Heartfelt Boot ID LENGKAP avocado_v2:vd2_r82_rep5k_0294_v068_28k_g5k.
+Tanda "..." (elipsis) dihapus dari teks TTS (menimbulkan jeda panjang di TTS);
+jedanya digantikan jeda antar-klip 0.15 dtk. Kata-kata di WORDS timeline tetap verbatim naskah.
+VO1 mengalir s1 -> s2; VO3 + Kasir mengisi s4; VO4 mengisi s5; s6 TANPA audio (hening);
+VO5 masuk s7; Ayah s8 (2 klip); Raka + VO6 mengisi s9, VO6 mengalir s9 -> s10 (CTA).
+Chat SENJA_09 ("pelan2 aja. kamu tdk beban.", "sdh makan?", "maaf. ayah cuma kangen.",
+"kalau di kapal, kita bisa ketemu di sini.") tampil sebagai teks layar, TANPA TTS (SENJA tidak pernah voice chat).
