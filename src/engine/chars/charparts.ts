@@ -37,7 +37,8 @@ export type Who = 'goldman' | 'woman' | 'man' | 'grandma' | 'youngman' | 'youngw
   | 'bayu' | 'ayahgame' | 'senja' | 'mbakkasir' | 'nekijah' | 'dimas' | 'mila' | 'bima15' | 'nayla'   // GEN Z 001-003 (10 Des): Bayu, Ayah game center (petugas kebersihan), ksatria SENJA_09, Mbak Kasir, Nek Ijah, Dimas, Mila, Bima teman sekelas, Nayla
   | 'ayahojol' | 'dion' | 'pakrt' | 'ibubiru' | 'nadiamuda' | 'nadiadew'   // GEN Z 004-006 (10 Des): Ayah ojol, Dion, Pak RT, Ibu 005, Nadia remaja + dewasa
   | 'ibupaket' | 'kurir' | 'sopir' | 'buratna' | 'ibucuci' | 'pakguru' | 'ayahtruk'   // GEN Z 007-010 (10 Des): Ibu 007, kurir misterius, sopir Pak Hendra, Bu Ratna, Ibu 009, Pak Guru Seno, Ayah sopir truk
-  | 'mawar_kakek' | 'bias_dita' | 'brainrot_bintang';   // BATCH25 C (14 Des): Kakek live mawar, Kak Dita hoodie ungu, Bintang kacamata+dino
+  | 'mawar_kakek' | 'bias_dita' | 'brainrot_bintang'
+  | 'streak_juna' | 'joki_kirana' | 'wedding_laras' | 'wedding_bram' | 'wedding_ayah' | 'ujinyali_gilbert' | 'ujinyali_mbok';   // BATCH25 C (14 Des): Kakek live mawar, Kak Dita hoodie ungu, Bintang kacamata+dino
 export type View = 'front' | 'side' | 'back';
 type HairStyle = 'part' | 'bob' | 'bun' | 'slick' | 'kid' | 'wave';
 type HatKind = 'fedora' | 'cloche' | 'cap' | 'boater';
@@ -134,6 +135,13 @@ export const LOOKS: Record<Who, Look> = {
   mawar_kakek: {skin: '#f4dcc6', hair: '#eceae6', hairStyle: 'part', hat: 'cap', hatCol: '#1c1c1e', outfit: 'vest', main: '#6b4a2a', second: '#efe4cc', accent: '#c8432a', pants: '#5a4030', glasses: true, scale: 0.95, shoe: '#2a1d1a'},   // KAKEK (33_mawar): peci hitam, kacamata tebal, sarung kotak cokelat
   bias_dita: {skin: '#f8e6d6', hair: '#3a2a1e', hairStyle: 'bob', outfit: 'vest', main: '#7a4a9a', second: '#f8f4ea', accent: '#f2b234', pants: '#3a3a48', scale: 0.97, shoe: '#2a1d1a'},   // KAK DITA (35_bias): rambut sebahu, hoodie ungu
   brainrot_bintang: {skin: '#f0d2b6', hair: '#17120f', hairStyle: 'kid', outfit: 'kid', main: '#3f9a4a', second: '#f8f4ea', accent: '#e07830', glasses: true, scale: 0.62, headK: 1.12, shoe: '#2a1d1a'},   // BINTANG (36_brainrot): 8 th, rambut jabrik, kacamata (oranye = accent), kaos dinosaurus hijau
+  streak_juna: {skin: '#f0d2b6', hair: '#17120f', hairStyle: 'kid', hat: 'cap', hatCol: '#1c1c1e', outfit: 'kid', main: '#f4f4f0', second: '#2f6a4a', accent: '#c8432a', pants: '#2a3a34', scale: 0.86, headK: 1.04, shoe: '#2a1d1a'},   // JUNA (40_streak): 14 th, peci hitam, baju putih-hijau pesantren, gelang merah accent
+  joki_kirana: {skin: '#f8e6d6', hair: '#2a1a12', hairStyle: 'bun', outfit: 'dress', main: '#2e5a3a', second: '#f4ead6', accent: '#c8432a', glasses: true, scale: 0.97, shoe: '#2a1d1a'},   // BU KIRANA (37_joki): 45 th dosen, sanggul pensil, kacamata, hijau tinta
+  wedding_laras: {skin: '#f8e6d6', hair: '#2a1a12', hairStyle: 'wave', outfit: 'dress', main: '#f8f4ea', second: '#e8d8c0', accent: '#c8a040', lace: true, scale: 0.97, shoe: '#c8a040'},   // KAK LARAS (41_wedding): 26 th calon pengantin kebaya putih
+  wedding_bram: {skin: '#f0d2b6', hair: '#1e1612', hairStyle: 'part', outfit: 'suit', main: '#2a2a34', second: '#f4f4f0', accent: '#c8a040', pants: '#22222a', glasses: true, shoe: '#16161c'},   // BRAM (41_wedding): 28 th calon suami, kacamata, belah samping, jas hitam
+  wedding_ayah: {skin: '#e8cfae', hair: '#d8d4cc', hairStyle: 'part', hat: 'cap', hatCol: '#7a5a34', outfit: 'vest', main: '#6a4a34', second: '#efe4cc', accent: '#a83a2a', pants: '#4a4038', mustache: true, scale: 0.96, shoe: '#2a1d1a'},   // AYAH (41_wedding): 55 th rambut memutih, topi batik usang cokelat
+  ujinyali_gilbert: {skin: '#f0d2b6', hair: '#17120f', hairStyle: 'kid', outfit: 'kid', main: '#4a6a8a', second: '#f8f4ea', accent: '#f2b234', pants: '#2a2a34', wide: 1.28, scale: 0.84, headK: 1.05, shoe: '#2a1d1a'},   // GILBERT (42_ujinyali): 17 th bertubuh besar tapi penakut
+  ujinyali_mbok: {skin: '#f4dcc6', hair: '#eceae6', hairStyle: 'wave', outfit: 'dress', main: '#5a6a3a', second: '#e8e0cc', accent: '#8a9a5a', scale: 0.88, shoe: '#2a1d1a'},   // MBOK DARMI (42_ujinyali): 70 th kecil, kebaya hijau lumut, rambut putih panjang
 };
 
 // ---------- SHAPE language per character (see review_shape/SHAPE_GUIDE.md) ----------
@@ -227,6 +235,13 @@ export const SHAPES: Record<Who, Shape> = {   // FACES: all heads are balls now 
   mawar_kakek: {w: 1.01, h: 0.97, jaw: 0.1, sq: 2.05, sk: -0.03, lean: 0.03, tilt: -0.05},
   bias_dita: {w: 1.0, h: 0.98, jaw: -0.04, sq: 2.05, sk: -0.03, lean: -0.014, tilt: 0},
   brainrot_bintang: {w: 1.02, h: 0.97, jaw: 0.04, sq: 2.0, sk: 0.03, lean: 0.0, tilt: 0},
+  streak_juna: {w: 1.0, h: 0.98, jaw: 0.02, sq: 2.05, sk: -0.02, lean: 0.01, tilt: 0},
+  joki_kirana: {w: 1.0, h: 0.98, jaw: 0.02, sq: 2.05, sk: -0.02, lean: 0.01, tilt: 0},
+  wedding_laras: {w: 1.0, h: 0.98, jaw: 0.02, sq: 2.05, sk: -0.02, lean: 0.01, tilt: 0},
+  wedding_bram: {w: 1.0, h: 0.98, jaw: 0.02, sq: 2.05, sk: -0.02, lean: 0.01, tilt: 0},
+  wedding_ayah: {w: 1.0, h: 0.98, jaw: 0.02, sq: 2.05, sk: -0.02, lean: 0.01, tilt: 0},
+  ujinyali_gilbert: {w: 1.0, h: 0.98, jaw: 0.02, sq: 2.05, sk: -0.02, lean: 0.01, tilt: 0},
+  ujinyali_mbok: {w: 1.0, h: 0.98, jaw: 0.02, sq: 2.05, sk: -0.02, lean: 0.01, tilt: 0},
 };
 type Pt = [number, number];
 /** filled brush stroke along a quadratic curve p0-c-p1 with width w0 -> wm (middle) -> w1 (pointed or blunt ends) */
