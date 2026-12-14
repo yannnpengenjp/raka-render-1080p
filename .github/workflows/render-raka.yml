@@ -31,6 +31,31 @@ on:
           - 19_jawaban
           - 20_kaleng
           - 21_lumi
+          - 22_koin
+          - 23_ktp
+          - 24_ep99
+          - 25_silentwalk
+          - 26_gosip
+          - 27_prank
+          - 28_fyp
+          - 29_wartiket
+          - 30_senja
+          - 31_bayi
+          - 32_loker
+          - 33_mawar
+          - 34_zonasi
+          - 35_bias
+          - 36_brainrot
+          - 37_joki
+          - 38_fotoai
+          - 39_rekap
+          - 40_streak
+          - 41_wedding
+          - 42_ujinyali
+          - 43_donasi
+          - 44_thrift
+          - 45_rotilapis
+          - 46_tiketpulang
 
 jobs:
   render:

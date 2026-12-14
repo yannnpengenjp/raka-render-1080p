@@ -36,7 +36,8 @@ export type Who = 'goldman' | 'woman' | 'man' | 'grandma' | 'youngman' | 'youngw
   | 'tole' | 'sinta' | 'harun' | 'rakabaker'   // PENCURI ROTI (9 Des): Tole (±8 th, kaos merah kebesaran), Sinta (karyawan toko, kerudung oranye), Harun (Pak Harun pemilik lama toko, jas panjang + topi rajut + celemek), Raka dewasa bercelemek (toko roti). CATATAN: 'pakharun' SUDAH ADA dari JAM (kepala panti, rompi rajut) — roti pakai 'harun' agar tidak mengubah jam.
   | 'bayu' | 'ayahgame' | 'senja' | 'mbakkasir' | 'nekijah' | 'dimas' | 'mila' | 'bima15' | 'nayla'   // GEN Z 001-003 (10 Des): Bayu, Ayah game center (petugas kebersihan), ksatria SENJA_09, Mbak Kasir, Nek Ijah, Dimas, Mila, Bima teman sekelas, Nayla
   | 'ayahojol' | 'dion' | 'pakrt' | 'ibubiru' | 'nadiamuda' | 'nadiadew'   // GEN Z 004-006 (10 Des): Ayah ojol, Dion, Pak RT, Ibu 005, Nadia remaja + dewasa
-  | 'ibupaket' | 'kurir' | 'sopir' | 'buratna' | 'ibucuci' | 'pakguru' | 'ayahtruk';   // GEN Z 007-010 (10 Des): Ibu 007, kurir misterius, sopir Pak Hendra, Bu Ratna, Ibu 009, Pak Guru Seno, Ayah sopir truk
+  | 'ibupaket' | 'kurir' | 'sopir' | 'buratna' | 'ibucuci' | 'pakguru' | 'ayahtruk'   // GEN Z 007-010 (10 Des): Ibu 007, kurir misterius, sopir Pak Hendra, Bu Ratna, Ibu 009, Pak Guru Seno, Ayah sopir truk
+  | 'mawar_kakek' | 'bias_dita' | 'brainrot_bintang';   // BATCH25 C (14 Des): Kakek live mawar, Kak Dita hoodie ungu, Bintang kacamata+dino
 export type View = 'front' | 'side' | 'back';
 type HairStyle = 'part' | 'bob' | 'bun' | 'slick' | 'kid' | 'wave';
 type HatKind = 'fedora' | 'cloche' | 'cap' | 'boater';
@@ -130,6 +131,9 @@ export const LOOKS: Record<Who, Look> = {
   mechanic: {skin: '#eac8a8', hair: '#2a1f1a', hairStyle: 'part', hat: 'cap', hatCol: '#2a5f9a', outfit: 'overalls', main: '#ece0c6', second: '#2a5f9a', accent: '#f2b234', bigArms: true, wide: 1.1, shoe: '#3a2620'},
   baker: {skin: '#fbeadb', hair: '#8a4a2a', hairStyle: 'wave', outfit: 'dress', main: '#e88aa0', second: '#f4ead6', accent: '#b2391f', dots: '#fbe3ea', apron: true, shoe: '#4a2418'},
   mary: {skin: '#f8e6d6', hair: '#5a2e1e', hairStyle: 'bun', hat: 'boater', hatCol: '#3a2a3a', hatBand: '#d8a040', outfit: 'dress', main: '#a8382e', second: '#f4ead6', accent: '#3a2a3a', shoe: '#2a1d1a'},
+  mawar_kakek: {skin: '#f4dcc6', hair: '#eceae6', hairStyle: 'part', hat: 'cap', hatCol: '#1c1c1e', outfit: 'vest', main: '#6b4a2a', second: '#efe4cc', accent: '#c8432a', pants: '#5a4030', glasses: true, scale: 0.95, shoe: '#2a1d1a'},   // KAKEK (33_mawar): peci hitam, kacamata tebal, sarung kotak cokelat
+  bias_dita: {skin: '#f8e6d6', hair: '#3a2a1e', hairStyle: 'bob', outfit: 'vest', main: '#7a4a9a', second: '#f8f4ea', accent: '#f2b234', pants: '#3a3a48', scale: 0.97, shoe: '#2a1d1a'},   // KAK DITA (35_bias): rambut sebahu, hoodie ungu
+  brainrot_bintang: {skin: '#f0d2b6', hair: '#17120f', hairStyle: 'kid', outfit: 'kid', main: '#3f9a4a', second: '#f8f4ea', accent: '#e07830', glasses: true, scale: 0.62, headK: 1.12, shoe: '#2a1d1a'},   // BINTANG (36_brainrot): 8 th, rambut jabrik, kacamata (oranye = accent), kaos dinosaurus hijau
 };
 
 // ---------- SHAPE language per character (see review_shape/SHAPE_GUIDE.md) ----------
@@ -220,6 +224,9 @@ export const SHAPES: Record<Who, Shape> = {   // FACES: all heads are balls now 
   mechanic:   {w: 1.05, h: 0.97, jaw: 0.14, sq: 2.45, sk: -0.02, lean: 0.0, tilt: 0.12},
   baker:      {w: 1.02, h: 0.98, jaw: 0.02, sq: 2.05, sk: 0.03, lean: 0.01, tilt: 0.0},
   mary:       {w: 1.0, h: 0.99, jaw: -0.05, sq: 2.05, sk: -0.02, lean: -0.018, tilt: -0.12},
+  mawar_kakek: {w: 1.01, h: 0.97, jaw: 0.1, sq: 2.05, sk: -0.03, lean: 0.03, tilt: -0.05},
+  bias_dita: {w: 1.0, h: 0.98, jaw: -0.04, sq: 2.05, sk: -0.03, lean: -0.014, tilt: 0},
+  brainrot_bintang: {w: 1.02, h: 0.97, jaw: 0.04, sq: 2.0, sk: 0.03, lean: 0.0, tilt: 0},
 };
 type Pt = [number, number];
 /** filled brush stroke along a quadratic curve p0-c-p1 with width w0 -> wm (middle) -> w1 (pointed or blunt ends) */
