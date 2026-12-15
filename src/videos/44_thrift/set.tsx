@@ -158,7 +158,7 @@ export const SetBefore: React.FC<P> = ({ f, st }) => {
       })}
       {st.fx.title && <TitleCard text={st.fx.title} pos={[zone, 2.42, 7.6]} w={1.7} />}
       {st.fx.cta && CTA_LINES.map((line, i) => (
-        <TitleCard key={i} text={line} pos={[zone, 2.5 - i * 0.24, 7.4]} w={1.45} />
+        <TitleCard key={i} text={line} pos={[zone, 2.62 - i * 0.34, 7.4]} w={2.0} />
       ))}
     </group>
   );
