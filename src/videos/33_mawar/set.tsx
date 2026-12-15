@@ -32,8 +32,8 @@ function titleTexture(text: string): THREE.CanvasTexture {
 }
 const TitleCard: React.FC<{ text: string; pos: V3; w: number }> = ({ text, pos, w }) => {
   const tex = useMemo(() => titleTexture(text), [text]);
-  return (<mesh position={pos}><planeGeometry args={[w, w * 160 / 1024]} />
-    <meshBasicMaterial map={tex} transparent depthWrite={false} /></mesh>);
+  return (<mesh position={pos} renderOrder={10}><planeGeometry args={[w, w * 160 / 1024]} />
+    <meshBasicMaterial map={tex} transparent depthWrite={false} fog={false} /></mesh>);
 };
 function rose(g: CanvasRenderingContext2D, x: number, y: number, r: number) {
   g.fillStyle = '#e0487a';
@@ -146,9 +146,9 @@ export const SetBefore: React.FC<P> = ({ f, st }) => {
       })}
       {st.fx.title && <TitleCard text={st.fx.title} pos={[zone, 2.2, 7.6]} w={1.7} />}
       {st.fx.cta && (<>
-        <TitleCard text="LIHAT ORANG TUA LIVE," pos={[14, 2.5, 7.4]} w={1.5} />
-        <TitleCard text="LANGSUNG CURIGA ATAU" pos={[14, 2.27, 7.4]} w={1.5} />
-        <TitleCard text="NONTON DULU? KOMENTAR" pos={[14, 2.04, 7.4]} w={1.5} />
+        <TitleCard text="TIM LANGSUNG CURIGA" pos={[14, 2.5, 7.85]} w={1.85} />
+        <TitleCard text="ATAU TIM NONTON DULU?" pos={[14, 2.21, 7.85]} w={1.85} />
+        <TitleCard text="TULIS DI KOMENTAR!" pos={[14, 1.94, 7.85]} w={1.25} />
       </>)}
     </group>
   );

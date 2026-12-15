@@ -75,7 +75,7 @@ export const stage = (f: number): Stage => {
     fx: { ...NOFX, kertas: true, foto: true, mawar: true } };
   return { ...B, // s10 penutup + CTA mawar besar ke foto Nenek
     people: [
-      raka([13.4, 0, 7.6], { ry: 0, sit: true, ...seq(lf, [[0, 'idle', 'happy']]), gaze: [14.0, 1.9, 5.4] }),
+      raka([13.4, 0, 7.6], { ry: 0, sit: true, ...seq(lf, [[0, 'talk', 'happy'], [90, 'idle', 'happy']]), talk: lf < 88, gaze: [14.0, 1.9, 5.4] }),
       kakek([14.7, 0, 7.5], { ry: 180, sit: true, ...seq(lf, [[0, 'idle', 'happy']]), gaze: [14.0, 1.9, 5.4] }),
     ],
     fx: { ...NOFX, foto: true, mawar: true, cta: true } };
