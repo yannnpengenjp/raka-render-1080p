@@ -56,6 +56,7 @@ on:
           - 44_thrift
           - 45_rotilapis
           - 46_tiketpulang
+          - 47_ibukirim
 
 jobs:
   render:
