@@ -217,10 +217,10 @@ export const SetBefore: React.FC<P> = ({ f, st }) => {
 
       {st.fx.title && <TitleCard text={st.fx.title} pos={[zx + 0.1, 2.05, 7.6]} w={1.6} />}
       {st.fx.cta && (<>
-        <TitleCard text="PERNAH NGERASA" pos={[zx + 0.35, 1.55, 7.4]} w={1.0} />
-        <TitleCard text="'TINGGAL SATU" pos={[zx + 0.35, 1.40, 7.4]} w={1.0} />
-        <TitleCard text="KALI LAGI'?" pos={[zx + 0.35, 1.25, 7.4]} w={1.0} />
-        <TitleCard text="TULIS DI KOMENTAR." pos={[zx + 0.35, 1.10, 7.4]} w={1.0} />
+        <TitleCard text="PERNAH NGERASA" pos={[zx + 0.1, 2.45, 7.4]} w={1.85} />
+        <TitleCard text="'TINGGAL SATU" pos={[zx + 0.1, 2.13, 7.4]} w={1.85} />
+        <TitleCard text="KALI LAGI'?" pos={[zx + 0.1, 1.81, 7.4]} w={1.85} />
+        <TitleCard text="TULIS DI KOMENTAR." pos={[zx + 0.1, 1.49, 7.4]} w={1.85} />
       </>)}
     </group>
   );
