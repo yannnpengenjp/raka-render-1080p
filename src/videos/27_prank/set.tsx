@@ -28,6 +28,7 @@ function cardTexture(lines: string[], accent: string): THREE.CanvasTexture {
   });
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
+const CTA_LINES: string[] = ["SIAPA FOLLOWER", "PERTAMAMU?", "TULIS DI KOMENTAR!"];
 const ACCENT = '#f6c90e';
 export const SetBefore: React.FC<P> = ({ f }) => {
   const { name } = shotAt(f);
@@ -41,6 +42,7 @@ export const SetBefore: React.FC<P> = ({ f }) => {
   const yellowMat = useMemo(() => lookToon({ color: '#f6c90e' }), []);
   const redMat = useMemo(() => new THREE.MeshBasicMaterial({ color: '#e03a2a' }), []);
   const cardMat = useMemo(() => new THREE.MeshBasicMaterial({ map: cardTexture(sc.card, ACCENT) }), [name]);
+  const ctaMat = useMemo(() => new THREE.MeshBasicMaterial({ map: cardTexture(CTA_LINES, ACCENT), transparent: true }), []);
   const prop = sc.prop;
   return (
     <group>
@@ -136,6 +138,10 @@ export const SetBefore: React.FC<P> = ({ f }) => {
           {[-1.6, 1.6].map((dx) => (
             <mesh key={dx} material={darkMat} position={[z + dx, 0.3, 6.9]}><boxGeometry args={[0.7, 0.08, 0.45]} /></mesh>))}
         </group>)}
+      {name === 's10' && (
+        <mesh material={ctaMat} position={[z, 2.0, 7.4]}>
+          <planeGeometry args={[2.4, 1.31]} />
+        </mesh>)}
     </group>
   );
 };
