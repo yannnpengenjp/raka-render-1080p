@@ -30,8 +30,20 @@ function titleTexture(text: string): THREE.CanvasTexture {
   }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
-const TitleCard: React.FC<{ text: string; pos: V3; w: number }> = ({ text, pos, w }) => {
-  const tex = useMemo(() => titleTexture(text), [text]);
+
+function ctaTexture(text: string): THREE.CanvasTexture {
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 160;
+  const g = c.getContext('2d')!;
+  g.clearRect(0, 0, 1024, 160); g.textAlign = 'center'; g.textBaseline = 'middle';
+  let size = 96;
+  g.font = `900 ${size}px "Archivo Black", Impact, sans-serif`;
+  while (g.measureText(text).width > 940 && size > 40) { size -= 4; g.font = `900 ${size}px "Archivo Black", Impact, sans-serif`; }
+  g.strokeStyle = '#000'; g.lineJoin = 'round'; g.lineWidth = Math.max(14, size * 0.36);
+  g.strokeText(text, 512, 84); g.fillStyle = '#ffd21f'; g.fillText(text, 512, 84);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+const TitleCard: React.FC<{ text: string; pos: V3; w: number; cta?: boolean }> = ({ text, pos, w, cta }) => {
+  const tex = useMemo(() => cta ? ctaTexture(text) : titleTexture(text), [text, cta]);
   return (<mesh position={pos}><planeGeometry args={[w, w * 160 / 1024]} />
     <meshBasicMaterial map={tex} transparent depthWrite={false} /></mesh>);
 };
@@ -174,9 +186,10 @@ export const SetBefore: React.FC<P> = ({ f, st }) => {
       })}
       {st.fx.title && <TitleCard text={st.fx.title} pos={[0, 2.35, 7.6]} w={1.7} />}
       {st.fx.cta && (<>
-        <TitleCard text="TIM KETAHUAN ATAU" pos={[0.55, 2.3, 7.4]} w={1.35} />
-        <TitleCard text="PURA-PURA NGGAK TAHU?" pos={[0.55, 2.07, 7.4]} w={1.35} />
-        <TitleCard text="TULIS DI KOMENTAR" pos={[0.55, 1.84, 7.4]} w={1.35} />
+        <TitleCard text="KAMU TIM KETAHUAN," pos={[-0.55, 2.58, 7.5]} w={1.55} cta />
+        <TitleCard text="ATAU TIM PURA-PURA" pos={[-0.55, 2.34, 7.5]} w={1.55} cta />
+        <TitleCard text="NGGAK TAHU?" pos={[-0.55, 2.1, 7.5]} w={1.55} cta />
+        <TitleCard text="TULIS DI KOMENTAR!" pos={[-0.55, 1.84, 7.5]} w={1.15} cta />
       </>)}
     </group>
   );

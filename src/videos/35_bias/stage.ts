@@ -73,6 +73,6 @@ export const stage = (f: number): Stage => {
     ],
     fx: { ...NOFX, layar: true, bintang: true } };
   return { ...B, // s10 poster Nova + foto Raka-Dita berbintang + CTA
-    people: [raka([-0.8, 0, 7.6], { ry: 0, sit: true, ...seq(lf, [[0, 'idle', 'happy']]), gaze: [-1.5, 1.95, 5.42] })],
-    fx: { ...NOFX, foto: true, bintang: true, cta: lf >= 140 } };
+    people: [raka([-0.8, 0, 7.6], { ry: 0, sit: true, ...seq(lf, [[0, 'idle', 'happy'], [133, 'talk', 'happy']]), talk: lf >= 133 && lf < 240, gaze: [-1.5, 1.95, 5.42] })],
+    fx: { ...NOFX, foto: true, bintang: true, cta: lf >= 133 } };  // CTA VO 56.21 (lf133)
 };
