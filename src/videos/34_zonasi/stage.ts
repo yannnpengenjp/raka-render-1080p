@@ -79,7 +79,7 @@ export const stage = (f: number): Stage => {
     fx: { ...NOFX, pintu: true } };
   return { ...B, // s10 pagi gerbang: bayar nasi uduk pertama + CTA
     people: [
-      raka([-13.3, 0, 7.6], { ry: 180, ...seq(lf, [[0, 'present', 'happy']]), gaze: [-14.9, 1.1, 7.5] }),
+      raka([-13.3, 0, 7.6], { ry: 180, ...seq(lf, [[0, 'talk', 'happy']]), talk: lf < 106, gaze: [-14.9, 1.1, 7.5] }),
       nek([-14.9, 0, 7.5], { ry: 0, ...seq(lf, [[0, 'idle', 'happy']]), gaze: [-13.3, 1.2, 7.6] }),
       kevin([-12.5, 0, 7.9], { ry: 180, ...seq(lf, [[0, 'idle', 'happy']]), gaze: [-13.3, 1.2, 7.6] }),
     ],
