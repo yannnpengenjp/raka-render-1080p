@@ -91,7 +91,7 @@ export const stage = (f: number): Stage => {
     fx: { ...NOFX, huruf: true } };
   return { ...B, // s10 buku halaman baru "Kakak = rumah" + CTA
     people: [
-      raka([-0.9, 0, 7.6], { ry: 0, sit: true, ...seq(lf, [[0, 'idle', 'happy']]), gaze: [0.7, 0.9, 7.5] }),
+      raka([-0.9, 0, 7.6], { ry: 0, sit: true, ...seq(lf, [[0, 'talk', 'happy'], [88, 'idle', 'happy']]), talk: lf < 86, gaze: [0.7, 0.9, 7.5] }),
       bintang([0.7, 0, 7.5], { ry: 180, sit: true, ...seq(lf, [[0, 'idle', 'happy']]), gaze: [-0.9, 1.1, 7.6] }),
     ],
     fx: { ...NOFX, buku: true, halaman: true, cta: true } };

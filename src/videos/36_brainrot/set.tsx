@@ -33,7 +33,7 @@ function titleTexture(text: string): THREE.CanvasTexture {
 const TitleCard: React.FC<{ text: string; pos: V3; w: number }> = ({ text, pos, w }) => {
   const tex = useMemo(() => titleTexture(text), [text]);
   return (<mesh position={pos}><planeGeometry args={[w, w * 160 / 1024]} />
-    <meshBasicMaterial map={tex} transparent depthWrite={false} /></mesh>);
+    <meshBasicMaterial map={tex} transparent depthWrite={false} fog={false} /></mesh>);
 };
 function dino(g: CanvasRenderingContext2D, x: number, y: number, s: number) {
   g.fillStyle = '#3f9a4a';
@@ -146,9 +146,11 @@ export const SetBefore: React.FC<P> = ({ f, st }) => {
       })}
       {st.fx.title && <TitleCard text={st.fx.title} pos={[zone, 2.3, 7.6]} w={1.7} />}
       {st.fx.cta && (<>
-        <TitleCard text="KATA ANEH APA YANG" pos={[0, 2.45, 7.4]} w={1.45} />
-        <TitleCard text="TERNYATA PUNYA ARTI?" pos={[0, 2.22, 7.4]} w={1.45} />
-        <TitleCard text="TULIS DI KOMENTAR" pos={[0, 1.99, 7.4]} w={1.45} />
+        <mesh position={[0, 2.17, 7.35]} renderOrder={9}><planeGeometry args={[2.05, 0.98]} />
+          <meshBasicMaterial color="#17172e" transparent opacity={0.88} depthWrite={false} fog={false} /></mesh>
+        <TitleCard text="TIM SIGMA" pos={[0, 2.45, 7.4]} w={1.85} />
+        <TitleCard text="ATAU TIM RIZZ?" pos={[0, 2.16, 7.4]} w={1.85} />
+        <TitleCard text="TULIS DI KOMENTAR!" pos={[0, 1.89, 7.4]} w={1.25} />
       </>)}
     </group>
   );

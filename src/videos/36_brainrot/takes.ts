@@ -21,5 +21,5 @@ export const TAKES: Take[] = [
   { name: 's7', keys: [K(1267 / 30, ['teenraka', 'prop:buku'], 'MS', -20, 4, 40, { track: 6 })] },
   { name: 's8', keys: [K(1336 / 30, ['kidraka12', 'brainrot_bintang'], 'MS', -20, 4, 40, { track: 6 })] },
   { name: 's9', keys: [K(1597 / 30, ['teenraka', 'brainrot_bintang'], 'MS', -20, 4, 40, { track: 6 })] },
-  { name: 's10', keys: [K(1710 / 30, ['teenraka', 'brainrot_bintang'], 'MS', -20, 4, 40, { track: 6 })] },
+  { name: 's10', keys: [K(1693 / 30, ['teenraka', 'brainrot_bintang'], 'MS', -20, 4, 40, { track: 6 })] },
 ];
