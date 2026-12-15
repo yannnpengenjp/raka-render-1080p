@@ -1,6 +1,6 @@
 // "Loker HP Nomor Sembilan" — staging (10 adegan, 60 detik). Naskah #021.
 // Audio asli: beats s1 0.00 s2 6.68 s3 13.91 s4 17.54 s5 21.98 s6 27.23
-// s7 35.78 s8 40.71 s9 54.72 s10 57.10 (timeline.ts dari timing asli).
+// s7 35.33 s8 40.21 s9 54.12 s10 56.45 CTA VO (gap dirapatkan 0.10, 15 Des).
 // ZONA: SEKOLAH x0 (lorong loker/kelas s1,s2,s4,s5,s6,s7), KANTIN-KEBUN
 // x-14 (misi surat s3), PASAR x+14 (flashback Ibu s8, lapak s9/s10).
 // Motif: "klang" loker + garis hijau muda wangi minyak kayu putih.
@@ -91,7 +91,7 @@ export const stage = (f: number): Stage => {
     fx: { ...NOFX, lapak: true, surat: true, wangi: true } };
   return { ...B, // s10 penutup + CTA: Raka jaga lapak, Ibu tidur di bangku
     people: [
-      raka([13.4, 0, 7.6], { ry: 0, ...seq(lf, [[0, 'present', 'happy']]), gaze: [15.0, 1.1, 7.6] }),
+      raka([13.4, 0, 7.6], { ry: 0, ...seq(lf, [[0, 'present', 'happy'], [2, 'talk', 'happy']]), talk: lf >= 2 && lf < 98, gaze: [15.0, 1.1, 7.6] }),
       ibu([14.2, 0, 8.1], { ry: 180, sit: true, ...seq(lf, [[0, 'idle', 'closed']]), gaze: [14.0, 1.0, 6.9] }),
       pembeli([15.2, 0, 7.6], { ry: 180, ...seq(lf, [[0, 'idle', 'happy']]), gaze: [13.4, 1.2, 7.6] }),
     ],

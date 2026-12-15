@@ -158,9 +158,9 @@ export const SetBefore: React.FC<P> = ({ f, st }) => {
       ))}
       {st.fx.title && <TitleCard text={st.fx.title} pos={[zone, 2.15, 7.6]} w={1.7} />}
       {st.fx.cta && (<>
-        <TitleCard text="SETUJU HP DISITA" pos={[14, 2.25, 7.4]} w={1.5} />
-        <TitleCard text="DI SEKOLAH?" pos={[14, 2.02, 7.4]} w={1.5} />
-        <TitleCard text="TULIS DI KOMENTAR" pos={[14, 1.79, 7.4]} w={1.5} />
+        <TitleCard text="TIM HP DISITA" pos={[14, 2.32, 7.4]} w={1.85} />
+        <TitleCard text="ATAU TIM BEBAS?" pos={[14, 2.03, 7.4]} w={1.85} />
+        <TitleCard text="TULIS DI KOMENTAR!" pos={[14, 1.76, 7.4]} w={1.25} />
       </>)}
     </group>
   );
