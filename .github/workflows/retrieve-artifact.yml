@@ -27,4 +27,4 @@ jobs:
         run: |
           ls -lh dl
           gh release create "retrieve-${{ inputs.run_id }}" --repo "$GITHUB_REPOSITORY" --title "retrieve ${{ inputs.run_id }}" --notes "artifact relay" || true
-          gh release upload "retrieve-${{ inputs.run_id }}" dl/* --repo "$GITHUB_REPOSITORY" --clobber
+          mkdir -p parts && for f in dl/*; do split -b 2M -d -a 3 "$f" "parts/$(basename $f).part"; done && ls -lh parts && gh release upload "retrieve-${{ inputs.run_id }}" parts/* --repo "$GITHUB_REPOSITORY" --clobber
