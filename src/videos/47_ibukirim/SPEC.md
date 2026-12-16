@@ -81,3 +81,17 @@ label nama kotak, hook kontras, sinkron beat-per-beat)
   (rig tidak punya grip HP); kartu layar raksasa adalah prop utama agar
   teks terbaca. Catatan s4 baris ketiga ("yang susah") hanya di caption VO,
   kartu menampilkan dua baris pertama agar huruf tetap besar.
+
+## Perbaikan v3 (16 Des 2026 — kontinuitas prop, keluhan Edrian)
+- Lembar kontinuitas tertulis: CONTINUITY.md (tabel per adegan/beat).
+- Casing HP dibedakan: Raka hijau (selalu tangan kanan), Ibu ungu-pink
+  (tangan kiri s1-s2 / nakas s3-s6), Ayah biru (tangan Ayah s6-s10).
+- s5 rantai terlihat: HP Ibu diambil nakas->tangan kiri lf2-22, dimatikan
+  lf44, ditaruh kembali nakas lf50-80 tetap terlihat mati; HP Raka menyala
+  lf89. Layar HP kecil idle/chat/notif berubah hanya pada kata pemicu.
+- Kartu raksasa zoom dari HP fisik; kartu gelap awal adegan dihapus;
+  nakas+lampu tetap s2-s5; jam/plate membesar halus; chip/judul/CTA tidak
+  terpotong; HP Ayah tidak hilang s8, diangkat s9; HP Raka diambil naik s10.
+- Gates PASS hard=0 warnings=4 (EDGE walk-in Ayah s6 disengaja).
+- Thumbnail final: ~/workspace/pov-series/thumbnail-47-ep47.jpg (standar
+  terkunci poin 12 skill; tidak diubah).

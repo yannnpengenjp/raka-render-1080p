@@ -119,12 +119,23 @@ function cards() {
     { t: 'Rp3.030', s: 104, c: '#7dffb0' }, { t: '"Sudah makan,', s: 72 }, { t: 'Yah."', s: 72 }]);
   return CARDS;
 }
-const smallPhone = (lit: boolean) => tex(200, 380, (g) => {
-  g.fillStyle = '#0a0a10'; rr(g, 4, 4, 192, 372, 34); g.fill();
-  g.fillStyle = lit ? '#bfe3ff' : '#161a24'; rr(g, 18, 18, 164, 344, 26); g.fill();
-  if (lit) { g.fillStyle = '#1f9d55'; rr(g, 18, 18, 164, 74, 26); g.fill(); g.fillRect(18, 66, 164, 26);
-    g.fillStyle = '#123'; g.textAlign = 'center'; g.font = '900 44px system-ui'; g.fillText('Rp', 100, 170);
-    g.font = '900 40px system-ui'; g.fillText('3.030', 100, 222); }
+// HP fisik: casing dibedakan warna agar penonton melacak pemiliknya
+// (Raka hijau, Ibu ungu-pink, Ayah biru). Status layar: off/idle(jam)/notif(Rp)/chat.
+type PhoneVar = 'raka' | 'ibu' | 'ayah';
+type PhoneState = 'off' | 'idle' | 'notif' | 'chat';
+const CASING: Record<PhoneVar, string> = { raka: '#1f9d55', ibu: '#b04a8a', ayah: '#2f5fd0' };
+const smallPhone = (v: PhoneVar, st: PhoneState) => tex(200, 380, (g) => {
+  g.fillStyle = CASING[v]; rr(g, 2, 2, 196, 376, 36); g.fill();
+  g.fillStyle = '#0a0a10'; rr(g, 16, 16, 168, 348, 30); g.fill();
+  g.fillStyle = st === 'off' ? '#141824' : '#d9ecff'; rr(g, 30, 30, 140, 320, 22); g.fill();
+  g.textAlign = 'center';
+  if (st === 'idle') { g.fillStyle = '#33507a'; g.font = '900 46px system-ui'; g.fillText('03.03', 100, 190); }
+  if (st === 'notif') { g.fillStyle = '#1f9d55'; rr(g, 30, 30, 140, 70, 22); g.fill(); g.fillRect(30, 78, 140, 22);
+    g.fillStyle = '#123'; g.font = '900 44px system-ui'; g.fillText('Rp', 100, 175);
+    g.font = '900 40px system-ui'; g.fillText('3.030', 100, 227); }
+  if (st === 'chat') { g.fillStyle = '#2f5fd0'; rr(g, 30, 30, 140, 70, 22); g.fill(); g.fillRect(30, 78, 140, 22);
+    g.fillStyle = '#fff'; rr(g, 36, 130, 128, 84, 20); g.fill();
+    g.fillStyle = '#33507a'; g.font = '900 34px system-ui'; g.fillText('Bro...', 100, 182); }
 });
 const clockTex = () => tex(360, 360, (g) => {
   g.fillStyle = '#e9e2cf'; g.beginPath(); g.arc(180, 180, 168, 0, 7); g.fill();
@@ -192,25 +203,38 @@ const Boxes: React.FC<{ list: BoxT[] }> = ({ list }) => {
     <mesh key={i} material={mats[b[6]]} position={[b[0], b[1], b[2]]}><boxGeometry args={[b[3], b[4], b[5]]} /></mesh>
   ))}</>;
 };
-const Card: React.FC<{ t: THREE.CanvasTexture; pos: V3; w: number; h: number; lf: number; at: number }> =
-  ({ t, pos, w, h, lf, at }) => {
+const Card: React.FC<{ t: THREE.CanvasTexture; pos: V3; w: number; h: number; lf: number; at: number; from?: V3 }> =
+  ({ t, pos, w, h, lf, at, from }) => {
     const mat = useMemo(() => new THREE.MeshBasicMaterial({ map: t, transparent: true }), [t]);
     if (lf < at) return null;
-    const k = ease((lf - at) / 7), s = 0.82 + 0.18 * k;
-    return <mesh material={mat} position={[pos[0], pos[1] - (1 - k) * 0.12, pos[2]]} scale={[s, s, 1]}>
+    // kartu = zoom layar HP fisik: membesar DARI posisi HP pada kata pemicu
+    const k = ease((lf - at) / 8);
+    const px = from ? lerp(from[0], pos[0], k) : pos[0];
+    const py = from ? lerp(from[1], pos[1], k) : pos[1] - (1 - k) * 0.12;
+    const sc = from ? 0.16 + 0.84 * k : 0.9 + 0.1 * k;
+    return <mesh material={mat} position={[px, py, pos[2]]} scale={[sc, sc, 1]}>
       <planeGeometry args={[w, h]} /></mesh>;
   };
-const Phone: React.FC<{ lit: boolean; pos: V3; rot?: [number, number, number]; s?: number }> = ({ lit, pos, rot, s = 1 }) => {
-  const mats = useMemo(() => ({
-    on: new THREE.MeshBasicMaterial({ map: smallPhone(true), transparent: true }),
-    off: new THREE.MeshBasicMaterial({ map: smallPhone(false), transparent: true }),
-  }), []);
-  return <mesh material={lit ? mats.on : mats.off} position={pos} rotation={rot ?? [0, 0, -0.08]} scale={[s, s, 1]}>
+const Phone: React.FC<{ v: PhoneVar; st: PhoneState; pos: V3; rot?: [number, number, number]; s?: number }> = ({ v, st, pos, rot, s = 1 }) => {
+  const mats = useMemo(() => {
+    const m: Record<string, THREE.Material> = {};
+    for (const vv of ['raka', 'ibu', 'ayah'] as PhoneVar[])
+      for (const ss of ['off', 'idle', 'notif', 'chat'] as PhoneState[])
+        m[vv + ss] = new THREE.MeshBasicMaterial({ map: smallPhone(vv, ss), transparent: true });
+    return m;
+  }, []);
+  return <mesh material={mats[v + st]} position={pos} rotation={rot ?? [0, 0, -0.08]} scale={[s, s, 1]}>
     <planeGeometry args={[0.21, 0.4]} /></mesh>;
 };
-const Clock: React.FC<{ pos: V3; r: number; emph: boolean; lf: number }> = ({ pos, r, emph, lf }) => {
+// Posisi kanonik prop (CONTINUITY.md): HP Raka tangan kanan, HP Ibu tangan kiri / nakas.
+const HP_R: V3 = [0.02, 0.92, 7.48];
+const HP_L: V3 = [-0.57, 0.88, 7.48];
+const HP_NAKAS: V3 = [0.7, 0.8, 7.5];
+const NAKAS_ROT: [number, number, number] = [-0.5, 0, -0.06];
+const Clock: React.FC<{ pos: V3; r: number; emphK: number; lf: number }> = ({ pos, r, emphK, lf }) => {
   const mat = useMemo(() => new THREE.MeshBasicMaterial({ map: clockTex(), transparent: true }), []);
-  const s = emph ? 1.28 + 0.03 * Math.sin(lf * 0.35) : 1;
+  const emph = emphK > 0.5;
+  const s = 1 + 0.28 * emphK + (emph ? 0.03 * Math.sin(lf * 0.35) : 0);
   return <group position={pos}>
     {emph && <mesh position={[0, 0, -0.02]}><ringGeometry args={[r * 1.3, r * 1.42, 40]} />
       <meshBasicMaterial color="#ffd97a" transparent opacity={0.9} /></mesh>}
@@ -263,11 +287,6 @@ function nightBg(shot: string): BoxT[] {
     b.push([-0.32, 0.5, 7.55, 1.15, 0.07, 0.62, '#3a2c4e']);
     b.push([-0.8, 0.24, 7.55, 0.08, 0.48, 0.5, '#2c2140']);
     b.push([0.16, 0.24, 7.55, 0.08, 0.48, 0.5, '#2c2140']);
-  }
-  if (shot === 's5') { // meja jauh kanan: HP Ibu diletakkan di sini
-    b.push([0.78, 0.62, 7.5, 0.72, 0.07, 0.55, '#3a2c4e']);
-    b.push([0.5, 0.3, 7.5, 0.08, 0.6, 0.45, '#2c2140']);
-    b.push([1.06, 0.3, 7.5, 0.08, 0.6, 0.45, '#2c2140']);
   }
   return b;
 }
@@ -325,14 +344,21 @@ export const SetBefore: React.FC<P> = ({ f, st }) => {
     let list = kitchen ? kitchenBg(name) : nightBg(name);
     if (name === 's1') list = [...list, ...bed(0.55, 0.38, '#5a6cae')];
     if (name === 's6') list = [...list, ...bed(-0.5, 0.44, '#5a6cae')];
-    if (name === 's2' || name === 's4') list = [...list, [0.92, 0.3, 7.3, 0.62, 0.6, 0.55, '#2c3763'], [0.92, 0.72, 7.3, 0.3, 0.24, 0.3, '#f0c070']]; // nakas + lampu hangat
+    if (name === 's2' || name === 's3' || name === 's4' || name === 's5') list = [...list, [0.8, 0.32, 7.32, 0.66, 0.64, 0.55, '#2c3763'], [0.8, 0.66, 7.32, 0.72, 0.05, 0.6, '#3a2c4e'], [0.98, 0.84, 7.22, 0.26, 0.3, 0.26, '#f0c070']]; // nakas + lampu hangat (tetap s2-s5)
     return list;
   }, [name, kitchen]);
 
-  // s5: HP Ibu bergerak dari tangan Raka ke meja jauh lf22-56, layar mati lf44
-  const ibuPhoneK = ease((lf - 22) / 34);
-  const ibuPhonePos: V3 = [lerp(0.02, 0.78, ibuPhoneK), lerp(0.92, 0.7, ibuPhoneK) + Math.sin(ibuPhoneK * Math.PI) * 0.14, lerp(7.45, 7.5, ibuPhoneK)];
+  // s5 rantai aksi HP Ibu: diambil nakas->tangan kiri lf2-22, dimatikan lf44
+  // (kata "kumatikan"), ditaruh kembali ke nakas lf50-80 dan TETAP di sana.
+  const pickK = ease((lf - 2) / 20), putK = ease((lf - 50) / 30);
+  const ibuS5: V3 = lf < 50
+    ? [lerp(HP_NAKAS[0], HP_L[0], pickK), lerp(HP_NAKAS[1], HP_L[1], pickK) + Math.sin(pickK * Math.PI) * 0.16, 7.5]
+    : [lerp(HP_L[0], HP_NAKAS[0], putK), lerp(HP_L[1], HP_NAKAS[1], putK) + Math.sin(putK * Math.PI) * 0.16, 7.5];
+  const ibuS5Rot: [number, number, number] = lf < 50
+    ? [-0.5 * (1 - pickK), 0, lerp(-0.06, 0.1, pickK)]
+    : [-0.5 * putK, 0, lerp(0.1, -0.06, putK)];
   const hugK = ease((lf - 75) / 17);
+  const ayahS6X = 1.12 - 0.4 * ease((lf - 57) / 63); // sama dengan stage.ts
 
   return (
     <group>
@@ -341,48 +367,52 @@ export const SetBefore: React.FC<P> = ({ f, st }) => {
       <Boxes list={furn} />
       {!kitchen && <mesh material={glowMat} position={[0.1, 1.35, 6.2]}><planeGeometry args={[2.6, 2.6]} /></mesh>}
       {!kitchen && <Clock pos={[-0.3, 2.4, 5.5]} r={0.27} lf={lf}
-        emph={(name === 's2' && lf >= 136) || (name === 's6' && lf >= 114)} />}
+        emphK={name === 's2' ? ease((lf - 136) / 14) : name === 's6' ? ease((lf - 114) / 14) : 0} />}
 
       {name === 's1' && <>
-        {/* dua HP fisik: HP Raka menyala (kanan), HP Ibu gelap (kiri) */}
-        <Phone lit pos={[0.02, 0.92, 7.48]} />
-        <Phone lit={false} pos={[-0.74, 0.88, 7.48]} rot={[0, 0, 0.1]} />
-        <Card t={C.notif} pos={[0.45, 1.78, 7.0]} w={0.98} h={1.22} lf={lf} at={49} />
-        <Chip text="IBU" bg="#7a4a6a" pos={[0.66, 1.0, 7.5]} lf={lf} at={41} />
-        {lf >= 131 && <mesh material={zzzMat} position={[0.8, 1.06 + 0.04 * Math.sin(lf * 0.12), 7.55]}>
+        {/* HP Raka hijau tangan kanan idle->notif lf49; HP Ibu ungu tangan kiri idle */}
+        <Phone v="raka" st={lf >= 49 ? 'notif' : 'idle'} pos={HP_R} />
+        <Phone v="ibu" st="idle" pos={HP_L} rot={[0, 0, 0.1]} />
+        <Card t={C.notif} pos={[0.42, 1.74, 7.0]} w={1.02} h={1.28} lf={lf} at={49} from={HP_R} />
+        <Chip text="IBU" bg="#7a4a6a" pos={[0.58, 1.02, 7.5]} lf={lf} at={41} />
+        {lf >= 131 && <mesh material={zzzMat} position={[0.66, 1.2 + 0.04 * Math.sin(lf * 0.12), 7.55]}>
           <planeGeometry args={[0.42, 0.42]} /></mesh>}
       </>}
       {name === 's2' && <>
-        <Phone lit pos={[0.02, 0.92, 7.48]} />
-        {lf < 9 && <Card t={C.dark} pos={[0.42, 1.74, 7.0]} w={1.02} h={1.28} lf={lf} at={0} />}
-        {lf >= 9 && lf < 91 && <Card t={C.hp2a} pos={[0.42, 1.74, 7.0]} w={1.02} h={1.28} lf={lf} at={9} />}
+        {/* malam yang sama: kedua HP tetap di tangan yang sama seperti s1 */}
+        <Phone v="raka" st={lf >= 9 ? 'notif' : 'idle'} pos={HP_R} />
+        <Phone v="ibu" st="idle" pos={HP_L} rot={[0, 0, 0.1]} />
+        {lf >= 9 && lf < 91 && <Card t={C.hp2a} pos={[0.42, 1.74, 7.0]} w={1.02} h={1.28} lf={lf} at={9} from={HP_R} />}
         {lf >= 91 && <Card t={C.hp2b} pos={[0.42, 1.74, 7.0]} w={1.02} h={1.28} lf={lf} at={91} />}
       </>}
       {name === 's3' && <>
-        {/* piring kosong BESAR di meja depan Raka sejak awal; penekanan lf146 */}
+        {/* besoknya: HP Raka tangan kanan; HP Ibu beristirahat idle di nakas */}
+        <Phone v="raka" st={lf >= 35 ? 'notif' : 'idle'} pos={HP_R} />
+        <Phone v="ibu" st="idle" pos={HP_NAKAS} rot={NAKAS_ROT} />
         <mesh material={plateMat} position={[-0.32, 0.66, 7.62]} rotation={[-0.32, 0, 0]}
-          scale={lf >= 146 ? [1.14, 1.14, 1] : [1, 1, 1]}><planeGeometry args={[0.82, 0.52]} /></mesh>
-                {lf < 35 && <Card t={C.dark} pos={[0.42, 1.74, 7.0]} w={1.02} h={1.28} lf={lf} at={0} />}
-        {lf >= 35 && lf < 77 && <Card t={C.hp3a} pos={[0.42, 1.74, 7.0]} w={1.02} h={1.28} lf={lf} at={35} />}
+          scale={[1 + 0.14 * ease((lf - 146) / 14), 1 + 0.14 * ease((lf - 146) / 14), 1]}><planeGeometry args={[0.82, 0.52]} /></mesh>
+        {lf >= 35 && lf < 77 && <Card t={C.hp3a} pos={[0.42, 1.74, 7.0]} w={1.02} h={1.28} lf={lf} at={35} from={HP_R} />}
         {lf >= 77 && <Card t={C.hp3b} pos={[0.42, 1.74, 7.0]} w={1.02} h={1.28} lf={lf} at={77} />}
       </>}
       {name === 's4' && <>
-        <Phone lit pos={[0.02, 0.92, 7.48]} />
-        {lf < 8 && <Card t={C.dark} pos={[0.42, 1.74, 7.0]} w={1.02} h={1.28} lf={lf} at={0} />}
-        {lf >= 8 && lf < 38 && <Card t={C.chat} pos={[0.42, 1.74, 7.0]} w={1.02} h={1.28} lf={lf} at={8} />}
+        <Phone v="raka" st={lf >= 38 ? 'notif' : 'chat'} pos={HP_R} />
+        <Phone v="ibu" st="idle" pos={HP_NAKAS} rot={NAKAS_ROT} />
+        {lf >= 8 && lf < 38 && <Card t={C.chat} pos={[0.42, 1.74, 7.0]} w={1.02} h={1.28} lf={lf} at={8} from={HP_R} />}
         {lf >= 38 && lf < 68 && <Card t={C.chatBanner} pos={[0.42, 1.74, 7.0]} w={1.02} h={1.28} lf={lf} at={38} />}
         {lf >= 68 && <Card t={C.chatFull} pos={[0.42, 1.74, 7.0]} w={1.02} h={1.28} lf={lf} at={68} />}
       </>}
       {name === 's5' && <>
-        {/* HP Ibu: dimatikan (layar gelap lf44) lalu diletakkan jauh di meja */}
-        <Phone lit={lf < 44} pos={ibuPhonePos} rot={[-1.25 * ibuPhoneK, 0, -0.08]} />
-        {/* HP Raka sendiri: gelap, menyala saat uang tetap masuk lf89 */}
-        <Phone lit={lf >= 89} pos={[-0.76, 0.88, 7.48]} rot={[0, 0, 0.1]} />
-        {lf >= 89 && lf < 111 && <Card t={C.notif} pos={[0.42, 1.74, 7.0]} w={1.02} h={1.28} lf={lf} at={89} />}
+        {/* HP Ibu diambil dari nakas, dimatikan lf44, ditaruh kembali, tetap di nakas;
+            HP Raka tangan kanan menyala lf89 (uang tetap masuk) */}
+        <Phone v="ibu" st={lf >= 44 ? 'off' : 'idle'} pos={ibuS5} rot={ibuS5Rot} />
+        <Phone v="raka" st={lf >= 89 ? 'notif' : 'idle'} pos={HP_R} />
+        {lf >= 89 && lf < 111 && <Card t={C.notif} pos={[0.42, 1.74, 7.0]} w={1.02} h={1.28} lf={lf} at={89} from={HP_R} />}
         {lf >= 111 && <Card t={C.hp5b} pos={[0.42, 1.74, 7.0]} w={1.02} h={1.28} lf={lf} at={111} />}
       </>}
       {name === 's6' && <>
-        {/* pintu dapur: gelap sebelum lf57, cahaya hangat + tumpahan cahaya sesudahnya */}
+        {/* kedua HP beristirahat di atas selimut samping Raka; HP Ibu mati, HP Raka idle */}
+        <Phone v="raka" st="idle" pos={[-0.02, 0.66, 7.62]} rot={[-0.55, 0, -0.06]} />
+        <Phone v="ibu" st="off" pos={[0.26, 0.66, 7.62]} rot={[-0.55, 0, 0.06]} />
         <Boxes list={[
           [0.62, 1.32, 6.55, 0.74, 2.34, 0.08, lf >= 57 ? '#f2c06a' : '#2a3358'],
           [0.2, 1.32, 6.68, 0.11, 2.5, 0.16, '#3a2c4e'],
@@ -392,16 +422,17 @@ export const SetBefore: React.FC<P> = ({ f, st }) => {
         {lf >= 57 && <mesh position={[0.45, 0.03, 7.35]} rotation={[-Math.PI / 2, 0, 0.25]}>
           <planeGeometry args={[0.85, 1.7]} />
           <meshBasicMaterial color="#f2c06a" transparent opacity={0.4} depthWrite={false} /></mesh>}
+        {/* HP Ayah biru sudah di tangannya sejak berjalan masuk (lanjut ke s7) */}
+        {lf >= 57 && <Phone v="ayah" st="idle" pos={[ayahS6X - 0.45, 0.92, 7.15]} />}
       </>}
       {name === 's7' && <>
-        <Chip text="AYAH" bg="#1e3a5f" pos={[0.5, 1.52, 7.5]} lf={lf} at={48} />
-        {/* HP fisik di tangan Ayah; teks AKUN IBU hanya lf48+ */}
-        <Phone lit pos={[0.05, 0.92, 7.48]} />
-        {lf < 48 && <Card t={C.akunA} pos={[0, 2.02, 7.0]} w={0.9} h={1.0} lf={lf} at={0} />}
-        {lf >= 48 && <Card t={C.akunB} pos={[0, 2.02, 7.0]} w={0.9} h={1.0} lf={lf} at={48} />}
+        <Chip text="AYAH" bg="#1e3a5f" pos={[0.46, 1.5, 7.5]} lf={lf} at={48} />
+        {/* HP Ayah biru di tangannya (lanjutan s6); tangan Raka kosong, HP-nya di kamar */}
+        <Phone v="ayah" st={lf >= 48 ? 'notif' : 'idle'} pos={[0.05, 0.92, 7.48]} />
+        {lf >= 48 && <Card t={C.akunB} pos={[0, 2.0, 7.0]} w={0.96} h={1.05} lf={lf} at={48} from={[0.05, 0.92, 7.48]} />}
       </>}
       {name === 's8' && <>
-        {/* gelas teh fisik BESAR di meja + uap; tanpa sign teks */}
+        {/* gelas teh besar di meja; HP Ayah diturunkan di sampingnya, tetap terlihat */}
         <mesh material={teaMat} position={[0, 0.84, 7.62]}><planeGeometry args={[0.46, 0.64]} /></mesh>
         {[0, 1].map((i) => (
           <mesh key={i} material={steamMat}
@@ -409,25 +440,32 @@ export const SetBefore: React.FC<P> = ({ f, st }) => {
             rotation={[0, 0, 0.12 * Math.sin(lf * 0.07 + i)]}>
             <planeGeometry args={[0.22, 0.4]} /></mesh>
         ))}
+        <Phone v="ayah" st="idle" pos={[0.38, 0.74, 7.5]} rot={[-0.35, 0, 0.12]} />
       </>}
       {name === 's9' && <>
-        <Phone lit pos={[0.05, 0.92, 7.48]} />
-        {lf < 41 && <Card t={C.hp9a} pos={[0, 1.98, 7.0]} w={1.0} h={1.05} lf={lf} at={0} />}
-        {lf >= 41 && <Card t={C.hp9b} pos={[0, 1.98, 7.0]} w={1.0} h={1.05} lf={lf} at={41} />}
+        {/* Ayah mengangkat HP-nya dari posisi turun s8 (aksi lf0-18) */}
+        <Phone v="ayah" st="notif" pos={[lerp(0.38, 0.05, ease(lf / 18)), lerp(0.74, 0.92, ease(lf / 18)), 7.48]}
+          rot={[-0.35 * (1 - ease(lf / 18)), 0, lerp(0.12, -0.08, ease(lf / 18))]} />
+        {lf < 41 && <Card t={C.hp9a} pos={[0, 2.0, 7.0]} w={0.96} h={1.05} lf={lf} at={0} />}
+        {lf >= 41 && <Card t={C.hp9b} pos={[0, 2.0, 7.0]} w={0.96} h={1.05} lf={lf} at={41} />}
       </>}
       {name === 's10' && <>
-        <Phone lit={lf >= 26} pos={[-0.02 + 0.2 * hugK, 0.94, 7.48]} />
-        <Phone lit={lf >= 62} pos={[0.72 - 0.1 * hugK, 0.66, 7.48]} />
-        {lf >= 26 && lf < 62 && <Card t={C.hp10a} pos={[0, 1.98, 7.0]} w={0.96} h={1.05} lf={lf} at={26} />}
-        {lf >= 62 && lf < 92 && <Card t={C.hp10b} pos={[0, 1.98, 7.0]} w={0.96} h={1.05} lf={lf} at={62} />}
-        {/* CTA teks BESAR bertahap sinkron kata: lf92 / 137 (tim langsung peluk) / 157 (tim pura-pura) */}
-        {st.fx.cta >= 1 && <Title text="KALAU AYAHMU GENGSI" pos={[0, 2.62, 7.35]} w={1.38} />}
-        {st.fx.cta >= 1 && <Title text="BILANG SAYANG?" pos={[0, 2.36, 7.35]} w={1.38} />}
-        {st.fx.cta >= 2 && <Title text="TIM LANGSUNG PELUK" pos={[0, 2.08, 7.35]} w={1.38} />}
-        {st.fx.cta >= 3 && <Title text="ATAU TIM PURA-PURA" pos={[0, 1.82, 7.35]} w={1.38} />}
-        {st.fx.cta >= 3 && <Title text="TIDAK TAHU?" pos={[0, 1.58, 7.35]} w={1.38} />}
+        {/* HP Raka diambil naik ke tangan kanan lf0-20, kirim lf26;
+            HP Ayah menyala lf62; peluk lf75-92 kedua HP diturunkan, tetap terlihat */}
+        <Phone v="raka" st={lf >= 26 ? 'notif' : 'idle'}
+          pos={[lerp(lerp(-0.02, HP_R[0], ease(lf / 20)), 0.1, hugK),
+                lerp(lerp(0.42, HP_R[1], ease(lf / 20)), 0.66, hugK), 7.48]} />
+        <Phone v="ayah" st={lf >= 62 ? 'notif' : 'idle'}
+          pos={[lerp(0.6, 0.52, hugK), lerp(0.74, 0.64, hugK), 7.48]} rot={[0, 0, 0.1]} />
+        {lf >= 26 && lf < 62 && <Card t={C.hp10a} pos={[0, 2.0, 7.0]} w={0.96} h={1.05} lf={lf} at={26} from={HP_R} />}
+        {lf >= 62 && lf < 92 && <Card t={C.hp10b} pos={[0, 2.0, 7.0]} w={0.96} h={1.05} lf={lf} at={62} />}
+        {st.fx.cta >= 1 && <Title text="KALAU AYAHMU GENGSI" pos={[0, 2.62, 7.35]} w={1.22} />}
+        {st.fx.cta >= 1 && <Title text="BILANG SAYANG?" pos={[0, 2.36, 7.35]} w={1.22} />}
+        {st.fx.cta >= 2 && <Title text="TIM LANGSUNG PELUK" pos={[0, 2.08, 7.35]} w={1.22} />}
+        {st.fx.cta >= 3 && <Title text="ATAU TIM PURA-PURA" pos={[0, 1.82, 7.35]} w={1.22} />}
+        {st.fx.cta >= 3 && <Title text="TIDAK TAHU?" pos={[0, 1.58, 7.35]} w={1.22} />}
       </>}
-      {st.fx.title && <Title text={st.fx.title} pos={[0, 2.62, 7.35]} w={1.38} />}
+      {st.fx.title && <Title text={st.fx.title} pos={[0, 2.62, 7.35]} w={1.22} />}
     </group>
   );
 };

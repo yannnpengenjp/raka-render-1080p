@@ -55,20 +55,20 @@ export const stage = (f: number): Stage => {
     ], fx: NOFX };
   if (name === 's4') return { ...B, // chat teman lf8 DULU, notifikasi menimpa lf38, catatan lf68
     people: [
-      raka([-0.48, 0, 7.2], { ry: 0, ...seq(lf, [[0, 'idle', 'worried'], [38, 'present', 'surprised'], [68, 'present', 'worried']]),
+      raka([-0.48, 0, 7.2], { ry: 0, ...seq(lf, [[0, 'present', 'worried'], [38, 'present', 'surprised'], [68, 'present', 'worried']]),
         gaze: [0.42, 1.7, 7.0] }),
     ], fx: NOFX };
   if (name === 's5') return { ...B, // HP Ibu dimatikan+diletakkan jauh lf22-56, HP Raka menyala lf89, catatan lf111
     people: [
       raka([-0.48, 0, 7.2], { ry: 0, ...seq(lf, [[0, 'present', 'worried'], [89, 'present', 'shock']]),
-        gaze: lf < 56 ? [0.15, 0.95, 7.3] : [0.42, 1.7, 7.0] }),
+        gaze: lf < 22 ? [0.3, 0.85, 7.4] : lf < 80 ? [-0.3, 0.9, 7.4] : [0.42, 1.7, 7.0] }),
     ], fx: NOFX };
   if (name === 's6') return { ...B, // pura-pura tidur mata TERBUKA di kasur; cahaya+langkah Ayah lf57, jam lf114
     people: [
       raka([-0.5, -0.05, 7.25], { ry: 0, sit: true, ...seq(lf, [[0, 'idle', 'worried'], [57, 'idle', 'surprised']]),
         gaze: [0.62, 1.3, 6.9] }),
       // Ayah baru masuk frame saat kata "dengar langkah" (27.61s = lf57), berjalan pelan di pintu bercahaya
-      ...(lf >= 57 ? [darso([0.95 - 0.23 * ease((lf - 57) / 63), 0, 6.95],
+      ...(lf >= 57 ? [darso([1.12 - 0.4 * ease((lf - 57) / 63), 0, 6.95],
         { ry: 180, ...seq(lf, [[57, 'walk', 'neutral'], [125, 'idle', 'neutral']]), gaze: [-0.5, 0.8, 7.25] })] : []),
     ], fx: NOFX };
   if (name === 's7') return { ...B, // TWIST dapur hangat: Ayah pegang HP akun Ibu, Raka di pintu; teks AKUN IBU lf48
