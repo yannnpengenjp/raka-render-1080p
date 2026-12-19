@@ -76,9 +76,9 @@ export const SetBefore: React.FC<P> = ({ f, st }) => {
       </>}
       {name === 's5' && <>
         <Phone v="raka" st={lf >= 50 ? 'notif' : 'idle'} pos={HP_R} />
-        {lf >= 50 && lf < 98 && <Card t={C.tag1} pos={[0.05, 1.95, 7.0]} w={0.62} h={0.78} lf={lf} at={50} from={HP_R} rotZ={-0.06} />}
-        {lf >= 61 && lf < 98 && <Card t={C.tag2} pos={[0.48, 1.82, 7.02]} w={0.62} h={0.78} lf={lf} at={61} rotZ={0.05} />}
-        {lf >= 72 && lf < 98 && <Card t={C.tag3} pos={[0.9, 1.95, 7.0]} w={0.62} h={0.78} lf={lf} at={72} rotZ={-0.04} />}
+        {lf >= 50 && lf < 98 && <Card t={C.tag1} pos={[-0.08, 1.95, 7.0]} w={0.52} h={0.66} lf={lf} at={50} from={HP_R} rotZ={-0.06} />}
+        {lf >= 61 && lf < 98 && <Card t={C.tag2} pos={[0.3, 1.82, 7.02]} w={0.52} h={0.66} lf={lf} at={61} rotZ={0.05} />}
+        {lf >= 72 && lf < 98 && <Card t={C.tag3} pos={[0.68, 1.95, 7.0]} w={0.52} h={0.66} lf={lf} at={72} rotZ={-0.04} />}
         {lf >= 98 && <Card t={C.total9} pos={[0.42, 1.74, 7.0]} w={1.02} h={1.28} lf={lf} at={98} />}
       </>}
       {name === 's6' && <>
@@ -89,9 +89,9 @@ export const SetBefore: React.FC<P> = ({ f, st }) => {
       </>}
       {name === 's7' && <>
         {/* HP Raka di saku hoodie (tangan kanan bawah), indikator REC lf175 kata "merekam" */}
-        <Phone v="raka" st={lf >= 186 ? 'rec' : 'off'} pos={[-0.02, 0.64, 7.48]} s={0.9} />
+        <Phone v="raka" st={lf >= 186 ? 'rec' : 'off'} pos={[-0.2, 0.56, 7.48]} s={0.9} />
         <Chip text="KAK DIMAS" bg="#2a2a34" pos={[0.42, 1.78, 7.5]} lf={lf} at={38} />
-        {lf >= 186 && <mesh position={[0.1, 0.88, 7.55]} scale={[recPulse, recPulse, 1]}>
+        {lf >= 186 && <mesh position={[-0.08, 0.8, 7.55]} scale={[recPulse, recPulse, 1]}>
           <circleGeometry args={[0.045, 24]} /><meshBasicMaterial color="#e8433a" /></mesh>}
         {lf >= 186 && <Chip text="● REC" bg="#8a2a3a" pos={[0.3, 2.15, 7.5]} lf={lf} at={186} />}
       </>}
@@ -109,15 +109,15 @@ export const SetBefore: React.FC<P> = ({ f, st }) => {
       {name === 's10' && <>
         <Phone v="raka" st="rec" pos={HP_R} />
         {lf >= 30 && lf < 57 && <Card t={C.rec} pos={[0.42, 1.74, 7.0]} w={1.02} h={1.28} lf={lf} at={30} from={HP_R} />}
-        {st.fx.cta >= 1 && <Title text="REKAMANNYA DIPAKAI" pos={[0, 2.45, 7.35]} w={1.3} />}
-        {st.fx.cta >= 2 && <Title text="ATAU DIHAPUS?" pos={[0, 2.12, 7.35]} w={1.3} />}
-        {lf >= 96 && <Title text="TULIS DI KOMENTAR" pos={[0, 1.72, 7.35]} w={1.05} />}
-        {lf >= 150 && <Title text="PART 2 BESOK" pos={[0, 1.45, 7.35]} w={1.05} />}
+        {st.fx.cta >= 1 && <Title text="REKAMANNYA DIPAKAI" pos={[0, 2.45, 7.35]} w={1.44} />}
+        {st.fx.cta >= 2 && <Title text="ATAU DIHAPUS?" pos={[0, 2.12, 7.35]} w={1.44} />}
+        {lf >= 96 && <Title text="TULIS DI KOMENTAR" pos={[0, 1.72, 7.35]} w={1.24} />}
+        {lf >= 150 && <Title text="PART 2 BESOK" pos={[0, 1.45, 7.35]} w={1.24} />}
       </>}
       {st.fx.title && (st.fx.title.length > 22
-        ? <><Title text={st.fx.title.slice(0, st.fx.title.lastIndexOf(' ', 20))} pos={[0, 2.68, 7.35]} w={1.3} />
-            <Title text={st.fx.title.slice(st.fx.title.lastIndexOf(' ', 20) + 1)} pos={[0, 2.42, 7.35]} w={1.3} /></>
-        : <Title text={st.fx.title} pos={[0, 2.62, 7.35]} w={1.3} />)}
+        ? <><Title text={st.fx.title.slice(0, st.fx.title.lastIndexOf(' ', 20))} pos={[0, 2.68, 7.35]} w={1.44} />
+            <Title text={st.fx.title.slice(st.fx.title.lastIndexOf(' ', 20) + 1)} pos={[0, 2.42, 7.35]} w={1.44} /></>
+        : <Title text={st.fx.title} pos={[0, 2.62, 7.35]} w={1.44} />)}
     </group>
   );
 };

@@ -117,14 +117,14 @@ export const SetBefore: React.FC<P> = ({ f, st }) => {
         <mesh material={babyMat} position={[0.42, 0.72, 7.45]}><planeGeometry args={[0.48, 0.56]} /></mesh>
         <Chip text="IBU" bg="#5a6a5e" pos={[-0.55, 1.6, 7.45]} lf={lf} at={0} />
         <Chip text="ISTRI KAKAK" bg="#7a3b4a" pos={[0.55, 1.6, 7.45]} lf={lf} at={0} />
-        {st.fx.cta >= 1 && <Title text="DIBANTU" pos={[0, 2.45, 7.35]} w={1.3} />}
-        {st.fx.cta >= 2 && <Title text="ATAU DIBIARKAN?" pos={[0, 2.12, 7.35]} w={1.3} />}
-        {lf >= 166 && <Title text="PART 3 BESOK" pos={[0, 1.72, 7.35]} w={1.05} />}
+        {st.fx.cta >= 1 && <Title text="DIBANTU" pos={[0, 2.45, 7.35]} w={1.44} />}
+        {st.fx.cta >= 2 && <Title text="ATAU DIBIARKAN?" pos={[0, 2.12, 7.35]} w={1.44} />}
+        {lf >= 166 && <Title text="PART 3 BESOK" pos={[0, 1.72, 7.35]} w={1.24} />}
       </>}
       {st.fx.title && (st.fx.title.length > 22
-        ? <><Title text={st.fx.title.slice(0, st.fx.title.lastIndexOf(' ', 20))} pos={[0, 2.68, 7.35]} w={1.3} />
-            <Title text={st.fx.title.slice(st.fx.title.lastIndexOf(' ', 20) + 1)} pos={[0, 2.42, 7.35]} w={1.3} /></>
-        : <Title text={st.fx.title} pos={[0, 2.62, 7.35]} w={1.3} />)}
+        ? <><Title text={st.fx.title.slice(0, st.fx.title.lastIndexOf(' ', 20))} pos={[0, 2.68, 7.35]} w={1.44} />
+            <Title text={st.fx.title.slice(st.fx.title.lastIndexOf(' ', 20) + 1)} pos={[0, 2.42, 7.35]} w={1.44} /></>
+        : <Title text={st.fx.title} pos={[0, 2.62, 7.35]} w={1.44} />)}
     </group>
   );
 };
