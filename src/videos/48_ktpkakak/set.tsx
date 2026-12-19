@@ -77,8 +77,8 @@ export const SetBefore: React.FC<P> = ({ f, st }) => {
       {name === 's5' && <>
         <Phone v="raka" st={lf >= 50 ? 'notif' : 'idle'} pos={HP_R} />
         {lf >= 50 && lf < 98 && <Card t={C.tag1} pos={[0.05, 1.95, 7.0]} w={0.62} h={0.78} lf={lf} at={50} from={HP_R} rotZ={-0.06} />}
-        {lf >= 61 && lf < 98 && <Card t={C.tag2} pos={[0.48, 1.82, 7.02]} w={0.62} h={0.78} lf={lf} at={61} from={HP_R}={0.05} />}
-        {lf >= 72 && lf < 98 && <Card t={C.tag3} pos={[0.9, 1.95, 7.0]} w={0.62} h={0.78} lf={lf} at={72} from={HP_R}={-0.04} />}
+        {lf >= 61 && lf < 98 && <Card t={C.tag2} pos={[0.48, 1.82, 7.02]} w={0.62} h={0.78} lf={lf} at={61} rotZ={0.05} />}
+        {lf >= 72 && lf < 98 && <Card t={C.tag3} pos={[0.9, 1.95, 7.0]} w={0.62} h={0.78} lf={lf} at={72} rotZ={-0.04} />}
         {lf >= 98 && <Card t={C.total9} pos={[0.42, 1.74, 7.0]} w={1.02} h={1.28} lf={lf} at={98} />}
       </>}
       {name === 's6' && <>
