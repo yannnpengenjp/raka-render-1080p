@@ -30,60 +30,60 @@ export const stage = (f: number): Stage => {
   const B = { carts: [], extra: [], cars: [], meters: [], things: {}, clock: 3, nStoryCars: 0 };
 
   if (name === 's1') return { ...B, // HOOK saldo 47 ribu
-    people: [raka([-0.42, 0, 7.2], { ry: 0, ...seq(lf, [[0, 'present', 'worried'], [23, 'present', 'shock']]),
+    people: [raka([-0.42, 0, 7.2], { ry: 0, ...seq(lf, [[0, 'present', 'worried'], [28, 'present', 'shock']]),
       gaze: [0.42, 1.7, 7.0] })],
-    fx: { ...NOFX, title: lf >= 58 ? 'TABUNGANKU TINGGAL 47 RIBU' : null } };
+    fx: { ...NOFX, title: lf >= 53 ? 'TABUNGANKU TINGGAL 47 RIBU' : null } };
   if (name === 's2') return { ...B, // flashback menabung -> hilang semalam
-    people: [raka([-0.42, 0, 7.2], { ry: 0, ...seq(lf, [[0, 'present', 'happy'], [85, 'present', 'surprised'], [123, 'slump', 'shock']]),
-      gaze: lf < 85 ? [-0.1, 0.8, 7.5] : [0.42, 1.7, 7.0] })],
-    fx: { ...NOFX, title: lf >= 123 ? 'TABUNGAN 2 TAHUN HILANG SEMALAM' : null } };
+    people: [raka([-0.42, 0, 7.2], { ry: 0, ...seq(lf, [[0, 'present', 'happy'], [101, 'present', 'surprised'], [145, 'slump', 'shock']]),
+      gaze: lf < 101 ? [-0.1, 0.8, 7.5] : [0.42, 1.7, 7.0] })],
+    fx: { ...NOFX, title: lf >= 145 ? 'TABUNGAN 2 TAHUN HILANG SEMALAM' : null } };
   if (name === 's3') return { ...B, // pinjol atas namaku, KTP dipakai Kak Dimas
-    people: [raka([-0.42, 0, 7.2], { ry: 0, ...seq(lf, [[0, 'present', 'worried'], [73, 'present', 'shock'], [115, 'present', 'angry']]),
+    people: [raka([-0.42, 0, 7.2], { ry: 0, ...seq(lf, [[0, 'present', 'worried'], [98, 'present', 'shock'], [141, 'present', 'angry']]),
       gaze: [0.42, 1.7, 7.0] })],
-    fx: { ...NOFX, title: lf >= 104 ? 'PINJOL ATAS NAMAKU?!' : null } };
+    fx: { ...NOFX, title: lf >= 121 ? 'PINJOL ATAS NAMAKU?!' : null } };
   if (name === 's4') return { ...B, // Ibu di dapur membelakangi, membela kakak
     people: [
-      raka([-0.47, 0, 7.2], { ry: 0, ...seq(lf, [[0, 'present', 'worried'], [70, 'slump', 'sad']]), gaze: [0.47, 1.1, 7.2] }),
-      ibraka([0.5, 0, 7.05], { ry: 180, view: 'back', ...seq(lf, [[0, 'idle', 'neutral'], [70, 'talk', 'worried'], [146, 'idle', 'sad']]),
-        talk: lf >= 70 && lf < 146, gaze: [-0.47, 1.1, 7.2] }),
+      raka([-0.47, 0, 7.2], { ry: 0, ...seq(lf, [[0, 'present', 'worried'], [62, 'slump', 'sad']]), gaze: [0.47, 1.1, 7.2] }),
+      ibraka([0.5, 0, 7.05], { ry: 180, view: 'back', ...seq(lf, [[0, 'idle', 'neutral'], [62, 'talk', 'worried'], [122, 'idle', 'sad']]),
+        talk: lf >= 62 && lf < 122, gaze: [-0.47, 1.1, 7.2] }),
     ],
-    fx: { ...NOFX, title: lf >= 70 ? 'IBU MALAH MEMBELA KAKAK' : null } };
+    fx: { ...NOFX, title: lf >= 62 ? 'IBU MALAH MEMBELA KAKAK' : null } };
   if (name === 's5') return { ...B, // 3 aplikasi, total 9 juta
-    people: [raka([-0.42, 0, 7.2], { ry: 0, ...seq(lf, [[0, 'present', 'worried'], [35, 'present', 'surprised'], [70, 'present', 'shock']]),
+    people: [raka([-0.42, 0, 7.2], { ry: 0, ...seq(lf, [[0, 'present', 'worried'], [50, 'present', 'surprised'], [98, 'present', 'shock']]),
       gaze: [0.42, 1.7, 7.0] })],
-    fx: { ...NOFX, title: lf >= 81 ? '3 APLIKASI, 9 JUTA?!' : null } };
+    fx: { ...NOFX, title: lf >= 98 ? '3 APLIKASI, 9 JUTA?!' : null } };
   if (name === 's6') return { ...B, // penagih datang, yang dicari aku
     people: [
-      raka([-0.47, 0, 7.2], { ry: 0, ...seq(lf, [[0, 'idle', 'worried'], [52, 'present', 'surprised'], [125, 'slump', 'shock']]),
+      raka([-0.47, 0, 7.2], { ry: 0, ...seq(lf, [[0, 'idle', 'worried'], [40, 'present', 'surprised'], [97, 'slump', 'shock']]),
         gaze: [0.47, 1.1, 7.2] }),
-      ...(lf >= 10 ? [penagih([1.15 - 0.65 * ease((lf - 10) / 32), 0, 7.15],
-        { ry: 180, ...seq(lf, [[10, 'walk', 'angry'], [42, 'present', 'angry']]), gaze: [-0.47, 1.1, 7.2] })] : []),
+      ...(lf >= 8 ? [penagih([1.15 - 0.65 * ease((lf - 8) / 32), 0, 7.15],
+        { ry: 180, ...seq(lf, [[8, 'walk', 'angry'], [40, 'present', 'angry']]), gaze: [-0.47, 1.1, 7.2] })] : []),
     ],
-    fx: { ...NOFX, title: lf >= 125 ? 'YANG DITAGIH MALAH AKU' : null } };
+    fx: { ...NOFX, title: lf >= 97 ? 'YANG DITAGIH MALAH AKU' : null } };
   if (name === 's7') return { ...B, // malam: Dimas mengaku, HP Raka merekam di saku
     people: [
-      raka([-0.47, 0, 7.2], { ry: 0, ...seq(lf, [[0, 'idle', 'worried'], [113, 'idle', 'angry'], [175, 'idle', 'surprised']]),
+      raka([-0.47, 0, 7.2], { ry: 0, ...seq(lf, [[0, 'idle', 'worried'], [110, 'idle', 'angry'], [186, 'idle', 'surprised']]),
         gaze: [0.47, 1.1, 7.2] }),
-      kakdimas([0.5, 0, 7.2], { ry: 180, ...seq(lf, [[0, 'idle', 'sad'], [51, 'talk', 'sad'], [124, 'slump', 'sad']]),
-        talk: lf >= 51 && lf < 124, gaze: [-0.47, 1.1, 7.2] }),
+      kakdimas([0.5, 0, 7.2], { ry: 180, ...seq(lf, [[0, 'idle', 'sad'], [56, 'talk', 'sad'], [118, 'slump', 'sad']]),
+        talk: lf >= 56 && lf < 118, gaze: [-0.47, 1.1, 7.2] }),
     ],
-    fx: { ...NOFX, title: lf >= 175 ? 'DIA NGGAK TAHU DIREKAM' : null } };
+    fx: { ...NOFX, title: lf >= 186 ? 'DIA NGGAK TAHU DIREKAM' : null } };
   if (name === 's8') return { ...B, // Raka melawan di dapur, rekaman di aku
     people: [
-      raka([-0.47, 0, 7.2], { ry: 0, ...seq(lf, [[0, 'present', 'angry'], [105, 'present', 'proud']]), gaze: [0.47, 1.1, 7.2] }),
-      ibraka([0.5, 0, 7.2], { ry: 180, ...seq(lf, [[0, 'idle', 'worried'], [105, 'slump', 'sad']]), gaze: [-0.47, 1.1, 7.2] }),
+      raka([-0.47, 0, 7.2], { ry: 0, ...seq(lf, [[0, 'present', 'angry'], [104, 'present', 'proud']]), gaze: [0.47, 1.1, 7.2] }),
+      ibraka([0.5, 0, 7.2], { ry: 180, ...seq(lf, [[0, 'idle', 'worried'], [104, 'slump', 'sad']]), gaze: [-0.47, 1.1, 7.2] }),
     ],
-    fx: { ...NOFX, title: lf >= 105 ? 'REKAMANNYA ADA DI AKU' : null } };
+    fx: { ...NOFX, title: lf >= 104 ? 'REKAMANNYA ADA DI AKU' : null } };
   if (name === 's9') return { ...B, // cliffhanger: Ibu yang kasih KTP
     people: [
-      raka([-0.47, 0, 7.2], { ry: 0, ...seq(lf, [[0, 'present', 'worried'], [118, 'slump', 'shock']]), gaze: [0.47, 1.1, 7.2] }),
-      ibraka([0.5, 0, 7.2], { ry: 180, ...seq(lf, [[0, 'slump', 'sad'], [118, 'talk', 'sad'], [204, 'slump', 'sad']]),
-        talk: lf >= 118 && lf < 204, gaze: [-0.47, 1.1, 7.2] }),
+      raka([-0.47, 0, 7.2], { ry: 0, ...seq(lf, [[0, 'present', 'worried'], [120, 'slump', 'shock']]), gaze: [0.47, 1.1, 7.2] }),
+      ibraka([0.5, 0, 7.2], { ry: 180, ...seq(lf, [[0, 'slump', 'sad'], [120, 'talk', 'sad'], [200, 'slump', 'sad']]),
+        talk: lf >= 120 && lf < 200, gaze: [-0.47, 1.1, 7.2] }),
     ],
-    fx: { ...NOFX, title: lf >= 170 ? 'IBU YANG KASIH KTP-KU?!' : null } };
+    fx: { ...NOFX, title: lf >= 182 ? 'IBU YANG KASIH KTP-KU?!' : null } };
   // s10 CTA moral
   return { ...B,
-    people: [raka([-0.42, 0, 7.2], { ry: 0, ...seq(lf, [[0, 'present', 'sad'], [71, 'present', 'worried']]),
+    people: [raka([-0.42, 0, 7.2], { ry: 0, ...seq(lf, [[0, 'present', 'sad'], [57, 'present', 'worried']]),
       gaze: [0.42, 1.7, 7.0] })],
-    fx: { ...NOFX, cta: lf >= 102 ? 2 : lf >= 71 ? 1 : 0 } };
+    fx: { ...NOFX, cta: lf >= 78 ? 2 : lf >= 57 ? 1 : 0 } };
 };

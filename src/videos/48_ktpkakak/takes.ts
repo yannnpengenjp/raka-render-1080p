@@ -13,9 +13,9 @@ export const FLASHES: import('../../engine/camera/takes_api').Flash[] = [];
 const T = (name: string, frame: number, subs: string[]) =>
   ({ name, keys: [K(frame/30, subs, 'ECU', -6, 3, 36, { track: 6, push: 1.0, sy: -0.22 })] } as Take);
 export const TAKES: Take[] = [
-  T('s1',0,["raka","prop:card"]), T('s2',134,["raka","prop:card"]),
-  T('s3',294,["raka","prop:card"]), T('s4',468,["raka","ibraka","prop:top"]),
-  T('s5',622,["raka","prop:card"]), T('s6',792,["raka","prop:door"]),
-  T('s7',935,["raka","kakdimas","prop:top"]), T('s8',1139,["raka","ibraka","prop:top"]),
-  T('s9',1314,["raka","ibraka","prop:top"]), T('s10',1523,["raka","prop:card"]),
+  T('s1',0,["raka","prop:card"]), T('s2',136,["raka","prop:card"]),
+  T('s3',311,["raka","prop:card"]), T('s4',526,["raka","ibraka","prop:top"]),
+  T('s5',656,["raka","prop:card"]), T('s6',840,["raka","prop:door"]),
+  T('s7',962,["raka","kakdimas","prop:top"]), T('s8',1179,["raka","ibraka","prop:top"]),
+  T('s9',1365,["raka","ibraka","prop:top"]), T('s10',1579,["raka","prop:card"]),
 ];
