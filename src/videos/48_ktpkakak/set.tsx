@@ -98,26 +98,26 @@ export const SetBefore: React.FC<P> = ({ f, st }) => {
       {name === 's8' && <>
         <Phone v="raka" st={lf >= 104 ? 'rec' : 'idle'} pos={HP_R} />
         <Chip text="IBU" bg="#5a6a5e" pos={[0.42, 1.78, 7.5]} lf={lf} at={19} />
-        {lf >= 104 && <Card t={C.rec} pos={[0, 2.05, 7.0]} w={0.92} h={1.1} lf={lf} at={104} from={HP_R} />}
+        {lf >= 104 && <Card t={C.rec} pos={[0, 1.92, 7.0]} w={0.92} h={1.1} lf={lf} at={104} from={HP_R} />}
       </>}
       {name === 's9' && <>
         <Phone v="raka" st="rec" pos={hpS9} />
         <Chip text="IBU" bg="#5a6a5e" pos={[0.42, 1.78, 7.5]} lf={lf} at={28} />
         <Tears pos={[0.5, 1.28, 7.55]} lf={lf} at={13} />
-        {lf >= 182 && <Card t={C.ktp} pos={[0, 2.1, 7.0]} w={1.15} h={0.72} lf={lf} at={182} />}
+        {lf >= 182 && <Card t={C.ktp} pos={[0, 1.9, 7.0]} w={1.15} h={0.72} lf={lf} at={182} />}
       </>}
       {name === 's10' && <>
         <Phone v="raka" st="rec" pos={HP_R} />
         {lf >= 30 && lf < 57 && <Card t={C.rec} pos={[0.42, 1.74, 7.0]} w={1.02} h={1.28} lf={lf} at={30} from={HP_R} />}
-        {st.fx.cta >= 1 && <Title text="REKAMANNYA DIPAKAI" pos={[0, 2.45, 7.35]} w={1.44} />}
-        {st.fx.cta >= 2 && <Title text="ATAU DIHAPUS?" pos={[0, 2.12, 7.35]} w={1.44} />}
-        {lf >= 96 && <Title text="TULIS DI KOMENTAR" pos={[0, 1.72, 7.35]} w={1.24} />}
-        {lf >= 150 && <Title text="PART 2 BESOK" pos={[0, 1.45, 7.35]} w={1.24} />}
+        {st.fx.cta >= 1 && <Title text="REKAMANNYA DIPAKAI" pos={[0, 2.32, 7.65]} w={1.3} />}
+        {st.fx.cta >= 2 && <Title text="ATAU DIHAPUS?" pos={[0, 2.04, 7.65]} w={1.3} />}
+        {lf >= 96 && <Title text="TULIS DI KOMENTAR" pos={[0, 1.72, 7.65]} w={1.24} />}
+        {lf >= 150 && <Title text="PART 2 BESOK" pos={[0, 1.45, 7.65]} w={1.24} />}
       </>}
       {st.fx.title && (st.fx.title.length > 22
-        ? <><Title text={st.fx.title.slice(0, st.fx.title.lastIndexOf(' ', 20))} pos={[0, 2.68, 7.35]} w={1.44} />
-            <Title text={st.fx.title.slice(st.fx.title.lastIndexOf(' ', 20) + 1)} pos={[0, 2.42, 7.35]} w={1.44} /></>
-        : <Title text={st.fx.title} pos={[0, 2.62, 7.35]} w={1.44} />)}
+        ? <><Title text={st.fx.title.slice(0, st.fx.title.lastIndexOf(' ', 20))} pos={[0, 2.52, 7.65]} w={1.28} />
+            <Title text={st.fx.title.slice(st.fx.title.lastIndexOf(' ', 20) + 1)} pos={[0, 2.34, 7.65]} w={1.28} /></>
+        : <Title text={st.fx.title} pos={[0, 2.46, 7.65]} w={1.28} />)}
     </group>
   );
 };

@@ -67,11 +67,11 @@ export const SetBefore: React.FC<P> = ({ f, st }) => {
         {/* KTP fisik: di tangan Ibu sejak awal, diserahkan terlihat lf99-124, lalu di tangan Dimas */}
         <mesh material={ktpMat} position={ktpPos} rotation={[0, 0, lerp(-0.08, 0.1, ktpK)]}>
           <planeGeometry args={[0.44, 0.275]} /></mesh>
-        {lf >= 124 && <Card t={C.ktp} pos={[0, 2.1, 7.0]} w={1.15} h={0.72} lf={lf} at={124} />}
+        {lf >= 124 && <Card t={C.ktp} pos={[0, 1.9, 7.0]} w={1.15} h={0.72} lf={lf} at={124} />}
       </>}
       {name === 's3' && <>
         <Phone v="raka" st="rec" pos={HP_R} />
-        {lf >= 16 && <Card t={C.rec} pos={[0, 2.05, 7.0]} w={0.92} h={1.1} lf={lf} at={16} from={HP_R} />}
+        {lf >= 16 && <Card t={C.rec} pos={[0, 1.92, 7.0]} w={0.92} h={1.1} lf={lf} at={16} from={HP_R} />}
         <Chip text="IBU" bg="#5a6a5e" pos={[0.42, 1.78, 7.5]} lf={lf} at={79} />
       </>}
       {name === 's4' && <>
@@ -117,14 +117,14 @@ export const SetBefore: React.FC<P> = ({ f, st }) => {
         <mesh material={babyMat} position={[0.42, 0.72, 7.45]}><planeGeometry args={[0.48, 0.56]} /></mesh>
         <Chip text="IBU" bg="#5a6a5e" pos={[-0.55, 1.6, 7.45]} lf={lf} at={0} />
         <Chip text="ISTRI KAKAK" bg="#7a3b4a" pos={[0.55, 1.6, 7.45]} lf={lf} at={0} />
-        {st.fx.cta >= 1 && <Title text="DIBANTU" pos={[0, 2.45, 7.35]} w={1.44} />}
-        {st.fx.cta >= 2 && <Title text="ATAU DIBIARKAN?" pos={[0, 2.12, 7.35]} w={1.44} />}
-        {lf >= 166 && <Title text="PART 3 BESOK" pos={[0, 1.72, 7.35]} w={1.24} />}
+        {st.fx.cta >= 1 && <Title text="DIBANTU" pos={[0, 2.32, 7.65]} w={1.3} />}
+        {st.fx.cta >= 2 && <Title text="ATAU DIBIARKAN?" pos={[0, 2.04, 7.65]} w={1.3} />}
+        {lf >= 166 && <Title text="PART 3 BESOK" pos={[0, 1.72, 7.65]} w={1.24} />}
       </>}
       {st.fx.title && (st.fx.title.length > 22
-        ? <><Title text={st.fx.title.slice(0, st.fx.title.lastIndexOf(' ', 20))} pos={[0, 2.68, 7.35]} w={1.44} />
-            <Title text={st.fx.title.slice(st.fx.title.lastIndexOf(' ', 20) + 1)} pos={[0, 2.42, 7.35]} w={1.44} /></>
-        : <Title text={st.fx.title} pos={[0, 2.62, 7.35]} w={1.44} />)}
+        ? <><Title text={st.fx.title.slice(0, st.fx.title.lastIndexOf(' ', 20))} pos={[0, 2.52, 7.65]} w={1.28} />
+            <Title text={st.fx.title.slice(st.fx.title.lastIndexOf(' ', 20) + 1)} pos={[0, 2.34, 7.65]} w={1.28} /></>
+        : <Title text={st.fx.title} pos={[0, 2.46, 7.65]} w={1.28} />)}
     </group>
   );
 };
