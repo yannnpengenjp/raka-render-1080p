@@ -38,7 +38,8 @@ export type Who = 'goldman' | 'woman' | 'man' | 'grandma' | 'youngman' | 'youngw
   | 'ayahojol' | 'dion' | 'pakrt' | 'ibubiru' | 'nadiamuda' | 'nadiadew'   // GEN Z 004-006 (10 Des): Ayah ojol, Dion, Pak RT, Ibu 005, Nadia remaja + dewasa
   | 'ibupaket' | 'kurir' | 'sopir' | 'buratna' | 'ibucuci' | 'pakguru' | 'ayahtruk'   // GEN Z 007-010 (10 Des): Ibu 007, kurir misterius, sopir Pak Hendra, Bu Ratna, Ibu 009, Pak Guru Seno, Ayah sopir truk
   | 'mawar_kakek' | 'bias_dita' | 'brainrot_bintang'
-  | 'streak_juna' | 'joki_kirana' | 'wedding_laras' | 'wedding_bram' | 'wedding_ayah' | 'ujinyali_gilbert' | 'ujinyali_mbok';   // BATCH25 C (14 Des): Kakek live mawar, Kak Dita hoodie ungu, Bintang kacamata+dino
+  | 'streak_juna' | 'joki_kirana' | 'wedding_laras' | 'wedding_bram' | 'wedding_ayah' | 'ujinyali_gilbert' | 'ujinyali_mbok'
+  | 'kakdimas' | 'istridimas' | 'penagih';   // KTP KAKAK EP48/49 (19 Des): Kak Dimas, istrinya, penagih pinjol   // BATCH25 C (14 Des): Kakek live mawar, Kak Dita hoodie ungu, Bintang kacamata+dino
 export type View = 'front' | 'side' | 'back';
 type HairStyle = 'part' | 'bob' | 'bun' | 'slick' | 'kid' | 'wave';
 type HatKind = 'fedora' | 'cloche' | 'cap' | 'boater';
@@ -142,6 +143,9 @@ export const LOOKS: Record<Who, Look> = {
   wedding_ayah: {skin: '#e8cfae', hair: '#d8d4cc', hairStyle: 'part', hat: 'cap', hatCol: '#7a5a34', outfit: 'vest', main: '#6a4a34', second: '#efe4cc', accent: '#a83a2a', pants: '#4a4038', mustache: true, scale: 0.96, shoe: '#2a1d1a'},   // AYAH (41_wedding): 55 th rambut memutih, topi batik usang cokelat
   ujinyali_gilbert: {skin: '#f0d2b6', hair: '#17120f', hairStyle: 'kid', outfit: 'kid', main: '#4a6a8a', second: '#f8f4ea', accent: '#f2b234', pants: '#2a2a34', wide: 1.28, scale: 0.84, headK: 1.05, shoe: '#2a1d1a'},   // GILBERT (42_ujinyali): 17 th bertubuh besar tapi penakut
   ujinyali_mbok: {skin: '#f4dcc6', hair: '#eceae6', hairStyle: 'wave', outfit: 'dress', main: '#5a6a3a', second: '#e8e0cc', accent: '#8a9a5a', scale: 0.88, shoe: '#2a1d1a'},   // MBOK DARMI (42_ujinyali): 70 th kecil, kebaya hijau lumut, rambut putih panjang
+  kakdimas: {skin: '#e8c8a0', hair: '#17120f', hairStyle: 'slick', outfit: 'vest', main: '#2a2a34', second: '#d8dce2', accent: '#c8432a', pants: '#1c1c22', wide: 1.08, scale: 1.02, shoe: '#16161c'},   // KAK DIMAS (EP48/49): kakak Raka, rambut cepak klimis, kemeja gelap arang aksen merah — beda jelas dari Raka kuning
+  istridimas: {skin: '#f8e6d6', hair: '#2a1a12', hairStyle: 'bob', outfit: 'dress', main: '#c87a8a', second: '#f4ead6', accent: '#7a3b4a', scale: 0.96, shoe: '#4a2418'},   // ISTRI KAK DIMAS (EP49): rambut sebahu, daster pink kusam, menggendong bayi (prop)
+  penagih: {skin: '#d8b088', hair: '#17120f', hairStyle: 'part', hat: 'cap', hatCol: '#1c1c1e', outfit: 'suit', main: '#23232e', second: '#e8eaf0', accent: '#c8432a', pants: '#1c1c22', mustache: true, wide: 1.16, scale: 1.0, shoe: '#16161c'},   // PENAGIH PINJOL (EP48 s6 + EP49 s6, orang sama): badan besar, topi hitam, jas gelap, kumis
 };
 
 // ---------- SHAPE language per character (see review_shape/SHAPE_GUIDE.md) ----------
@@ -242,6 +246,9 @@ export const SHAPES: Record<Who, Shape> = {   // FACES: all heads are balls now 
   wedding_ayah: {w: 1.0, h: 0.98, jaw: 0.02, sq: 2.05, sk: -0.02, lean: 0.01, tilt: 0},
   ujinyali_gilbert: {w: 1.0, h: 0.98, jaw: 0.02, sq: 2.05, sk: -0.02, lean: 0.01, tilt: 0},
   ujinyali_mbok: {w: 1.0, h: 0.98, jaw: 0.02, sq: 2.05, sk: -0.02, lean: 0.01, tilt: 0},
+  kakdimas:   {w: 1.02, h: 0.98, jaw: 0.06, sq: 2.2, sk: 0.02, lean: 0.01, tilt: 0},      // kakak, rahang tegas, cepak
+  istridimas: {w: 1.0, h: 0.98, jaw: -0.04, sq: 2.05, sk: -0.03, lean: -0.014, tilt: 0}, // round egg, bob
+  penagih:    {w: 1.05, h: 0.97, jaw: 0.12, sq: 2.35, sk: 0.02, lean: 0.0, tilt: 0},      // square jaw besar, topi hitam
 };
 type Pt = [number, number];
 /** filled brush stroke along a quadratic curve p0-c-p1 with width w0 -> wm (middle) -> w1 (pointed or blunt ends) */

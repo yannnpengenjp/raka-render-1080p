@@ -57,6 +57,8 @@ on:
           - 45_rotilapis
           - 46_tiketpulang
           - 47_ibukirim
+          - 48_ktpkakak
+          - 49_ibuktp
 
 jobs:
   render:
