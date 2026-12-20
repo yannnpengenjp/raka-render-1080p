@@ -12,6 +12,8 @@ Config.setDelayRenderTimeoutInMilliseconds(300000);
 Config.overrideWebpackConfig((c) => {
   const v = process.env.VIDEO || '01_example';
   const full = process.env.REMOTION_LOOK === 'full';
-  const plugins = full ? [...(c.plugins ?? []), new webpack.NormalModuleReplacementPlugin(/(^|\/)chars\/(rig|charparts|faceLight)$/, (r: any) => { r.request = r.request.replace(/chars\/(rig|charparts|faceLight)$/, 'chars_full/$1'); })] : c.plugins;
+  const chibi = process.env.REMOTION_LOOK === 'chibi';   // tes rig chibi 20 Des 2026 (chars_chibi)
+  const swap = full ? 'chars_full' : chibi ? 'chars_chibi' : null;
+  const plugins = swap ? [...(c.plugins ?? []), new webpack.NormalModuleReplacementPlugin(/(^|\/)chars\/(rig|charparts|faceLight)$/, (r: any) => { r.request = r.request.replace(/chars\/(rig|charparts|faceLight)$/, swap + '/$1'); })] : c.plugins;
   return {...c, plugins, resolve: {...c.resolve, alias: {...(c.resolve?.alias ?? {}), '@story': path.resolve(process.cwd(), 'src/videos', v)}}};
 });

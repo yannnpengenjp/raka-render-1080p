@@ -1,0 +1,63 @@
+name: Render Chibi Paralel
+on:
+  workflow_dispatch:
+    inputs:
+      video:
+        required: true
+        default: 49_ibuktp_chibi
+jobs:
+  chunk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: [0, 1, 2, 3, 4, 5]
+    env:
+      VIDEO: ${{ inputs.video }}
+      REMOTION_LOOK: chibi
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - name: ffmpeg + Chrome libs
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64 libpango-1.0-0 libcairo2 libatspi2.0-0 || true
+      - run: npm ci --no-audit --no-fund && npx remotion browser ensure
+      - name: Render chunk
+        run: |
+          mkdir -p output tmp
+          A=$(( ${{ matrix.chunk }} * 300 )); B=$(( (${{ matrix.chunk }} + 1) * 300 - 1 ))
+          BASE="npx remotion render src/index.ts Preview output/chunk-${{ matrix.chunk }}.mp4 --codec h264 --concurrency=2 --frames=$A-$B --muted --scale=2 --timeout=120000"
+          TMPDIR="$PWD/tmp" timeout 3600 bash -c "$BASE --gl=angle" || TMPDIR="$PWD/tmp" timeout 3600 bash -c "$BASE"
+          ls -la output/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.chunk }}
+          path: output/chunk-${{ matrix.chunk }}.mp4
+          retention-days: 7
+  assemble:
+    needs: chunk
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      VIDEO: ${{ inputs.video }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: chunks}
+      - name: Gabung + mux audio
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          mkdir -p output
+          : > concat.txt
+          for j in 0 1 2 3 4 5; do echo "file 'chunks/chunk-$j/chunk-$j.mp4'" >> concat.txt; done
+          ffmpeg -y -f concat -safe 0 -i concat.txt -c copy silent.mp4 || ffmpeg -y -f concat -safe 0 -i concat.txt -c:v libx264 -crf 18 -preset veryfast silent.mp4
+          ffmpeg -y -i silent.mp4 -i "public/audio/${VIDEO}_final_audio.wav" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest "output/${VIDEO}_final.mp4"
+          ffprobe -v error -show_entries stream=width,height,r_frame_rate -show_entries format=duration,size -of default=noprint_wrappers=1 "output/${VIDEO}_final.mp4"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.video }}-final-1080p
+          path: output/${{ inputs.video }}_final.mp4
+          retention-days: 30
