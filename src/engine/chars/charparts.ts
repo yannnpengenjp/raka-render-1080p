@@ -7,11 +7,11 @@ export const INK = '#241726';
 // ---------- skeleton (metres, adult, before Look.scale) ----------
 export const SK = {
   T: 0.18, S: 0.18, FH: 0.035,          // FACES: thigh, shin, ankle height - legs ~0.8 head heights (RC 0.6-0.9; was 0.30/0.29 = 1.3-1.6)
-  HX: 0.06,                             // hip half spacing (front view; narrower body)
+  HX: 0.07,                             // hip half spacing (front view; narrower body)
   NECK: 0.49, HC: 0.205,                // neck pivot above hips, head centre above neck
-  SX: 0.135, SY: 0.375,                 // shoulder (front view) relative to hips (arms hug the narrower body)
+  SX: 0.15, SY: 0.375,                 // shoulder (front view) relative to hips (arms hug the narrower body)
   UA: 0.215, FA: 0.2,                   // upper arm, forearm (hands hang at the hip line, not the knees)
-  RX: 0.258, RY: 0.252,                 // FACES: head radii - white ball, h:w ~0.96 after SHAPES (RC 0.9-1.05)
+  RX: 0.275, RY: 0.268,                 // FACES: head radii - white ball, h:w ~0.96 after SHAPES (RC 0.9-1.05)
   TOP: 0.56, BOT: 0.075,                // body top above hips / bottom below hips
 };
 /** FACES: leg length removed vs the old rig (m) - in-car seats and props that sat on the old hip height move up/down by this */
@@ -19,7 +19,7 @@ export const LEG_DROP = 0.23;
 /** ENGINE v1.1: props sized to the short-legged cast. Shopping cart scale (handle 1.0 m -> 0.65 m, just above the hips; heads stay above the basket) */
 export const CART_K = 0.65;
 /** FACES: every head is an unlit near-white ball (RC #fcf7f4, luma 0.97-1.0); Look.skin is kept for big bare arms only */
-export const FACE = '#fdf9f6';
+export const FACE = '#f7d9ba';   // STICK UPGRADE: peach skin (was near-white ball), soft shading via head gradient
 const OUT = 0.0135;                     // main outline width (m) ~2.8% of head width (reference 2.5-3.2%)
 const INK_DX = 0.005, INK_DY = 0.007;   // SHAPE: brush weight - ink is heavier on the lower/back edge (offset ink under the fill)
 const LIMB = '#3a2a2c';                 // stick limbs (reference: dark sticks + ball hands)
@@ -39,7 +39,8 @@ export type Who = 'goldman' | 'woman' | 'man' | 'grandma' | 'youngman' | 'youngw
   | 'ibupaket' | 'kurir' | 'sopir' | 'buratna' | 'ibucuci' | 'pakguru' | 'ayahtruk'   // GEN Z 007-010 (10 Des): Ibu 007, kurir misterius, sopir Pak Hendra, Bu Ratna, Ibu 009, Pak Guru Seno, Ayah sopir truk
   | 'mawar_kakek' | 'bias_dita' | 'brainrot_bintang'
   | 'streak_juna' | 'joki_kirana' | 'wedding_laras' | 'wedding_bram' | 'wedding_ayah' | 'ujinyali_gilbert' | 'ujinyali_mbok'
-  | 'kakdimas' | 'istridimas' | 'penagih';   // KTP KAKAK EP48/49 (19 Des): Kak Dimas, istrinya, penagih pinjol   // BATCH25 C (14 Des): Kakek live mawar, Kak Dita hoodie ungu, Bintang kacamata+dino
+  | 'kakdimas' | 'istridimas' | 'penagih'
+  | 'ibukos' | 'bosraka' | 'tetanggakos';   // EP50 Part 3 (20 Des): ibu kos kontrakan istri kakak, bos Raka, tetangga kos Kak Dimas   // KTP KAKAK EP48/49 (19 Des): Kak Dimas, istrinya, penagih pinjol   // BATCH25 C (14 Des): Kakek live mawar, Kak Dita hoodie ungu, Bintang kacamata+dino
 export type View = 'front' | 'side' | 'back';
 type HairStyle = 'part' | 'bob' | 'bun' | 'slick' | 'kid' | 'wave';
 type HatKind = 'fedora' | 'cloche' | 'cap' | 'boater';
@@ -56,7 +57,7 @@ export const LOOKS: Record<Who, Look> = {
   man: {skin: '#f2d6bd', hair: '#2a1f1a', hairStyle: 'part', hat: 'cap', hatCol: '#5a5866', outfit: 'overalls', main: '#ece0c6', second: '#4f7fa0', accent: '#f2b234', bigArms: true, mustache: true, wide: 1.18, shoe: '#3a2620'},
   grandma: {skin: '#f8e9dc', hair: '#dedbe4', hairStyle: 'bun', outfit: 'dress', main: '#8f6aa8', second: '#f7f0e2', accent: '#f2b234', lace: true, glasses: true, scale: 0.95, shoe: '#2a1d1a'},
   youngman: {skin: '#f0d2b6', hair: '#2a1f1a', hairStyle: 'slick', hat: 'boater', hatCol: '#e8c878', hatBand: '#d0532f', outfit: 'vest', main: '#f2b234', second: '#f4ead6', accent: '#2f6f73', pants: '#384a6b', shoe: '#3a2620'},
-  raka: {skin: '#f0d2b6', hair: '#17120f', hairStyle: 'part', outfit: 'vest', main: '#f6c90e', second: '#f8f4ea', accent: '#2f6f73', pants: '#1c1c1e', shoe: '#2a1d1a'},   // RAKA (Makanan Misterius): 21yo, messy black hair, yellow hoodie over white tee, black pants — no hoodie outfit in the kit, vest is the closest body
+  raka: {skin: '#f0d2b6', hair: '#17120f', hairStyle: 'part', outfit: 'vest', main: '#f6c90e', second: '#f8f4ea', accent: '#f6c90e', pants: '#1c1c1e', shoe: '#2a1d1a'},   // RAKA (Makanan Misterius): 21yo, messy black hair, yellow hoodie over white tee, black pants — no hoodie outfit in the kit, vest is the closest body
   kidraka: {skin: '#f0d2b6', hair: '#17120f', hairStyle: 'kid', outfit: 'kid', main: '#f6c90e', second: '#f8f4ea', accent: '#2f6f73', scale: 0.64, headK: 1.12, shoe: '#2a1d1a'},   // KID RAKA (Cerita Kerupuk): young Raka, black spiky kid hair, yellow top, black pants — same identity as adult Raka
   wanita: {skin: '#f8e6d6', hair: '#3a2a1e', hairStyle: 'bun', outfit: 'dress', main: '#3f9a8c', second: '#f4ead6', accent: '#c8432a', shoe: '#4a2418'},   // WANITA (Cerita Kerupuk): the woman buyer, bun, teal dress
   murid: {skin: '#f8e6d6', hair: '#5a3a22', hairStyle: 'kid', outfit: 'kid', main: '#4a6a9a', second: '#f4ead6', accent: '#f2b234', scale: 0.64, headK: 1.12, shoe: '#3a2620'},   // MURID (Cerita Kerupuk): new student, blue top
@@ -146,6 +147,9 @@ export const LOOKS: Record<Who, Look> = {
   kakdimas: {skin: '#e8c8a0', hair: '#17120f', hairStyle: 'slick', outfit: 'vest', main: '#2a2a34', second: '#d8dce2', accent: '#c8432a', pants: '#1c1c22', wide: 1.08, scale: 1.02, shoe: '#16161c'},   // KAK DIMAS (EP48/49): kakak Raka, rambut cepak klimis, kemeja gelap arang aksen merah — beda jelas dari Raka kuning
   istridimas: {skin: '#f8e6d6', hair: '#2a1a12', hairStyle: 'bob', outfit: 'dress', main: '#c87a8a', second: '#f4ead6', accent: '#7a3b4a', scale: 0.96, shoe: '#4a2418'},   // ISTRI KAK DIMAS (EP49): rambut sebahu, daster pink kusam, menggendong bayi (prop)
   penagih: {skin: '#d8b088', hair: '#17120f', hairStyle: 'part', hat: 'cap', hatCol: '#1c1c1e', outfit: 'suit', main: '#23232e', second: '#e8eaf0', accent: '#c8432a', pants: '#1c1c22', mustache: true, wide: 1.16, scale: 1.0, shoe: '#16161c'},   // PENAGIH PINJOL (EP48 s6 + EP49 s6, orang sama): badan besar, topi hitam, jas gelap, kumis
+  ibukos: {skin: '#f0d0b2', hair: '#4a2a1e', hairStyle: 'bun', outfit: 'dress', main: '#8a4a7a', second: '#f4ead6', accent: '#d8b040', dots: '#e8dcc0', glasses: true, wide: 1.1, scale: 0.98, shoe: '#4a2418'},   // IBU KOS (EP50): sanggul, kacamata, daster ungu motif, pegang gembok besar
+  bosraka: {skin: '#eec39a', hair: '#2a2a2e', hairStyle: 'part', outfit: 'suit', main: '#2e4a6a', second: '#e8eaf0', accent: '#c8432a', pants: '#26324e', mustache: true, wide: 1.12, scale: 1.0, shoe: '#16161c'},   // BOS RAKA (EP50): kemeja biru tua, kumis, di belakang meja
+  tetanggakos: {skin: '#d8b088', hair: '#17120f', hairStyle: 'part', outfit: 'vest', main: '#5a7a3a', second: '#f4ead6', accent: '#8a6238', pants: '#4a4038', scale: 0.97, shoe: '#3a2620'},   // TETANGGA KOS (EP50): kaos hijau, menunjuk jalan + geleng kepala saja
 };
 
 // ---------- SHAPE language per character (see review_shape/SHAPE_GUIDE.md) ----------
@@ -249,6 +253,9 @@ export const SHAPES: Record<Who, Shape> = {   // FACES: all heads are balls now 
   kakdimas:   {w: 1.02, h: 0.98, jaw: 0.06, sq: 2.2, sk: 0.02, lean: 0.01, tilt: 0},      // kakak, rahang tegas, cepak
   istridimas: {w: 1.0, h: 0.98, jaw: -0.04, sq: 2.05, sk: -0.03, lean: -0.014, tilt: 0}, // round egg, bob
   penagih:    {w: 1.05, h: 0.97, jaw: 0.12, sq: 2.35, sk: 0.02, lean: 0.0, tilt: 0},      // square jaw besar, topi hitam
+  ibukos:     {w: 1.03, h: 0.97, jaw: 0.08, sq: 2.1, sk: -0.02, lean: 0.0, tilt: 0},      // ibu kos, sanggul + kacamata
+  bosraka:    {w: 1.04, h: 0.97, jaw: 0.1, sq: 2.25, sk: 0.02, lean: 0.0, tilt: 0},      // bos, rahang tegas
+  tetanggakos:{w: 1.0, h: 0.98, jaw: 0.04, sq: 2.1, sk: 0.02, lean: 0.01, tilt: 0},      // tetangga kos
 };
 type Pt = [number, number];
 /** filled brush stroke along a quadratic curve p0-c-p1 with width w0 -> wm (middle) -> w1 (pointed or blunt ends) */
@@ -448,10 +455,10 @@ export type InkFill = ReturnType<typeof primTex>;
 
 /** a limb segment hanging DOWN from its pivot (length len). kinds: arm / leg / bigU (strong upper arm) / bigF */
 // SHAPE: limbs taper toward the extremity (thigh 32->28 mm, shin 28->23, upper arm 27->23, forearm 23->19); widths match at the joints
-const LIMB_W: Record<string, [number, number]> = {leg: [0.032, 0.028], shin: [0.028, 0.023], arm: [0.027, 0.023], fore: [0.023, 0.019], bigU: [0.095, 0.08], bigF: [0.082, 0.062]};
+const LIMB_W: Record<string, [number, number]> = {leg: [0.044, 0.038], shin: [0.038, 0.032], arm: [0.038, 0.033], fore: [0.033, 0.028], bigU: [0.095, 0.08], bigF: [0.082, 0.062]};   // STICK UPGRADE: tangan/kaki berketebalan, bukan garis
 export function limbTex(kind: 'arm' | 'fore' | 'leg' | 'shin' | 'bigU' | 'bigF', len: number, skin = '#f2d6bd'): InkFill {
   const [w, w1] = LIMB_W[kind];
-  const col = kind === 'bigU' || kind === 'bigF' ? skin : LIMB;
+  const col = skin;   // STICK UPGRADE: warna dari pemanggil (lengan atas=baju, lengan bawah/kaki kulit-celana)
   const ps: Prim[] = [{t: [0, 0, 0, len, w, w1]}];
   if (kind === 'bigU') ps.push({e: [0.012, len * 0.45, 0.058, 0.08, 0]});   // biceps bulge
   const t = primTex(`limb:${kind}:${len.toFixed(3)}:${col}`, ps, col, LIMB_INK, [-w, -w / 2, w + 0.06, len + w / 2]);
@@ -467,7 +474,7 @@ export function limbTex(kind: 'arm' | 'fore' | 'leg' | 'shin' | 'bigU' | 'bigF',
 }
 export type HandK = 'fist' | 'open' | 'point' | 'thumb';
 export function handTex(kind: HandK, big = false, skin = '#f2d6bd'): InkFill {
-  const r = big ? 0.048 : 0.03, col = big ? skin : LIMB;
+  const r = big ? 0.052 : 0.04, col = skin;   // STICK UPGRADE: tangan bola kulit terbaca
   const ps: Prim[] = [];
   if (kind === 'fist') ps.push({c: [0, 0.008, r]});
   if (kind === 'open') ps.push({e: [0, 0.018, r * 1.05, r * 1.3, 0]}, {e: [r * 0.95, 0.0, r * 0.38, r * 0.62, -0.7]});
@@ -498,7 +505,7 @@ function bean(g: G, wt: number, wb: number, top: number, bot: number, bulge = 1.
   g.closePath();
 }
 export function bodyDims(L: Look, view: View) {
-  const wd = (L.wide ?? 1) * 0.84, dress = L.outfit === 'dress';   // FACES: bodies 16 % narrower -> head ~1.15-1.25x body width
+  const wd = (L.wide ?? 1) * 0.94, dress = L.outfit === 'dress';   // STICK UPGRADE: badan tidak sekurus garis (kepala tetap dominan, bukan telur chibi)
   return view === 'side' ? {wt: 0.27 * wd, wb: (dress ? 0.42 : 0.31) * wd} : {wt: 0.36 * wd, wb: (dress ? 0.52 : 0.41) * wd};
 }
 /** SHAPE: one silhouette family per outfit (see SHAPE_GUIDE): suit = trapezoid sack with firm shoulders and squared hem corners,
@@ -568,10 +575,10 @@ export function bodyTex(who: Who, view: View): PartTex {
       g.save(); g.clip(); for (let x = -0.3; x < 0.3; x += 0.022) lineP([[x, top], [x, 0]], 0.003, 'rgba(36,23,38,.12)'); g.restore();
       if (!back) {
         const bx = side ? 0.115 : 0;
-        if (!side) for (const y of [top + 0.26, top + 0.33, top + 0.4]) { g.beginPath(); g.arc(0, y, 0.009, 0, 7); fillInk(g, '#f4ead6', 0.004); }
-        g.beginPath(); g.moveTo(bx, top + 0.045); g.lineTo(bx - 0.05, top + 0.02); g.lineTo(bx - 0.05, top + 0.075); g.closePath(); fillInk(g, L.accent, 0.006);
+        if (!side) for (const y of [top + 0.26, top + 0.33, top + 0.4]) { g.beginPath(); g.arc(0, y, 0.014, 0, 7); fillInk(g, '#ffffff', 0.005); }   // 3 kancing putih terbaca (Raka)
+        if (L.accent !== L.main) { g.beginPath(); g.moveTo(bx, top + 0.045); g.lineTo(bx - 0.05, top + 0.02); g.lineTo(bx - 0.05, top + 0.075); g.closePath(); fillInk(g, L.accent, 0.006);
         g.beginPath(); g.moveTo(bx, top + 0.045); g.lineTo(bx + 0.05, top + 0.02); g.lineTo(bx + 0.05, top + 0.075); g.closePath(); fillInk(g, L.accent, 0.006);
-        g.beginPath(); g.arc(bx, top + 0.047, 0.013, 0, 7); fillInk(g, L.accent, 0.005);
+        g.beginPath(); g.arc(bx, top + 0.047, 0.013, 0, 7); fillInk(g, L.accent, 0.005); }
       }
       lineP([[-0.5, -0.06], [0.5, -0.06]], 0.016, '#5a3a24'); g.fillStyle = '#e8c060'; if (!back) g.fillRect((side ? 0.1 : 0) - 0.014, -0.069, 0.028, 0.018);
     } else if (L.outfit === 'overalls') {
@@ -705,8 +712,13 @@ export function headTex(who: Who, view: View): PartTex {
       g.beginPath(); g.arc(bx, by, 0.045 * k, 0.5, 2.6); g.lineWidth = 0.005; g.strokeStyle = 'rgba(36,23,38,.5)'; g.stroke(); }
     const hp = headPts(who, view, rx, ry), P = () => poly(g, hp);
     inkUnder(g, P);
-    g.beginPath(); P(); g.fillStyle = FACE; g.fill();   // FACES: near-white ball for everybody
-    celBand(g, P, 0.03, -0.035, '#ebe7ee');               // FACES: barely-there cel band (RC faces stay white)
+    g.beginPath(); P(); g.fillStyle = L.skin; g.fill();   // STICK UPGRADE: kulit per tokoh, bukan bola putih
+    g.save(); g.beginPath(); P(); g.clip();               // shading lembut: highlight atas-kiri, teduh bawah
+    const gr = g.createRadialGradient(-rx * 0.35, -ry * 0.45, ry * 0.1, 0, ry * 0.15, ry * 1.35);
+    gr.addColorStop(0, 'rgba(255,255,255,.38)'); gr.addColorStop(0.55, 'rgba(255,255,255,0)'); gr.addColorStop(1, 'rgba(120,60,30,.20)');
+    g.fillStyle = gr; g.fillRect(-rx * 1.4, -ry * 1.6, rx * 2.8, ry * 3.0);
+    if (view !== 'back') for (const sx of [-1, 1]) { g.beginPath(); ell(g, sx * rx * 0.58, ry * 0.34, rx * 0.17, ry * 0.09); g.fillStyle = 'rgba(244,130,110,.35)'; g.fill(); }   // blush lembut
+    g.restore();
     g.beginPath(); P(); inkS(g);
     if (view === 'front') hairFront(g, L, rx, ry);
     else hairSideBack(g, L, rx, ry, view);
@@ -803,11 +815,11 @@ export function eyesTex(k: EyeK, q = 0): PartTex {
       const x = s * EX; let kk = k;
       if (k === 'wink') kk = s > 0 ? 'happy' : 'dot';
       g.beginPath();
-      if (kk === 'dot') { ell(g, x, 0, 0.019, 0.027); g.fillStyle = INK; g.fill(); g.beginPath(); g.arc(x - 0.006, -0.01, 0.0055, 0, 7); g.fillStyle = '#fff'; g.fill(); }
-      else if (kk === 'wide') { ell(g, x, 0, 0.034, 0.038); fillInk(g, '#fff', 0.008); g.beginPath(); g.arc(x + px, 0.004, 0.014, 0, 7); g.fillStyle = INK; g.fill(); g.beginPath(); g.arc(x + px - 0.004, -0.001, 0.004, 0, 7); g.fillStyle = '#fff'; g.fill(); }
+      if (kk === 'dot') { ell(g, x, 0, 0.023, 0.032); g.fillStyle = INK; g.fill(); g.beginPath(); g.arc(x - 0.006, -0.01, 0.0055, 0, 7); g.fillStyle = '#fff'; g.fill(); }
+      else if (kk === 'wide') { ell(g, x, 0, 0.04, 0.044); fillInk(g, '#fff', 0.008); g.beginPath(); g.arc(x + px, 0.004, 0.014, 0, 7); g.fillStyle = INK; g.fill(); g.beginPath(); g.arc(x + px - 0.004, -0.001, 0.004, 0, 7); g.fillStyle = '#fff'; g.fill(); }
       else if (kk === 'lid') { // FACES: RC deadpan - tall black oval, flat upper lid cutting across the top third, lid bar tilts down toward the nose
         g.save(); g.beginPath(); g.moveTo(x - 0.05, -0.006 + s * 0.002); g.lineTo(x + 0.05, -0.006 - s * 0.002); g.lineTo(x + 0.05, 0.06); g.lineTo(x - 0.05, 0.06); g.closePath(); g.clip();
-        g.beginPath(); ell(g, x, 0.004, 0.0205, 0.03); g.fillStyle = INK; g.fill(); g.restore();
+        g.beginPath(); ell(g, x, 0.004, 0.024, 0.035); g.fillStyle = INK; g.fill(); g.restore();
         brush(g, [x - s * 0.031, -0.0075 - 0.0005], [x, -0.0075], [x + s * 0.031, -0.0055], 0.009, 0.0095, 0.004); }
       else if (kk === 'happy') brush(g, [x - 0.026, 0.0075], [x, -0.0315], [x + 0.026, 0.0075], 0.004, 0.013, 0.004);   // SHAPE: tapered arcs
       else if (kk === 'closed') brush(g, [x - 0.0224, -0.003], [x, 0.027], [x + 0.0224, -0.003], 0.004, 0.012, 0.004);
