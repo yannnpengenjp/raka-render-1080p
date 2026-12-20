@@ -6,7 +6,7 @@ import type { Tod } from '../../engine/look/look';
 import { shotAt } from '../../engine/core/clock';
 import type { V3 } from '../../engine/core/clock';
 import type { Stage } from './stage';
-import { Bg, BgKind, Card, Chip, Phone, Title, Tears, HP_R, HP_R_LOW,
+import { Bg, BgKind, Card, Chip, Phone, Title, Tears, Impact, HP_R, HP_R_LOW,
   phoneCard, recCard, ktpTex, billTex, babyTex, ease, lerp } from './kit';
 
 export const AUDIO: { voice: string | null; bed: string | null } = { voice: 'audio/49_ibuktp_chibi_final_audio.wav', bed: null };
@@ -84,6 +84,7 @@ export const SetBefore: React.FC<P> = ({ f, st }) => {
         <Phone v="raka" st={lf >= 40 ? 'notif' : 'idle'} pos={HP_R} />
         {lf >= 40 && lf < 145 && <Card t={C.tag9} pos={[0.42, 1.74, 7.0]} w={1.02} h={1.28} lf={lf} at={40} from={HP_R} />}
         {lf >= 145 && <Card t={C.tag114} pos={[0.42, 1.74, 7.0]} w={1.02} h={1.28} lf={lf} at={145} />}
+        <Impact pos={[-0.47, 1.45, 7.55]} lf={lf} at={148} />
       </>}
       {name === 's6' && <>
         <Phone v="raka" st="notif" pos={HP_R_LOW} />
@@ -96,6 +97,7 @@ export const SetBefore: React.FC<P> = ({ f, st }) => {
         <Phone v="raka" st="call" pos={HP_R} />
         {lf >= 15 && lf < 61 && <Card t={C.call} pos={[0.42, 1.74, 7.0]} w={1.02} h={1.28} lf={lf} at={15} from={HP_R} />}
         {lf >= 61 && <Card t={C.callFail} pos={[0.42, 1.74, 7.0]} w={1.02} h={1.28} lf={lf} at={61} />}
+        <Impact pos={[-0.47, 1.45, 7.55]} lf={lf} at={139} />
         <Chip text="KOS KAK DIMAS" bg="#2c3556" pos={[0.62, 1.55, 7.5]} lf={lf} at={91} />
       </>}
       {name === 's8' && <>
@@ -112,6 +114,7 @@ export const SetBefore: React.FC<P> = ({ f, st }) => {
         <mesh material={babyMat} position={[0.24, 0.82, 7.55]}><planeGeometry args={[0.66, 0.77]} /></mesh>
         <Chip text="ISTRI KAKAK" bg="#7a3b4a" pos={[0.42, 1.85, 7.5]} lf={lf} at={0} />
         {lf >= 104 && <Card t={C.saldo47} pos={[-0.15, 2.0, 7.0]} w={0.92} h={1.1} lf={lf} at={104} from={HP_R} />}
+        <Impact pos={[-0.47, 1.45, 7.55]} lf={lf} at={107} />
       </>}
       {name === 's10' && <>
         <Phone v="raka" st="idle" pos={HP_C} />

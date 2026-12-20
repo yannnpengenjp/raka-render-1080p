@@ -8,7 +8,7 @@ import {CART_K, SK, LOOKS, FACE, Who, View, Expr, Vis, HandK, EXPR, PartTex, Ink
 
 type V3 = [number, number, number];
 export type ActName = 'idle' | 'walk' | 'talk' | 'push' | 'point' | 'cross' | 'flex' | 'shrug' | 'slump' | 'bounce' | 'cheer' | 'tired' | 'tiredWalk'
-  | 'wink' | 'lookSide' | 'think' | 'present' | 'proud' | 'eureka' | 'pull' | 'wave';
+  | 'wink' | 'lookSide' | 'think' | 'present' | 'proud' | 'eureka' | 'pull' | 'wave' | 'shakeHead' | 'nodHead' | 'shock' | 'crouch';
 export type PersonP = {
   who: Who; p: V3; act?: ActName; expr?: Expr;
   from?: {act: ActName; expr?: Expr}; k?: number;     // cross-fade from a previous action (k: 0 = from, 1 = act)
@@ -24,6 +24,9 @@ export type PersonP = {
   /** FACES: gaze target - a world point (scene partner's position / prop) or 'cam' (addressing the viewer). Drives pupils, a 3/4 face
    *  turn (features slide 10-20 % HW toward it) and a head roll. Explicit `look` / `turn` still win. */
   gaze?: V3 | 'cam';
+  /** PLANTED-FOOT GAIT (opt-in, EP49 stick): u = step phase locked to root distance (u = dist/step, any easing),
+   *  step = metres per step. Stance foot is IK-solved to a world-fixed plant point -> zero foot slide. */
+  gait?: {u: number; step: number};
 };
 /** pick the action for a local frame from a list of [startFrame, act, expr]; cross-fades over `fade` frames */
 export function seq(lf: number, list: [number, ActName, Expr?][], fade = 6): Pick<PersonP, 'act' | 'expr' | 'from' | 'k' | 'lf'> {
@@ -86,14 +89,53 @@ function legSide(ph: number, amp: number, knee = 0.9): Leg {
 }
 const legFront = (ph: number, lift = 0.3): Leg => [0.035, 0, 0, lift * Math.pow(pos(Math.cos(ph)), 2)];
 
+/** PLANTED FOOT: foot target in character-local frame (+x = facing) for step phase u.
+ *  Stance half-cycle: x sweeps +step/2 -> -step/2 LINEARLY in u, and u is locked to root distance,
+ *  so the planted foot's world position is exactly constant (no slide, any root easing).
+ *  Swing half-cycle: smoothstep forward with a lift arc. i: 0 = right foot, 1 = left foot. */
+export function gaitFoot(u: number, step: number, i: 0 | 1): {x: number; lift: number; stance: boolean; su: number} {
+  const q = ((u + i) / 2) % 1, qq = q < 0 ? q + 1 : q;
+  if (qq < 0.5) { const su = qq * 2; return {x: step * (0.5 - su), lift: 0, stance: true, su}; }
+  const wu = (qq - 0.5) * 2;
+  return {x: step * (-0.5 + sm(wu)), lift: 0.05 * Math.sin(Math.PI * wu), stance: false, su: wu};
+}
+/** two-bone leg IK to a foot target (hip-relative); knee bends forward (+x) */
+function legIK(tx: number, ty: number): Leg {
+  const [a, b] = ik(tx, ty, 0, 0, SK.T, SK.S, 1);
+  return [a, b, 0, 0];
+}
+function applyGait(p: Pose, g: {u: number; step: number}, view: View) {
+  const ph = Math.PI * g.u;
+  p.y = 0; p.sq = 1;                                   // root bob would float/sink the planted foot
+  p.tsy = 1 + 0.016 * Math.cos(2 * ph + 0.4);          // bob lives in torso/head only
+  p.hy = -0.006 * Math.cos(2 * ph - 0.8); p.hat = 0.012 * Math.sin(2 * ph - 1.5);
+  if (view === 'side') {
+    const ty = -(SK.T + SK.S) * 0.96;                  // slight knee bend, ankle target hip-relative
+    const fR = gaitFoot(g.u, g.step, 0), fL = gaitFoot(g.u, g.step, 1);
+    p.lR = legIK(fR.x, ty + fR.lift); p.lL = legIK(fL.x, ty + fL.lift);
+    p.lR[2] = fR.stance ? 0.18 * (fR.su - 0.5) : -0.3 * Math.sin(Math.PI * fR.su);   // heel->toe roll / toe point
+    p.lL[2] = fL.stance ? 0.18 * (fL.su - 0.5) : -0.3 * Math.sin(Math.PI * fL.su);
+    p.aR = [-0.5 * Math.sin(ph - 0.3), 0.18 + 0.4 * pos(-Math.sin(ph - 0.7)), 0];
+    p.aL = [0.5 * Math.sin(ph - 0.3), 0.18 + 0.4 * pos(Math.sin(ph - 0.7)), 0];
+    p.lean = 0.07; p.hd = -0.035 * Math.sin(2 * ph - 0.9);
+  } else {
+    p.lR = legFront(ph, 0.3); p.lL = legFront(ph + Math.PI, 0.3);   // front: lift phase locked to distance too
+    p.x = 0.018 * Math.sin(ph); p.tilt = -0.035 * Math.sin(ph);
+    p.aR = [0.12 + 0.07 * Math.sin(ph - 0.3), 0.22 + 0.18 * Math.sin(ph + 0.2), 0];
+    p.aL = [0.12 - 0.07 * Math.sin(ph - 0.3), 0.22 - 0.18 * Math.sin(ph + 0.2), 0];
+    p.hd = 0.045 * Math.sin(ph - 0.6);
+  }
+  p.look = 0;
+}
+
 function idle(c: Ctx): Pose {
   const p = base(), t = c.t, s = c.s;
   const br = Math.sin((TAU * t) / 3.3 + s), ws = Math.sin((TAU * t) / 6.4 + s * 2.3);
-  p.tsy = 1 + 0.014 * br; p.sh = 0.005 * br; p.hy = 0.004 * br;
-  p.x = 0.01 * ws; p.tilt = -0.02 * ws; p.hd = 0.03 * Math.sin((TAU * t) / 4.7 + s * 1.7) + 0.02 * ws;
-  const la = Math.sin((TAU * t) / 3.3 + s - 0.7);           // arms follow the breath with a lag
-  p.aL = [0.09 + 0.02 * la, 0.08 + 0.02 * la, 0]; p.aR = [0.09 + 0.02 * la, 0.08 + 0.02 * la, 0];
-  p.lL = [0.035, 0, 0, 0.035 * pos(ws)]; p.lR = [0.035, 0, 0, 0.035 * pos(-ws)];
+  p.tsy = 1 + 0.018 * br; p.sh = 0.007 * br; p.hy = 0.005 * br;
+  p.x = 0.016 * ws; p.tilt = -0.032 * ws; p.hd = 0.04 * Math.sin((TAU * t) / 4.7 + s * 1.7) + 0.028 * ws;   // whole-body weight shift, head counter-tilts
+  const la = Math.sin((TAU * t) / 3.3 + s - 0.7);           // arms follow the breath with a lag, asymmetric
+  p.aL = [0.09 + 0.035 * la + 0.012 * ws, 0.08 + 0.03 * la, 0]; p.aR = [0.09 + 0.028 * la - 0.012 * ws, 0.08 + 0.024 * la, 0];
+  p.lL = [0.04, -0.03 * pos(ws), 0, 0.05 * pos(ws)]; p.lR = [0.04, -0.03 * pos(-ws), 0, 0.05 * pos(-ws)];   // weight rolls foot to foot, knees soften
   if (c.view === 'side') { p.lL = [0.06, -0.06, 0, 0]; p.lR = [-0.05 + 0.02 * ws, -0.04, 0, 0]; p.aL = [-0.08, 0.15, 0]; p.aR = [0.06 + 0.02 * la, 0.18, 0]; }
   const g = Math.floor((c.f + s * 40) / 70); p.look = (hash(g + s) - 0.5) * 0.8 * (hash(g * 3 + s) > 0.5 ? 1 : 0);   // occasional glances
   p.blink = blinkAt(c.f, s);
@@ -235,6 +277,56 @@ const ACTS: Record<ActName, (c: Ctx) => Pose> = {
     return p;
   },
   wave: (c) => { const p = idle(c), e = backOut(c.lf / 8); p.aR = blendArm(p.aR, [2.3, 0.35 + 0.4 * Math.sin(c.f * 0.55), 0], e); p.hR = 'open'; p.hd = 0.05; return p; },
+  // EP50 (koreksi Edrian 20 Des): geleng = HANYA kepala kiri-kanan; badan/bahu/lengan diam total
+  // (idle dibekukan: tsy/sh/tilt/lean/x konstan, napas tidak menggerakkan bahu). pointUp = sambil menunjuk (tetangga kos).
+  shakeHead: (c) => {
+    const p = idle(c), env = sm(c.lf / 6), w = Math.sin(c.lf * 0.32);
+    p.x = 0; p.y = 0; p.sq = 1; p.lean = 0; p.tilt = 0; p.tsy = 1; p.sh = 0; p.swing = 0; p.sweat = 0;
+    p.aL = [0.06, 0.04, 0]; p.aR = c.pointUp ? [1.45 * env, 0.06, 0] : [0.06, 0.04, 0];
+    p.hL = 'fist'; p.hR = c.pointUp ? 'point' : 'fist';
+    p.lL = [0.04, 0, 0, 0]; p.lR = [0.04, 0, 0, 0]; p.stL = p.stR = 1;
+    p.hd = 0.15 * w * env; p.turn = 0.38 * w * env; p.look = 0.55 * w * env; p.hy = -0.012; p.lookY = -0.01;
+    return p;
+  },
+  // EP50: angguk = hanya kepala turun-naik, badan/bahu diam (bos menyetujui kasbon).
+  nodHead: (c) => {
+    const p = idle(c), env = sm(c.lf / 6), w = Math.max(0, Math.sin(c.lf * 0.3));
+    p.x = 0; p.y = 0; p.sq = 1; p.lean = 0; p.tilt = 0; p.tsy = 1; p.sh = 0; p.swing = 0; p.sweat = 0;
+    p.aL = [0.06, 0.04, 0]; p.aR = [0.06, 0.04, 0]; p.hL = p.hR = 'fist';
+    p.lL = [0.04, 0, 0, 0]; p.lR = [0.04, 0, 0, 0]; p.stL = p.stR = 1;
+    p.hd = 0.13 * w * env; p.hy = -0.03 * w * env; p.lookY = -0.02 * w * env; p.turn = 0; p.look = 0;
+    return p;
+  },
+  // SHOCK keyframe hemat (EP49 stick): antisipasi crouch 3f -> impact smear/stretch 3f -> settle berosilasi.
+  // Seluruh badan (lutut, squash, lengan, kepala), bukan kepala saja. Tangan kanan tetap dekat pose present (pegang HP).
+  shock: (c) => {
+    const p = idle(c), lf = c.lf;
+    const crouchK = lf < 3 ? sm(lf / 3) : Math.max(0, 1 - (lf - 3) / 4);
+    const impact = lf >= 3 && lf < 6 ? Math.sin((Math.PI * (lf - 3)) / 3) : 0;
+    const settle = lf >= 6 ? Math.exp(-(lf - 6) / 7) * Math.sin((lf - 6) * 0.9) : 0;
+    const tremble = Math.exp(-Math.max(0, lf - 3) / 9) * Math.sin(lf * 2.2);
+    p.sq = 1 - 0.06 * crouchK + 0.05 * impact + 0.02 * settle;   // squash hemat ±5% (skill stickman §3)
+    p.y = 0.035 * impact;
+    const bend = 0.55 * crouchK + 0.16 * Math.max(0, settle);
+    p.lL = [0.07, -bend, 0, 0.3 * crouchK]; p.lR = [0.07, -bend, 0, 0.3 * crouchK];
+    p.aL = [0.35 + 1.15 * impact + 0.25 * settle, 0.25 + 0.5 * impact, 0.2]; p.hL = 'open';       // lengan kiri terlempar (smear)
+    p.aR = [1.08 + 0.28 * impact + 0.04 * tremble, 0.42 - 0.14 * impact + 0.03 * tremble, 0.2]; p.hR = 'open';
+    p.stL = 1 + 0.18 * impact; p.stR = 1 + 0.08 * impact;                                          // stretch smear hemat
+    p.tilt += -0.055 * impact + 0.03 * settle; p.lean = -0.05 * impact;
+    p.hd += -0.1 * impact + 0.05 * settle; p.hy += 0.02 * impact; p.brow = 0.02; p.lookY = 0.012;
+    p.sh = 0.03 * impact; p.tsy = 1 + 0.03 * impact;
+    return p;
+  },
+  // CROUCH: jongkok/menciut berkelanjutan (Ibu gemetar, Raka terpukul) — lutut tekuk, badan hunched, napas besar.
+  crouch: (c) => {
+    const p = idle(c), e = sm(c.lf / 10), br = Math.sin((TAU * c.t) / 2.6 + c.s);
+    p.lL = [0.08, -0.5 * e, 0, 0.28 * e]; p.lR = [0.08, -0.5 * e, 0, 0.28 * e];
+    p.tsy = (1 - 0.055 * e) + 0.02 * br * e; p.sh = -0.032 * e + 0.01 * br * e; p.hy = -0.035 * e;
+    p.hd = 0.07 * e + 0.02 * br * e; p.tilt = 0.02 * e; p.lean = 0.05 * e; p.lookY = -0.02 * e;
+    p.aL = [0.04, 0.06 + 0.04 * br * e, 0]; p.aR = [0.04, 0.06 + 0.04 * br * e, 0];
+    p.sq = 1 - 0.03 * e;
+    return p;
+  },
 };
 function blendArm(a: Arm, b: Arm, k: number): Arm { return [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)]; }
 
@@ -301,6 +393,7 @@ export function computePose(c: PersonP, f: number, view: View, dir: number, cam?
     const q = ACTS[c.from.act]({...ctx, lf: 999}); q.expr = c.from.expr ?? p.expr;
     p = blend(q, p, sm(c.k ?? 1));
   }
+  if (c.gait && (c.act ?? 'idle') === 'walk') applyGait(p, c.gait, view);
   if (c.talk) { p.vis = viseme(f, s); p.hd += 0.03 * Math.sin(f * 0.37 + s); p.hy += 0.005 * Math.abs(Math.sin(f * 0.5 + s)); p.brow += 0.012 * Math.pow(pos(Math.sin(f * 0.21 + s)), 3); }
   if (c.hold && cam) applyGrip(p, c, view, dir, cam, L.scale ?? 1);
   if (c.basket && !c.hold) applyCarry(p, c, view, L.scale ?? 1);
@@ -369,8 +462,9 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
   const p = computePose(c, f, view, dir, cam);
   const side = view === 'side', back = view === 'back', sg = side ? 1 : -1, Z = ZT[view];
   // ---- textures (cached)
-  const thigh = limbTex('leg', SK.T), shin = limbTex('shin', SK.S),   /* SHAPE: tapered lower segments */ foot = footTex(side ? 'side' : 'front', L.shoe ?? '#2a1d1a', L.outfit === 'dress');
-  const ua = limbTex(big ? 'bigU' : 'arm', SK.UA, FACE), fa = limbTex(big ? 'bigF' : 'fore', SK.FA, FACE);
+  const legCol = L.outfit === 'dress' ? L.skin : (L.pants ?? '#26262b');   // STICK UPGRADE: kaki celana/kulit, lengan atas baju
+  const thigh = limbTex('leg', SK.T, legCol), shin = limbTex('shin', SK.S, legCol), foot = footTex(side ? 'side' : 'front', L.shoe ?? '#2a1d1a', L.outfit === 'dress');
+  const ua = limbTex(big ? 'bigU' : 'arm', SK.UA, big ? L.skin : L.main), fa = limbTex(big ? 'bigF' : 'fore', SK.FA, L.skin);
   const ex = EXPR[p.expr], eyeK = p.blink && ex.e !== 'closed' && ex.e !== 'happy' ? (ex.e === 'wink' ? 'wink' : 'blink') : ex.e;
   // ---- ground solve: the lower foot stays on the floor
   const drop = (l: Leg) => SK.T * (1 - l[3]) * Math.cos(l[0]) + SK.S * Math.cos(l[0] + l[1]) + SK.FH;
@@ -385,7 +479,7 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
       </group>
     </group>);
   const arm = (a: Arm, s: number, x: number, z: number, far: boolean, st: number, hand: HandK, basket: boolean) => {
-    const ht = handTex(hand, big, FACE), comp = -(torsoRot + s * (a[0] + a[1] + a[2]));
+    const ht = handTex(hand, big, L.skin), comp = -(torsoRot + s * (a[0] + a[1] + a[2]));
     return (
       <group position={[x, SK.SY * p.tsy + p.sh, z]} rotation={[0, 0, s * a[0]]}>
         <IF t={ua} sy={st} far={far} />

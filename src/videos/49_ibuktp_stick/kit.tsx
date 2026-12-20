@@ -333,6 +333,22 @@ export const Bg: React.FC<{ kind: BgKind }> = ({ kind }) => {
     <mesh material={glowMat} position={[0.1, 1.5, 6.2]}><planeGeometry args={[2.8, 2.8]} /></mesh>
   </group>);
 };
+// Impact burst hemat: garis radial ink kecil di beat twist, hilang <=10 frame, tanpa kotak frame.
+const impactTex = () => tex(320, 320, (g) => {
+  g.clearRect(0, 0, 320, 320); g.strokeStyle = '#241726'; g.lineCap = 'round';
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * Math.PI * 2 + 0.2, r0 = 78, r1 = i % 2 ? 118 : 146;
+    g.lineWidth = i % 2 ? 9 : 13;
+    g.beginPath(); g.moveTo(160 + Math.cos(a) * r0, 160 + Math.sin(a) * r0);
+    g.lineTo(160 + Math.cos(a) * r1, 160 + Math.sin(a) * r1); g.stroke();
+  }
+});
+export const Impact: React.FC<{ pos: V3; lf: number; at: number }> = ({ pos, lf, at }) => {
+  const mat = useMemo(() => new THREE.MeshBasicMaterial({ map: impactTex(), transparent: true, alphaTest: 0.5, depthWrite: false }), []);
+  if (lf < at || lf >= at + 10) return null;
+  const k = (lf - at) / 10, sc = 0.7 + 0.5 * k;
+  return <mesh material={mat} position={pos} scale={[sc, sc, 1]}><planeGeometry args={[0.62, 0.62]} /></mesh>;
+};
 export const Tears: React.FC<{ pos: V3; lf: number; at?: number; beats?: number[] }> = ({ pos, lf, at, beats }) => {
   const mat = useMemo(() => new THREE.MeshBasicMaterial({ map: tearTex(), transparent: true, alphaTest: 0.5, depthWrite: false }), []);
   const bs = beats ?? (at !== undefined ? [at] : []);

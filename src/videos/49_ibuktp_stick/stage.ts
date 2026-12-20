@@ -47,7 +47,7 @@ export const stage = (f: number): Stage => {
     people: [
       raka([-0.47, 0, 7.2], { ry: 0, ...seq(lf, [[0, 'present', 'angry'], [79, 'present', 'worried']]), talk: lf < 143, gaze: [0.47, 1.1, 7.2] }),
       ibraka([0.5 + (lf >= 127 ? 0.012 * Math.sin(lf * 1.4) : 0), 0, 7.2],
-        { ry: 180, ...seq(lf, [[0, 'idle', 'worried'], [63, 'think', 'shock'], [127, 'slump', 'sad']]), gaze: [-0.1, 1.4, 7.2] }),
+        { ry: 180, ...seq(lf, [[0, 'idle', 'worried'], [63, 'think', 'shock'], [127, 'crouch', 'sad']]), gaze: [-0.1, 1.4, 7.2] }),
     ],
     fx: { ...NOFX, title: lf >= 79 ? 'REKAMANNYA KUPUTAR DI DEPAN IBU' : null } };
   if (name === 's4') return { ...B, // Ibu memohon, memegang tangan Raka
@@ -59,34 +59,34 @@ export const stage = (f: number): Stage => {
     fx: { ...NOFX, title: lf >= 56 ? 'JANGAN LAPOR, IBU YANG SALAH' : null } };
   if (name === 's5') return { ...B, // notifikasi: tagihan naik 11,4 juta
     people: [
-      raka([-0.47, 0, 7.2], { ry: 0, ...seq(lf, [[0, 'present', 'worried'], [40, 'present', 'surprised'], [145, 'present', 'shock']]), talk: lf < 196, sweat: lf >= 145 && lf < 175,
+      raka([-0.47, 0, 7.2], { ry: 0, ...seq(lf, [[0, 'present', 'worried'], [40, 'present', 'surprised'], [145, 'shock', 'shock'], [163, 'present', 'shock']]), talk: lf < 196, sweat: lf >= 145 && lf < 175,
         gaze: [0.42, 1.7, 7.0] }),
       ibraka([0.62, 0, 7.05], { ry: 180, ...seq(lf, [[0, 'slump', 'sad']]), gaze: [-0.47, 1.1, 7.2] }),
     ],
     fx: { ...NOFX, title: lf >= 158 ? 'TAGIHAN NAIK JADI 11,4 JUTA' : null } };
   if (name === 's6') return { ...B, // penagih kedua, tetangga keluar melihat
     people: [
-      raka([-0.47, 0, 7.2], { ry: 0, ...seq(lf, [[0, 'idle', 'worried'], [60, 'slump', 'sad'], [120, 'slump', 'shock']]), talk: lf < 132, sweat: lf >= 120 && lf < 150,
+      raka([-0.47, 0, 7.2], { ry: 0, ...seq(lf, [[0, 'idle', 'worried'], [60, 'slump', 'sad'], [120, 'shock', 'shock'], [138, 'slump', 'shock']]), talk: lf < 132, sweat: lf >= 120 && lf < 150,
         gaze: [0.47, 1.1, 7.2] }),
       ...(lf >= 24 ? [penagih([1.15 - 0.65 * ease((lf - 24) / 36), 0, 7.15],
-        { ry: 180, ...seq(lf, [[24, 'walk', 'angry'], [60, 'present', 'angry']]), gaze: [-0.47, 1.1, 7.2] })] : []),
-      ...(lf >= 60 ? [wanita([-0.98, 0, 6.75], { ry: 0, ...seq(lf, [[60, 'idle', 'surprised']]), gaze: [-0.47, 1.1, 7.2] })] : []),
+        { ry: 180, gait: { u: 0.5 + 4 * ease((lf - 24) / 36), step: 0.65 / 4 }, ...seq(lf, [[24, 'walk', 'angry'], [60, 'present', 'angry']]), gaze: [-0.47, 1.1, 7.2] })] : []),
+      ...(lf >= 60 ? [wanita([-0.98, 0, 6.75], { ry: 0, ...seq(lf, [[60, 'shock', 'surprised'], [80, 'idle', 'surprised']]), gaze: [-0.47, 1.1, 7.2] })] : []),
     ],
     fx: { ...NOFX, title: lf >= 120 ? 'DITAGIH DI DEPAN TETANGGA' : null } };
   if (name === 's7') return { ...B, // telepon gagal, kos kosong, kakak hilang
-    people: [raka([-0.47, 0, 7.2], { ry: 0, ...seq(lf, [[0, 'present', 'worried'], [61, 'present', 'surprised'], [136, 'slump', 'shock']]), talk: lf < 152, sweat: lf >= 136 && lf < 166,
+    people: [raka([-0.47, 0, 7.2], { ry: 0, ...seq(lf, [[0, 'present', 'worried'], [61, 'present', 'surprised'], [136, 'shock', 'shock'], [154, 'slump', 'shock']]), talk: lf < 152, sweat: lf >= 136 && lf < 166,
       gaze: [0.42, 1.7, 7.0] })],
     fx: { ...NOFX, title: lf >= 136 ? 'KAKAKKU HILANG' : null } };
   if (name === 's8') return { ...B, // istri Kak Dimas datang menggendong bayi
     people: [
       raka([-0.47, 0, 7.2], { ry: 0, ...seq(lf, [[0, 'idle', 'sad'], [46, 'present', 'surprised']]), talk: lf < 140, gaze: [0.47, 1.1, 7.2] }),
       ...(lf >= 46 ? [istridimas([1.05 - 0.55 * ease((lf - 46) / 30), 0, 7.15],
-        { ry: 180, ...seq(lf, [[46, 'walk', 'sad'], [76, 'present', 'sad']]), gaze: [-0.47, 1.1, 7.2] })] : []),
+        { ry: 180, gait: { u: 0.5 + 4 * ease((lf - 46) / 30), step: 0.55 / 4 }, ...seq(lf, [[46, 'walk', 'sad'], [76, 'present', 'sad']]), gaze: [-0.47, 1.1, 7.2] })] : []),
     ],
     fx: { ...NOFX, title: lf >= 93 ? 'ISTRINYA JUGA NGGAK TAHU' : null } };
   if (name === 's9') return { ...B, // bayi menangis, saldo 47 ribu, dia minta pinjam
     people: [
-      raka([-0.47, 0, 7.2], { ry: 0, ...seq(lf, [[0, 'present', 'sad'], [104, 'slump', 'shock']]), talk: lf < 139, sweat: lf >= 104 && lf < 134,
+      raka([-0.47, 0, 7.2], { ry: 0, ...seq(lf, [[0, 'present', 'sad'], [104, 'shock', 'shock'], [122, 'slump', 'shock']]), talk: lf < 139, sweat: lf >= 104 && lf < 134,
         gaze: lf < 104 ? [0.5, 1.0, 7.2] : [0.42, 1.7, 7.0] }),
       istridimas([0.52, 0, 7.2], { ry: 180, ...seq(lf, [[0, 'present', 'sad']]), gaze: [-0.47, 1.1, 7.2] }),
     ],
