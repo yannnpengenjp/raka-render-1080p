@@ -371,7 +371,9 @@ export function noInkFallback(root: THREE.Object3D) {
     const mats = (Array.isArray(m.material) ? m.material : [m.material]) as THREE.Material[];
     const sprite = (o as THREE.Sprite).isSprite || (o as THREE.Points).isPoints || (o as THREE.Line).isLine;
     const noDepth = mats.some((x) => x && x.depthWrite === false);
-    const cut = mats.some((x) => x && x.alphaTest > 0 && !!(x as THREE.MeshBasicMaterial).map);
+    // transparent+map = canvas cut-out card (phone face, UI card, baby, KTP) even without alphaTest:
+    // its plane is a full rectangle, so the ink pass would draw that rectangle around the art (20 Des 2026).
+    const cut = mats.some((x) => x && !!(x as THREE.MeshBasicMaterial).map && (x.alphaTest > 0 || x.transparent));
     if (sprite || noDepth || cut) o.layers.set(NOINK);
     if (cut) cards.push(o);
   });
