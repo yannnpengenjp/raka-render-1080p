@@ -1,0 +1,3 @@
+# SPEC EP52 52_ktpkakak5 — Part 5 (STICKMAN UPGRADE)
+Clone EP51 kit. Alur final Edrian 80-85 dtk: email penolakan gaji Rp7.000.000 batal, kilas balik nilai tertinggi + pesan Ibu, HR lolos, verifikasi Rp11.400.000 bela diri rekaman, mi berdua saldo Rp47.000 telepon istri susu habis, Dimas pulang berlutut Rp300.000, Ibu sela nama Ibu dipakai, syarat pengakuan tertulis, payoff Ibu bela Raka, cliffhanger transfer Rp300.000 situs judi CTA kesempatan kedua/sekali khianat.
+VO intonasi per adegan tempo natural, opening greget, backsound kecil hanya s1/s9/s10, anti-tenggelam, safe zone, angka penuh, thumbnail pill PART 5 scene video.
