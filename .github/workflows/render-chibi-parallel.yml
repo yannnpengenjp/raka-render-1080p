@@ -8,6 +8,9 @@ on:
       look:
         required: false
         default: chibi
+      total_frames:
+        required: false
+        default: '1800'
 jobs:
   chunk:
     runs-on: ubuntu-latest
@@ -31,7 +34,7 @@ jobs:
       - name: Render chunk
         run: |
           mkdir -p output tmp
-          A=$(( ${{ matrix.chunk }} * 300 )); B=$(( (${{ matrix.chunk }} + 1) * 300 - 1 ))
+          CS=$(( (${{ inputs.total_frames }} + 5) / 6 )); A=$(( ${{ matrix.chunk }} * CS )); B=$(( (${{ matrix.chunk }} + 1) * CS - 1 )); MAX=$(( ${{ inputs.total_frames }} - 1 )); if [ $B -gt $MAX ]; then B=$MAX; fi
           BASE="npx remotion render src/index.ts Preview output/chunk-${{ matrix.chunk }}.mp4 --codec h264 --concurrency=2 --frames=$A-$B --muted --scale=2 --timeout=120000"
           TMPDIR="$PWD/tmp" timeout 3600 bash -c "$BASE --gl=angle" || TMPDIR="$PWD/tmp" timeout 3600 bash -c "$BASE"
           ls -la output/
