@@ -1,0 +1,2 @@
+# KONTINUITAS EP52 Part 5
+HP Raka hijau tangan kanan selalu; layar email s1, panggilan s2/s5, rekaman s4, saldo s5, gelap s7, notif transfer s10. Map kontrak HR s3 dikembalikan s4. Tas plastik Dimas s6. Kertas pengakuan kosong s8-s10 belum ditulis. Rp300.000 serabutan s6 = transfer judi s10. Bayi bedong biru di dada istri s5. Audit emosi: Ibu air mata s2/s7/s9 tanpa keringat; istri s5; Dimas s6/s7; keringat hanya Raka syok s4/s6/s10 ±1dtk. Geleng/angguk kepala saja.
