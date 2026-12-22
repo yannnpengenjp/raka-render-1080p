@@ -71,14 +71,14 @@ export const SetBefore: React.FC<P> = ({ f, st }) => {
       </>}
       {name === 's6' && <>
         <Card t={C.baby} pos={[0.58,0.78,7.45]} w={0.52} h={0.61} lf={lf} at={0} />
-        <Chip text="ISTRI KAKAK" bg="#c87a8a" pos={[0.5,1.36,7.4]} lf={lf} at={0} w={0.74} />
+        <Chip text="ISTRI KAKAK" bg="#c87a8a" pos={[0.42,1.36,7.4]} lf={lf} at={0} w={0.66} />
         <Tears pos={[0.58,0.92,7.45]} lf={lf} beats={[120]} />
       </>}
       {name === 's7' && <>
         <Card t={C.baby} pos={[0.58,0.78,7.45]} w={0.52} h={0.61} lf={lf} at={0} />
         {lf>=185 && <Card t={C.saldo} pos={CARD_POS} w={0.9} h={1.12} lf={lf} at={185} from={HP_R_LOW} />}
         <Phone v="raka" st="idle" pos={HP_R_LOW} />
-        <Chip text="ISTRI KAKAK" bg="#c87a8a" pos={[0.5,1.36,7.4]} lf={lf} at={0} w={0.74} />
+        <Chip text="ISTRI KAKAK" bg="#c87a8a" pos={[0.42,1.36,7.4]} lf={lf} at={0} w={0.66} />
         <Tears pos={[0.58,0.92,7.45]} lf={lf} beats={[30,100,160]} />
       </>}
       {name === 's8' && <>
@@ -106,7 +106,7 @@ export const SetBefore: React.FC<P> = ({ f, st }) => {
         <Phone v="raka" st="notif" pos={[0.28,0.92,7.58]} />
         {lf<45 && <Card t={C.pesan} pos={[0.02,1.58,7.0]} w={0.92} h={1.15} lf={lf} at={2} from={[0.28,0.92,7.5]} />}
         <Chip text="IBU" bg="#5a6a5e" pos={[-0.68,1.3,7.4]} lf={lf} at={0} />
-        {st.fx.cta>=1 && <Title text="TIM LAPORKAN ATAU KESEMPATAN TERAKHIR?" pos={[0,2.3,7.65]} w={1.05} />}
+        {st.fx.cta>=1 && <><Title text="TIM LAPORKAN ATAU" pos={[0,2.34,7.65]} w={1.05} /><Title text="KESEMPATAN TERAKHIR?" pos={[0,2.18,7.65]} w={1.05} /></>}
         {lf>=95 && <Title text="PART 7 BESOK" pos={[0,2.02,7.65]} w={0.9} />}
       </>}
       {st.fx.title && (st.fx.title.length > 22
