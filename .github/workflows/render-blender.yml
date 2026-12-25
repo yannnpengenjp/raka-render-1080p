@@ -18,12 +18,12 @@ jobs:
           blender --version | head -1
       - name: Render chunk
         run: |
-          START=$(( ${{ matrix.chunk }} * 185 + 1 ))
-          END=$(( START + 184 ))
-          if [ $END -gt 1480 ]; then END=1480; fi
+          START=$(( ${{ matrix.chunk }} * 421 + 1 ))
+          END=$(( START + 420 ))
+          if [ $END -gt 3366 ]; then END=3366; fi
           echo "frames $START-$END"
           mkdir -p out
-          blender -b blender/episode-garam.blend -o out/f_ -s $START -e $END -a
+          blender -b blender/episode-garam-v4.blend -o out/f_ -s $START -e $END -a
           ls out | wc -l
       - uses: actions/upload-artifact@v4
         with:
