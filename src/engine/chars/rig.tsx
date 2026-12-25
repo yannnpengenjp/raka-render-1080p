@@ -5,10 +5,12 @@
 import React from 'react';
 import * as THREE from 'three';
 import {CART_K, SK, LOOKS, FACE, Who, View, Expr, Vis, HandK, EXPR, PartTex, InkFill, limbTex, handTex, footTex, bodyTex, headTex, hatTex, eyesTex, browsTex, mouthTex, accTex, basketTex, sweatTex} from './charparts';
+import {Character3D} from './char3d';
 
 type V3 = [number, number, number];
 export type ActName = 'idle' | 'walk' | 'talk' | 'push' | 'point' | 'cross' | 'flex' | 'shrug' | 'slump' | 'bounce' | 'cheer' | 'tired' | 'tiredWalk'
-  | 'wink' | 'lookSide' | 'think' | 'present' | 'proud' | 'eureka' | 'pull' | 'wave' | 'shakeHead' | 'nodHead' | 'shock' | 'crouch';
+  | 'wink' | 'lookSide' | 'think' | 'present' | 'proud' | 'eureka' | 'pull' | 'wave' | 'shakeHead' | 'nodHead' | 'shock' | 'crouch'
+  | 'jongkok' | 'jongkokDiam' | 'pegang' | 'timba' | 'genggam' | 'tuang';
 export type PersonP = {
   who: Who; p: V3; act?: ActName; expr?: Expr;
   from?: {act: ActName; expr?: Expr}; k?: number;     // cross-fade from a previous action (k: 0 = from, 1 = act)
@@ -27,6 +29,8 @@ export type PersonP = {
   /** PLANTED-FOOT GAIT (opt-in, EP49 stick): u = step phase locked to root distance (u = dist/step, any easing),
    *  step = metres per step. Stance foot is IK-solved to a world-fixed plant point -> zero foot slide. */
   gait?: {u: number; step: number};
+  /** karakter 3D bervolume ala referensi nila (54_garam) — pose sama, render volume */
+  d3?: boolean;
 };
 /** pick the action for a local frame from a list of [startFrame, act, expr]; cross-fades over `fade` frames */
 export function seq(lf: number, list: [number, ActName, Expr?][], fade = 6): Pick<PersonP, 'act' | 'expr' | 'from' | 'k' | 'lf'> {
@@ -327,6 +331,64 @@ const ACTS: Record<ActName, (c: Ctx) => Pose> = {
     p.sq = 1 - 0.03 * e;
     return p;
   },
+  // JONGKOK dalam (54_garam koreksi Edrian 26 Des): lutut tekuk besar + lift foreshorten, torso turun tsy~0.8,
+  // condong ke depan; tangan kanan menabur berosilasi, tangan kiri pegang mangkuk di depan badan.
+  jongkok: (c) => {
+    const p = idle(c), e = sm(c.lf / 8), br = Math.sin((TAU * c.t) / 3.0 + c.s);
+    p.lL = [0.04 + 0.64 * e, -1.06 * e, 0, 0.46 * e];
+    p.lR = [0.04 + 0.56 * e, -1.0 * e, 0, 0.42 * e];
+    p.tsy = 1 - 0.28 * e + 0.012 * br * e; p.sh = -0.06 * e + 0.006 * br * e; p.hy = -0.05 * e;
+    p.tilt = 0.16 * e; p.hd = 0.1 * e + 0.015 * br * e; p.lookY = -0.03 * e; p.sq = 1 - 0.04 * e; p.x = 0;
+    const osc = Math.sin(c.f * 0.24 + c.s), osc2 = Math.cos(c.f * 0.24 + c.s);
+    p.aR = [0.3 + (0.78 + 0.38 * osc) * e, 0.2 + (0.42 + 0.26 * osc2) * e, 0.25]; p.hR = 'open';   // menabur
+    p.aL = blendArm(p.aL, armIK(0.0, 0.06, 1), e); p.hL = 'open';                                    // pegang mangkuk depan
+    return p;
+  },
+  // JONGKOK DIAM: jongkok dalam tanpa menabur — dua tangan pegang mangkuk / memeriksa ember (s3 kontras, s5 RT periksa).
+  jongkokDiam: (c) => {
+    const p = idle(c), e = sm(c.lf / 8), br = Math.sin((TAU * c.t) / 3.0 + c.s);
+    p.lL = [0.04 + 0.64 * e, -1.06 * e, 0, 0.46 * e];
+    p.lR = [0.04 + 0.56 * e, -1.0 * e, 0, 0.42 * e];
+    p.tsy = 1 - 0.2 * e + 0.012 * br * e; p.sh = -0.05 * e; p.hy = -0.04 * e;
+    p.tilt = 0.07 * e; p.hd = 0.1 * e; p.lookY = -0.03 * e; p.sq = 1 - 0.04 * e; p.x = 0;
+    p.aL = blendArm(p.aL, armIK(-0.02, 0.08, 1), e); p.aR = blendArm(p.aR, armIK(-0.02, 0.08, 1), e);
+    p.hL = p.hR = 'open';
+    return p;
+  },
+  // PEGANG: dua tangan di depan badan memegang mangkuk kosong, sedikit nunduk (Pak RT minta diajarin s10).
+  pegang: (c) => {
+    const p = idle(c), e = sm(c.lf / 8), br = Math.sin((TAU * c.t) / 3.3 + c.s);
+    p.aL = blendArm(p.aL, armIK(-0.02, 0.16, 1), e); p.aR = blendArm(p.aR, armIK(-0.02, 0.16, 1), e);
+    p.hL = p.hR = 'open'; p.tsy = 0.99 + 0.01 * br; p.tilt = 0.04 * e; p.hd = 0.08 * e; p.hy = -0.015 * e; p.lookY = -0.015 * e;
+    return p;
+  },
+  // TIMBA: menarik tali kerekan naik-turun bergantian, lutut ikut menekuk (s9 cara 3).
+  timba: (c) => {
+    const p = idle(c), e = sm(c.lf / 8), ph = c.f * 0.16 + c.s, sw = Math.sin(ph);
+    p.aR = blendArm(p.aR, [2.05 + 0.75 * sw, 0.35 + 0.2 * Math.cos(ph), 0], e);
+    p.aL = blendArm(p.aL, [2.05 - 0.75 * sw, 0.35 - 0.2 * Math.cos(ph), 0], e);
+    p.hL = p.hR = 'fist';
+    const bend = (0.16 + 0.14 * pos(Math.cos(ph))) * e;
+    p.lL = [0.1 * e, -bend, 0, 0.14 * e]; p.lR = [0.1 * e, -bend, 0, 0.14 * e];
+    p.tsy = 1 - 0.05 * e + 0.015 * sw * e; p.tilt = 0.05 * e; p.hd = 0.06 * e; p.sh = -0.02 * e;
+    return p;
+  },
+  // GENGGAM: tangan kanan pegang botol di depan dada, kiri di pinggang (Pak RT pegang botol obat s4).
+  genggam: (c) => {
+    const p = idle(c), e = sm(c.lf / 8);
+    p.aR = blendArm(p.aR, armIK(0.05, 0.22, 1), e); p.hR = 'fist';
+    p.aL = blendArm(p.aL, HIP_HAND, e); p.hL = 'fist';
+    p.tsy = 1.0; p.tilt = 0.03 * e; p.hd = 0.04 * e;
+    return p;
+  },
+  // TUANG: tangan kanan terangkat miring menuang botol obat, kiri di pinggang (s6).
+  tuang: (c) => {
+    const p = idle(c), e = sm(c.lf / 8), w = Math.sin(c.f * 0.1 + c.s);
+    p.aR = blendArm(p.aR, [1.85 + 0.08 * w, 0.35, 0.85], e); p.hR = 'fist';
+    p.aL = blendArm(p.aL, HIP_HAND, e); p.hL = 'fist';
+    p.tilt = 0.07 * e; p.hd = 0.09 * e; p.lookY = -0.02 * e; p.tsy = 0.99;
+    return p;
+  },
 };
 function blendArm(a: Arm, b: Arm, k: number): Arm { return [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)]; }
 
@@ -460,6 +522,7 @@ export const Character: React.FC<{c: PersonP; f: number; cam: THREE.Vector3; vel
   }
   if (view !== 'side' && c.dir === undefined) dir = 1;
   const p = computePose(c, f, view, dir, cam);
+  if (c.d3) return <Character3D c={c} p={p} cam={cam} dir={dir} />;
   const side = view === 'side', back = view === 'back', sg = side ? 1 : -1, Z = ZT[view];
   // ---- textures (cached)
   const legCol = L.outfit === 'dress' ? L.skin : (L.pants ?? '#26262b');   // STICK UPGRADE: kaki celana/kulit, lengan atas baju
