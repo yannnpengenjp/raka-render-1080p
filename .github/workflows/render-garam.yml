@@ -28,7 +28,7 @@ jobs:
           mkdir -p output tmp
           A=$(( ${{ matrix.chunk }} * 281 )); B=$(( (${{ matrix.chunk }} + 1) * 281 - 1 )); if [ $B -gt 3365 ]; then B=3365; fi
           echo "chunk ${{ matrix.chunk }} frames $A-$B"
-          BASE="npx remotion render src/index.ts Preview output/chunk-${{ matrix.chunk }}.mp4 --codec h264 --concurrency=2 --frames=$A-$B --muted --scale=2 --timeout=120000"
+          BASE="npx remotion render src/index.ts Preview output/chunk-${{ matrix.chunk }}.mp4 --codec h264 --concurrency=2 --frames=$A-$B --muted --scale=2 --timeout=120000 --props='{\"exp\":\"premium2d\"}'"
           TMPDIR="$PWD/tmp" timeout 7200 bash -c "$BASE --gl=angle" || TMPDIR="$PWD/tmp" timeout 7200 bash -c "$BASE"
           ls -la output/
       - uses: actions/upload-artifact@v4
