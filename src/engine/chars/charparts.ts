@@ -150,8 +150,8 @@ export const LOOKS: Record<Who, Look> = {
   penagih: {skin: '#d8b088', hair: '#17120f', hairStyle: 'part', hat: 'cap', hatCol: '#1c1c1e', outfit: 'suit', main: '#23232e', second: '#e8eaf0', accent: '#c8432a', pants: '#1c1c22', mustache: true, wide: 1.16, scale: 1.0, shoe: '#16161c'},   // PENAGIH PINJOL (EP48 s6 + EP49 s6, orang sama): badan besar, topi hitam, jas gelap, kumis
   ibukos: {skin: '#f0d0b2', hair: '#4a2a1e', hairStyle: 'bun', outfit: 'dress', main: '#8a4a7a', second: '#f4ead6', accent: '#d8b040', dots: '#e8dcc0', glasses: true, wide: 1.1, scale: 0.98, shoe: '#4a2418'},   // IBU KOS (EP50): sanggul, kacamata, daster ungu motif, pegang gembok besar
   bosraka: {skin: '#eec39a', hair: '#2a2a2e', hairStyle: 'part', outfit: 'suit', main: '#2e4a6a', second: '#e8eaf0', accent: '#c8432a', pants: '#26324e', mustache: true, wide: 1.12, scale: 1.0, shoe: '#16161c'},   // BOS RAKA (EP50): kemeja biru tua, kumis, di belakang meja
-  pakrtgaram: {skin: '#f4dcc6', hair: '#eceae6', hairStyle: 'part', hat: 'cap', hatCol: '#1c1c1e', outfit: 'vest', main: '#7a4a2a', second: '#efe4cc', accent: '#d8b040', pants: '#3a3230', mustache: true, dots: '#e8d0a0', wide: 1.2, scale: 0.98, shoe: '#2a1d1a'},   // PAK RT GARAM: peci hitam, kumis, batik cokelat motif krem, badan lebih lebar dari Raka
-  ibutetangga: {skin: '#f8e6d6', hair: '#2a1a12', hairStyle: 'bun', outfit: 'dress', main: '#4e7d46', second: '#f4ead6', accent: '#c8432a', dots: '#dce8c8', scale: 0.96, shoe: '#4a2418'},   // IBU TETANGGA GARAM: sanggul, daster hijau motif
+  pakrtgaram: {skin: '#f4dcc6', hair: '#eceae6', hairStyle: 'part', hat: 'cap', hatCol: '#1c1c1e', outfit: 'vest', main: '#7a4a2a', second: '#efe4cc', accent: '#d8b040', pants: '#3a3230', mustache: true, dots: '#e8d0a0', wide: 1.05, scale: 0.98, shoe: '#2a1d1a'},   // PAK RT GARAM: peci hitam, kumis, batik cokelat motif krem, badan lebih lebar dari Raka
+  ibutetangga: {skin: '#f8e6d6', hair: '#4a2c1a', hairStyle: 'bun', outfit: 'dress', main: '#4e7d46', second: '#f4ead6', accent: '#c8432a', dots: '#dce8c8', scale: 0.96, shoe: '#4a2418'},   // IBU TETANGGA GARAM: sanggul, daster hijau motif
   tetanggakos: {skin: '#d8b088', hair: '#17120f', hairStyle: 'part', outfit: 'vest', main: '#5a7a3a', second: '#f4ead6', accent: '#8a6238', pants: '#4a4038', scale: 0.97, shoe: '#3a2620'},   // TETANGGA KOS (EP50): kaos hijau, menunjuk jalan + geleng kepala saja
 };
 
@@ -665,8 +665,8 @@ function hairFront2(g: G, L: Look, rx: number, ry: number) {
     g.quadraticCurveTo(-rx * 0.98, ry * 0.6, -rx * 1.24, ry * 0.66); g.lineTo(-rx * 1.14, ry * 0.5);
   } else if (st === 'bun') {
     g.moveTo(-rx * 1.0, -ry * 0.02); g.ellipse(0, -ry * 0.06, rx * 1.04, ry * 1.0, 0, Math.PI * 1.0, Math.PI * 2.0);
-    g.quadraticCurveTo(rx * 0.95, -ry * 0.5, rx * 0.45, -ry * 0.55); g.quadraticCurveTo(rx * 0.12, -ry * 0.6, 0, -ry * 0.78);
-    g.quadraticCurveTo(-rx * 0.12, -ry * 0.6, -rx * 0.45, -ry * 0.55); g.quadraticCurveTo(-rx * 0.95, -ry * 0.5, -rx * 1.0, -ry * 0.02);
+    g.quadraticCurveTo(rx * 0.92, -ry * 0.62, rx * 0.45, -ry * 0.7); g.quadraticCurveTo(0, -ry * 0.78, -rx * 0.45, -ry * 0.7);
+    g.quadraticCurveTo(-rx * 0.92, -ry * 0.62, -rx * 1.0, -ry * 0.02);
   } else {
     // SHAPE: off-centre parting (x = -0.3 rx) with a sharp notch, a fringe that swoops to a pointed lock at the right temple,
     // a short pointed lock left of the part and pointed sideburns (was a symmetric rounded scallop)
