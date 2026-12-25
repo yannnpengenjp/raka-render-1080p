@@ -14,7 +14,7 @@ export const INTERIOR = {
 // mood = faktor malam engine (rendah saja, langit asli dari backdrop set)
 export const MOOD = (f: number) => {
   const n = shotAt(f).name;
-  if (n==='s1') return 0.3; if (n==='s4') return 0.42; if (n==='s9') return 0.34;
+  if (n==='s1') return 0.3; if (n==='s4') return 0.42; if (n==='s9') return 0.26;
   if (n==='s6') return 0.22; if (n==='s5'||n==='s10') return 0.12;
   return 0.04;
 };
