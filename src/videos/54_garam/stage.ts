@@ -11,7 +11,7 @@ export const POMPA: V3 = [0.88, 0.7, 7.0];
 export const KERAK: V3 = [0, 1.18, 7.12];
 export const EMBER: V3 = [0.08, 0.32, 7.68];
 const P = (who: string) => (p: V3, o: Partial<PersonP> & { act?: any; expr?: any }): PersonP =>
-  ({ who, p, d3: true, ...o } as PersonP);
+  ({ who, p, ...o } as PersonP);
 const raka = P('raka'), rt = P('pakrtgaram'), ibu = P('ibutetangga');
 export type Stage = {
   people: PersonP[]; carts: CartP[]; extra: any[]; cars: CarP[]; meters: MeterP[];
