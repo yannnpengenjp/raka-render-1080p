@@ -22,7 +22,12 @@ export const V5 = V4 || X('v5');
 export type Tod = 'day' | 'golden' | 'workshop' | 'indoor';
 
 /** soft 5-step toon ramp (linear filtered): deep, slightly cool core shadow -> clean white. Replaces v3 `ramp` (0.47/0.75/1.0 nearest). */
+export const PREMIUM2D = X('premium2d');   // 54_garam: premium 2D cartoon (bold outline, cel shading, vibrant, warm cinematic)
 export const LOOK_RAMP = (() => {
+  if (PREMIUM2D) {   // cel shading tegas 3 tingkat: bayangan hangat -> mid -> terang
+    const d = new Uint8Array([118, 96, 110, 255, 205, 190, 190, 255, 255, 252, 245, 255]);
+    const t = new THREE.DataTexture(d, 3, 1, THREE.RGBAFormat); t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t;
+  }
   const d = new Uint8Array([
     74, 76, 102, 255,     // core shadow side: ~0.30 of the key, violet-blue bias
     128, 128, 150, 255,
@@ -226,7 +231,7 @@ export const LOOK_PREM = V4 ? {
 } : {
   shadow: {extent: 26, mapSize: 4096, dist: 60, far: 110}, cookie: {strength: 0.3, tile: 34}, macro: 0.1, ground: 0.2,
   ao: {strength: 1.0, radius: 0.9, gain: 6, color: '#2a2440', scale: 0.5}, pool: {gain: 0.08, edge: 0.0, radius: 0.45},
-  ink: {farOpacity: 0.5, fadeNear: 9, fadeFar: 26}, interior: (V5 ? {sun: 0.45, sky: 0.45, amb: 0.6, rim: 0.4, lamp: 60, cool: 0} : {sun: 0.28, sky: 0.24, amb: 0.34, rim: 0.3, lamp: 70, cool: 24}) as null | {sun: number; sky: number; amb: number; rim: number; lamp: number; cool: number},
+  ink: PREMIUM2D ? {farOpacity: 0.92, fadeNear: 16, fadeFar: 34, widthNear: 5.4, widthFar: 4.4, strength: 1.0, creaseScale: 1.0} : {farOpacity: 0.5, fadeNear: 9, fadeFar: 26}, interior: (V5 ? {sun: 0.45, sky: 0.45, amb: 0.6, rim: 0.4, lamp: 60, cool: 0} : {sun: 0.28, sky: 0.24, amb: 0.34, rim: 0.3, lamp: 70, cool: 24}) as null | {sun: number; sky: number; amb: number; rim: number; lamp: number; cool: number},
   // Colour v2: ground less yellow-grey (part of the sepia veil): asphalt a touch cooler, sidewalk neutral grey-beige
   asphalt: V5 ? '#67616a' : '#5d5862', sidewalk: V5 ? '#b4ada0' : '#a59c92',   /* v18: warmer asphalt, darker warm sidewalk (was #625f6c / #a8a4a2) */ macroGround: 1.6,
 };
