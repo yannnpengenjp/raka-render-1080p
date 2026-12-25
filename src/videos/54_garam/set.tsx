@@ -17,7 +17,7 @@ const hash = (n: number) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453
 
 // ---------- langit per adegan ----------
 type SkyKind = 'subuh' | 'siang' | 'hujan' | 'senja' | 'malam' | 'pagi';
-const SKY: Record<string, SkyKind> = { s1:'subuh', s2:'siang', s3:'siang', s4:'hujan', s5:'pagi', s6:'senja', s7:'siang', s8:'siang', s9:'malam', s10:'pagi' };
+const SKY: Record<string, SkyKind> = { s1:'subuh', s2:'siang', s3:'siang', s4:'hujan', s5:'pagi', s6:'senja', s7:'siang', s8:'siang', s9:'subuh', s10:'pagi' };
 function skyTex(kind: SkyKind) {
   return tex(1024, 640, (g) => {
     const grad = g.createLinearGradient(0, 0, 0, 640);
@@ -201,8 +201,8 @@ const demoTex = (n: string, title: string, sub: string, col: string) => tex(640,
   g.fillStyle = '#10202c'; g.textAlign = 'center'; g.textBaseline = 'middle';
   g.font = '900 92px system-ui'; g.fillText(n, 104, 156);
   g.fillStyle = '#fff'; g.textAlign = 'left';
-  fit(g, title, 420, 58); g.fillText(title, 198, 112);
-  g.fillStyle = '#ffd97a'; fit(g, sub, 420, 42, 700); g.fillText(sub, 198, 196);
+  fit(g, title, 380, 54); g.fillText(title, 198, 112);
+  g.fillStyle = '#ffd97a'; fit(g, sub, 380, 40, 700); g.fillText(sub, 198, 196);
 });
 
 // ---------- primitif 3D ----------
@@ -275,7 +275,7 @@ const Gazebo: React.FC<{ x: number; z: number; f: number }> = ({ x, z, f }) => (
 );
 
 // sumur batu beratap + timba bergoyang
-const Sumur: React.FC<{ f: number }> = ({ f }) => {
+const Sumur: React.FC<{ f: number; timbaDown?: boolean }> = ({ f, timbaDown }) => {
   const sway = Math.sin(f / 18) * 0.05;
   return (
     <group>
@@ -295,12 +295,18 @@ const Sumur: React.FC<{ f: number }> = ({ f }) => {
       <Cyl p={[-0.85, 1.52, 7.0]} rt={0.055} rb={0.055} h={1.2} c="#8a6238" r={[0, 0, Math.PI / 2]} />
       <Box p={[-1.14, 1.88, 7.0]} s={[0.85, 0.07, 0.95]} c="#b84e2e" r={[0, 0, 0.55]} />
       <Box p={[-0.56, 1.88, 7.0]} s={[0.85, 0.07, 0.95]} c="#a8432a" r={[0, 0, -0.55]} />
-      {/* tali + timba */}
-      <Cyl p={[-0.85 + sway / 2, 1.26, 7.0]} rt={0.014} rb={0.014} h={0.52} c="#d8c8a8" r={[0, 0, sway]} />
-      <group position={[-0.85 + sway, 0.96, 7.0]}>
-        <Cyl p={[0, 0, 0]} rt={0.15} rb={0.115} h={0.23} c="#5a7d8f" seg={16} />
-        <Disc p={[0, 0.135, 0]} r={0.15} c="#7fc4e8" />
-      </group>
+      {/* riak air sumur hidup */}
+      {[0, 1].map((i) => { const u = ((f * 0.9 + i * 26) % 52) / 52;
+        return <Disc key={'rk' + i} p={[-0.85, 0.688, 7.0]} r={0.08 + u * 0.3} c="#cfeaf8" o={0.5 * (1 - u)} />; })}
+      {/* tali + timba (s9: ember turun napak tanah di bibir sumur, tali kerekan ke ember) */}
+      {!timbaDown && <>
+        <Cyl p={[-0.85 + sway / 2, 1.26, 7.0]} rt={0.014} rb={0.014} h={0.52} c="#d8c8a8" r={[0, 0, sway]} />
+        <group position={[-0.85 + sway, 0.96, 7.0]}>
+          <Cyl p={[0, 0, 0]} rt={0.15} rb={0.115} h={0.23} c="#5a7d8f" seg={16} />
+          <Disc p={[0, 0.135, 0]} r={0.15} c="#7fc4e8" />
+        </group>
+      </>}
+      {timbaDown && <Cyl p={[-0.785, 0.96, 7.33]} rt={0.015} rb={0.015} h={1.28} c="#d8c8a8" r={[-0.49, 0, 0.1]} />}
       {/* ember cadangan + gayung di samping sumur */}
       <Cyl p={[-1.52, 0.17, 7.42]} rt={0.2} rb={0.15} h={0.34} c="#2f6f9f" seg={16} />
       <Disc p={[-1.52, 0.35, 7.42]} r={0.18} c="#a8dcf4" />
@@ -328,9 +334,9 @@ const Pompa: React.FC<{ f: number; pumping: boolean; stream: string | null }> = 
         <Sph p={[0.62, 0, 0]} s={[0.06, 0.06, 0.06]} c="#7a2a1a" />
       </group>
       {/* filter tabung putih-biru + pipa */}
-      <Cyl p={[1.3, 0.46, 7.18]} rt={0.12} rb={0.12} h={0.64} c="#eef3f6" seg={16} />
-      <Cyl p={[1.3, 0.46, 7.18]} rt={0.125} rb={0.125} h={0.18} c="#2f6f9f" seg={16} />
-      <Cyl p={[1.3, 0.82, 7.18]} rt={0.13} rb={0.13} h={0.08} c="#33507a" seg={16} />
+      <Cyl p={[1.3, 0.32, 7.18]} rt={0.12} rb={0.12} h={0.64} c="#eef3f6" seg={16} />
+      <Cyl p={[1.3, 0.32, 7.18]} rt={0.125} rb={0.125} h={0.18} c="#2f6f9f" seg={16} />
+      <Cyl p={[1.3, 0.68, 7.18]} rt={0.13} rb={0.13} h={0.08} c="#33507a" seg={16} />
       {/* meteran tekanan */}
       <Cyl p={[0.88, 0.66, 7.23]} rt={0.09} rb={0.09} h={0.04} c="#f4f6f8" r={[Math.PI / 2, 0, 0]} seg={18} />
       <Box p={[0.88, 0.66, 7.26]} s={[0.02, 0.13, 0.01]} c="#c8432a" r={[0, 0, pumping ? Math.sin(f / 3) * 0.7 : 0.5]} />
@@ -346,7 +352,7 @@ const Ember: React.FC<{ p: V3; body: string; water: string }> = ({ p, body, wate
   </group>
 );
 
-const Kampung: React.FC<{ f: number; sky: SkyKind; pumping: boolean; stream: string | null }> = ({ f, sky, pumping, stream }) => {
+const Kampung: React.FC<{ f: number; sky: SkyKind; pumping: boolean; stream: string | null; timbaDown?: boolean }> = ({ f, sky, pumping, stream, timbaDown }) => {
   const skyM = useMemo(() => new THREE.MeshBasicMaterial({ map: skyTex(sky) }), [sky]);
   const groundC = sky === 'malam' ? '#2a5230' : sky === 'hujan' ? '#3a633d' : '#478a44';
   const grass = useMemo(() => Array.from({ length: 110 }, (_, i) => ({
@@ -390,7 +396,40 @@ const Kampung: React.FC<{ f: number; sky: SkyKind; pumping: boolean; stream: str
       {/* rumput + bunga */}
       {grass.map((g2, i) => <Cyl key={'g' + i} p={[g2.x, 0.045 * g2.s, g2.z]} rt={0.004} rb={0.034 * g2.s} h={0.1 * g2.s} c={g2.c} seg={6} />)}
       {flowers.map((fl, i) => <Sph key={'fl' + i} p={[fl.x, 0.09, fl.z]} s={[0.04, 0.04, 0.04]} c={fl.c} />)}
-      <Sumur f={f} />
+      {/* teras rumah kiri: atap + tiang + lantai + lampu menyala (tempat berteduh s4) */}
+      <Box p={[-1.15, 0.05, 6.2]} s={[2.7, 0.1, 1.15]} c="#9a7a5c" />
+      <Box p={[-1.15, 1.82, 6.12]} s={[2.85, 0.08, 1.3]} c="#a8432a" r={[0.16, 0, 0]} />
+      <Box p={[-1.15, 1.72, 6.72]} s={[2.85, 0.09, 0.07]} c="#7a3520" />
+      {[-2.42, 0.12].map((x, i) => <Cyl key={'tp' + i} p={[x, 0.9, 6.62]} rt={0.045} rb={0.045} h={1.72} c="#6e4c2e" />)}
+      <Sph p={[-1.15, 1.58, 6.45]} s={[0.075, 0.09, 0.075]} c="#ffcf7a" />
+      <Glow p={[-1.15, 1.58, 6.56]} s={0.85} />
+      <Box p={[-2.15, 0.32, 6.25]} s={[0.62, 0.07, 0.34]} c="#7a5636" />
+      <Box p={[-2.38, 0.16, 6.25]} s={[0.07, 0.32, 0.3]} c="#6e4c2e" />
+      <Box p={[-1.92, 0.16, 6.25]} s={[0.07, 0.32, 0.3]} c="#6e4c2e" />
+      {/* foreground hidup ala referensi: rumput besar, bunga, batu, pot, genangan */}
+      {Array.from({ length: 64 }, (_, i) => {
+        const x = -2.9 + hash(i + 201) * 5.8, z = 8.55 + hash(i + 231) * 1.4, sc = 0.75 + hash(i + 261) * 0.85;
+        return <Cyl key={'fg' + i} p={[x, 0.045 * sc, z]} rt={0.004} rb={0.032 * sc} h={0.1 * sc} c={i % 3 ? '#357f36' : '#4da34e'} seg={6} />;
+      })}
+      {Array.from({ length: 22 }, (_, i) => (
+        <Sph key={'fb' + i} p={[-2.7 + hash(i + 301) * 5.4, 0.1, 8.5 + hash(i + 331) * 1.3]} s={[0.034, 0.034, 0.034]} c={['#f28ab8', '#ffd97a', '#ffffff', '#e86a5a'][i % 4]} />
+      ))}
+      {[[-2.15, 8.65, 0.22], [2.25, 8.7, 0.25], [-1.15, 9.05, 0.2], [1.2, 9.1, 0.23]].map(([x, z, r], i) =>
+        <Cyl key={'fbatu' + i} p={[x, 0.05, z]} rt={r} rb={r * 1.12} h={0.1} c="#a89e8e" seg={9} />)}
+      <Disc p={[0.55, 0.018, 8.7]} r={0.34} c={sky === 'malam' ? '#33507a' : '#8ec8e8'} o={0.8} />
+      <Disc p={[-1.7, 0.018, 8.5]} r={0.26} c={sky === 'malam' ? '#33507a' : '#8ec8e8'} o={0.7} />
+      {[[-2.55, 8.3], [2.6, 8.35]].map(([x, z], i) => (
+        <group key={'fpot' + i}>
+          <Cyl p={[x, 0.19, z]} rt={0.2} rb={0.15} h={0.38} c="#a8542e" seg={14} />
+          <Sph p={[x, 0.55, z]} s={[0.3, 0.27, 0.3]} c="#2f7d3a" />
+          <Sph p={[x + 0.16, 0.44, z + 0.08]} s={[0.19, 0.17, 0.19]} c="#3f9a4a" />
+        </group>
+      ))}
+      {/* lampu kampung menyala kanan */}
+      <Cyl p={[2.02, 0.95, 7.55]} rt={0.04} rb={0.05} h={1.9} c="#4a3c30" />
+      <Sph p={[2.02, 1.98, 7.55]} s={[0.1, 0.12, 0.1]} c="#ffdf9a" />
+      <Glow p={[2.02, 1.98, 7.68]} s={1.05} />
+      <Sumur f={f} timbaDown={timbaDown} />
       <Pompa f={f} pumping={pumping} stream={stream} />
     </group>
   );
@@ -412,13 +451,22 @@ const SaltFall: React.FC<{ f: number; from: V3 }> = ({ f, from }) => {
 const Rain: React.FC<{ f: number }> = ({ f }) => {
   const m = useMemo(() => new THREE.MeshBasicMaterial({ color: '#cfe4f2', transparent: true, opacity: 0.75 }), []);
   return <group>
-    {Array.from({ length: 130 }, (_, i) => {
-      const x = -2.5 + hash(i + 51) * 5, z = 6.1 + hash(i + 81) * 2.2;
+    {Array.from({ length: 150 }, (_, i) => {
+      const x = -0.95 + hash(i + 51) * 3.8, z = 6.9 + hash(i + 81) * 2.1;
       const y = 3.1 - (((f * 0.16 + hash(i + 91) * 3.1) % 3.1));
       return <mesh key={i} material={m} position={[x + y * 0.08, y, z]} rotation={[0, 0, 0.22]}><boxGeometry args={[0.012, 0.17, 0.012]} /></mesh>;
     })}
-    {[[-1.2, 7.7, 0.42], [0.15, 8.05, 0.55], [1.25, 7.75, 0.46], [-0.4, 7.35, 0.34], [0.85, 8.3, 0.4]].map(([x, z, r], i) =>
+    {[[-1.2, 7.7, 0.42], [0.15, 8.05, 0.55], [1.25, 7.75, 0.46], [-0.4, 7.35, 0.34], [0.85, 8.3, 0.4], [0.55, 8.9, 0.52]].map(([x, z, r], i) =>
       <Disc key={'p' + i} p={[x, 0.02, z]} r={r} c="#6e8aa2" o={0.85} />)}
+    {/* cipratan di tanah + tetesan dari ujung atap teras */}
+    {Array.from({ length: 36 }, (_, i) => {
+      const u = ((f * 2.2 + i * 7.3) % 12) / 12;
+      return <Disc key={'sp' + i} p={[-0.1 + hash(i + 401) * 2.8, 0.025, 6.9 + hash(i + 431) * 2.1]} r={0.03 + u * 0.09} c="#d8ecf8" o={0.75 * (1 - u)} />;
+    })}
+    {Array.from({ length: 16 }, (_, i) => {
+      const y = 1.68 - (((f * 0.09 + hash(i + 501) * 1.68) % 1.68));
+      return <mesh key={'dr' + i} material={m} position={[-2.68 + (i % 2) * 1.28 + hash(i + 531) * 0.14, y, 7.08]}><boxGeometry args={[0.014, 0.09, 0.014]} /></mesh>;
+    })}
   </group>;
 };
 
@@ -437,64 +485,70 @@ export const SetBefore: React.FC<P> = ({ f, st }) => {
   const T = props();
   const pumping = name === 's6' && lf >= 90 && lf < 215;
   const stream = name === 's5' ? '#d98a1e' : pumping ? '#d98a1e' : name === 's3' ? '#7fc4e8' : null;
+  // AUDIT PROP (koreksi Edrian 26 Des): semua prop DIPEGANG tangan atau NAPAK tanah (y = h/2).
+  // Menabur garam HANYA s1 (hook) + s9 cara 1. Adegan lain tidak ada SaltFall/aksi tabur.
+  const slide = (a: number, b: number, t0: number, t1: number) => a + (b - a) * ease(cl((lf - t0) / (t1 - t0)));
   return (
     <group>
-      <Kampung f={f} sky={SKY[name]} pumping={pumping} stream={stream} />
+      <Kampung f={f} sky={SKY[name]} pumping={pumping} stream={stream} timbaDown={name === 's9'} />
       {name === 's1' && <>
-        <SaltFall f={f} from={[-0.52, 0.82, 7.42]} />
-        <PlaneTex t={T.garam} p={[-0.08, 0.24, 7.72]} w={0.46} h={0.35} />
-        <Chip text="IBU TETANGGA" bg="#4e7d46" pos={[0.62, 1.62, 7.45]} lf={lf} at={10} w={0.76} />
+        <SaltFall f={f} from={[-0.74, 0.68, 7.45]} />
+        <PlaneTex t={T.garam} p={[-0.02, 0.175, 7.82]} w={0.46} h={0.35} />
+        <Chip text="IBU TETANGGA" bg="#4e7d46" pos={[0.42, 1.66, 7.8]} lf={lf} at={10} w={0.76} />
       </>}
       {name === 's2' && <>
         <Chip text="SUMUR TUA KAKEK" bg="#5a6a72" pos={[-0.85, 2.32, 7.1]} lf={lf} at={15} w={0.72} />
         <Chip text="POMPA TERMAHAL" bg="#1f7a6e" pos={[0.88, 1.72, 7.15]} lf={lf} at={120} w={0.7} />
-        <PlaneTex t={T.botol} p={[1.42, 0.34, 7.55]} w={0.3} h={0.52} />
+        <PlaneTex t={T.botol} p={[1.24, 0.26, 7.66]} w={0.3} h={0.52} />
       </>}
       {name === 's3' && <>
-        <SaltFall f={f} from={[-0.56, 0.8, 7.42]} />
-        <PlaneTex t={T.garam} p={[-0.1, 0.24, 7.72]} w={0.46} h={0.35} />
-        <PlaneTex t={T.botol} p={[0.86, 0.78, 7.62]} w={0.3} h={0.52} rz={-0.12} />
-        <Chip text="PAK RT" bg="#7a4a2a" pos={[0.48, 1.66, 7.55]} lf={lf} at={8} w={0.46} />
+        {/* mangkuk dipegang Raka jongkok, lalu ditaruh napak tanah saat berdiri — TANPA menabur */}
+        <PlaneTex t={T.garam} p={[slide(-0.34, -0.05, 195, 212), slide(0.36, 0.175, 195, 212), 7.78]} w={0.46} h={0.35} />
+        <PlaneTex t={T.botol} p={[1.24, 0.26, 7.66]} w={0.3} h={0.52} />
+        <Chip text="PAK RT" bg="#7a4a2a" pos={[0.48, 1.7, 7.55]} lf={lf} at={8} w={0.46} />
       </>}
       {name === 's4' && <>
         <Rain f={f} />
-        <PlaneTex t={T.botol} p={[0.94, 0.82, 7.68]} w={0.3} h={0.52} rz={0.1} />
-        <Chip text="HUJAN 3 HARI" bg="#3a4a5a" pos={[0, 2.3, 7.2]} lf={lf} at={12} w={0.66} />
+        {/* botol obat DIPEGANG Pak RT di teras (act genggam) */}
+        <PlaneTex t={T.botol} p={[-1.6, 0.94, 6.84]} w={0.3} h={0.52} rz={0.06} />
       </>}
       {name === 's5' && <>
         <Ember p={[-0.34, 0, 7.78]} body="#2f6f9f" water="#a8dcf4" />
         <Ember p={[0.42, 0, 7.78]} body="#8a4a2a" water="#d98a1e" />
         <Chip text="JERNIH" bg="#2f6f9f" pos={[-0.34, 0.62, 7.85]} lf={lf} at={60} w={0.44} />
         <Chip text="KUNING KARAT" bg="#b84e12" pos={[0.42, 0.62, 7.85]} lf={lf} at={25} w={0.58} />
-        <Burst pos={[0.42, 0.55, 7.85]} lf={lf} at={232} s={0.5} />
+        <Burst pos={[0.42, 0.55, 7.85]} lf={lf} at={202} s={0.5} />
       </>}
       {name === 's6' && <>
-        <PlaneTex t={T.botol} p={[0.68, 0.92 - ease(cl(lf / 60)) * 0.1, 7.66]} w={0.3} h={0.52}
-          rz={lf < 90 ? -0.85 * ease(cl(lf / 45)) : -0.2} />
-        <Ember p={[0.33, 0, 7.32]} body="#8a4a2a" water="#d98a1e" />
-        {lf >= 285 && <Chip text="POMPA MENYERAH" bg="#7a2a1a" pos={[0.45, 1.78, 7.5]} lf={lf} at={285} w={0.68} />}
+        {/* botol dituang di tangan Pak RT miring di atas pompa, lalu ditaruh napak tanah */}
+        <PlaneTex t={T.botol} p={[slide(1.02, 1.24, 85, 102), slide(0.95, 0.26, 85, 102), slide(7.74, 7.66, 85, 102)]}
+          w={0.3} h={0.52} rz={lf < 85 ? 1.9 * ease(cl(lf / 40)) : 1.9 * (1 - ease(cl((lf - 85) / 17)))} />
+        <Ember p={[0.3, 0, 7.2]} body="#8a4a2a" water="#d98a1e" />
+        {lf >= 260 && <Chip text="POMPA MENYERAH" bg="#7a2a1a" pos={[0.45, 1.82, 7.5]} lf={lf} at={260} w={0.68} />}
       </>}
       {name === 's7' && <>
         <Card t={T.kerak} pos={[0, 1.22, 7.12]} w={1.08} h={1.35} lf={lf} at={18} from={[-0.85, 0.8, 7.1]} />
-        <PlaneTex t={T.garam} p={[-0.62, 0.24, 7.78]} w={0.42} h={0.32} />
+        <PlaneTex t={T.garam} p={[-0.62, 0.16, 7.82]} w={0.42} h={0.32} />
       </>}
       {name === 's8' && <>
         <Card t={T.ketel} pos={[0, 1.2, 7.12]} w={1.18} h={1.25} lf={lf} at={12} />
-        <PlaneTex t={T.botol} p={[1.3, 0.34, 7.6]} w={0.28} h={0.48} />
+        <PlaneTex t={T.botol} p={[1.16, 0.24, 7.66]} w={0.28} h={0.48} />
       </>}
       {name === 's9' && <>
-        {lf >= 70 && lf < 175 && <SaltFall f={f} from={[-0.64, 0.8, 7.44]} />}
-        <PlaneTex t={T.garam} p={[-0.12, 0.24, 7.76]} w={0.46} h={0.35} />
-        {lf >= 250 && <Ember p={[-0.72, 0.1 + Math.sin(Math.min(1, (lf - 250) / 40) * Math.PI) * 0.22, 7.55]} body="#4a6a7a" water="#a8dcf4" />}
-        <Card t={T.demo1} pos={[0, 2.24, 7.3]} w={1.06} h={0.5} lf={lf} at={70} />
-        {lf >= 175 && <Card t={T.demo2} pos={[0, 2.24, 7.3]} w={1.06} h={0.5} lf={lf} at={175} />}
-        {lf >= 250 && <Card t={T.demo3} pos={[0, 2.24, 7.3]} w={1.06} h={0.5} lf={lf} at={250} />}
+        {lf >= 44 && lf < 169 && <SaltFall f={f} from={[-0.8, 0.68, 7.48]} />}
+        <PlaneTex t={T.garam} p={[-0.08, 0.175, 7.82]} w={0.46} h={0.35} />
+        {/* ember timba NAPAK tanah di bibir sumur + tali kerekan ke ember (di Sumur timbaDown) */}
+        <Ember p={[-0.72, 0, 7.66]} body="#4a6a7a" water="#a8dcf4" />
+        <Card t={T.demo1} pos={[0, 2.24, 7.3]} w={1.06} h={0.5} lf={lf} at={44} />
+        {lf >= 138 && <Card t={T.demo2} pos={[0, 2.24, 7.3]} w={1.06} h={0.5} lf={lf} at={138} />}
+        {lf >= 194 && <Card t={T.demo3} pos={[0, 2.24, 7.3]} w={1.06} h={0.5} lf={lf} at={194} />}
       </>}
       {name === 's10' && <>
-        <PlaneTex t={T.mangkuk} p={[0.52, 0.72, 7.72]} w={0.52} h={0.33} />
-        <PlaneTex t={T.garam} p={[-0.42, 0.24, 7.8]} w={0.44} h={0.34} />
-        <Chip text="MANGKUK KOSONG" bg="#5a6a72" pos={[0.58, 1.72, 7.55]} lf={lf} at={20} w={0.66} />
-        {st.fx.cta >= 1 && <Chip text="CERITAIN DI KOMENTAR!" bg="#c8432a" pos={[0, 2.28, 7.35]} lf={lf} at={258} w={0.92} />}
+        {/* mangkuk kosong DIPEGANG Pak RT dua tangan di depan badan (act pegang) */}
+        <PlaneTex t={T.mangkuk} p={[0.58, 0.56, 7.76]} w={0.52} h={0.33} />
+        <PlaneTex t={T.garam} p={[-0.42, 0.17, 7.84]} w={0.44} h={0.34} />
+        <Chip text="MANGKUK KOSONG" bg="#5a6a72" pos={[0.58, 1.58, 7.55]} lf={lf} at={20} w={0.66} />
+        {st.fx.cta >= 1 && <Chip text="CERITAIN DI KOMENTAR!" bg="#c8432a" pos={[0, 2.02, 7.35]} lf={lf} at={288} w={0.92} />}
       </>}
     </group>
   );
