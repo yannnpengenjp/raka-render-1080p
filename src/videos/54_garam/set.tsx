@@ -22,9 +22,9 @@ function skyTex(kind: SkyKind) {
   return tex(1024, 640, (g) => {
     const grad = g.createLinearGradient(0, 0, 0, 640);
     const stops: Record<SkyKind, [string, string, string]> = {
-      subuh: ['#35477a', '#d97a5a', '#f2c48a'], siang: ['#5a9fd8', '#a5d3ee', '#e2f2e4'],
-      hujan: ['#3a4452', '#5a6672', '#8a949c'], senja: ['#43356e', '#cf6a42', '#f2a868'],
-      malam: ['#0e1633', '#1d2a52', '#33477a'], pagi: ['#5a8ec9', '#a8d0e8', '#f2d8a8'],
+      subuh: ['#3a2a6e', '#f07a4e', '#ffc46e'], siang: ['#2e8fe8', '#7ec8f2', '#d8f2d8'],
+      hujan: ['#3a4452', '#5a6672', '#8a949c'], senja: ['#4a2a6e', '#e86a3a', '#ffc46e'],
+      malam: ['#0e1633', '#1d2a52', '#33477a'], pagi: ['#3a9ae0', '#9ad4f2', '#ffe0a8'],
     };
     const [a, b, c] = stops[kind];
     grad.addColorStop(0, a); grad.addColorStop(0.55, b); grad.addColorStop(1, c);
@@ -354,7 +354,7 @@ const Ember: React.FC<{ p: V3; body: string; water: string }> = ({ p, body, wate
 
 const Kampung: React.FC<{ f: number; sky: SkyKind; pumping: boolean; stream: string | null; timbaDown?: boolean }> = ({ f, sky, pumping, stream, timbaDown }) => {
   const skyM = useMemo(() => new THREE.MeshBasicMaterial({ map: skyTex(sky) }), [sky]);
-  const groundC = sky === 'malam' ? '#2a5230' : sky === 'hujan' ? '#3a633d' : '#478a44';
+  const groundC = sky === 'malam' ? '#24522e' : sky === 'hujan' ? '#35703d' : '#3da33d';
   const grass = useMemo(() => Array.from({ length: 110 }, (_, i) => ({
     x: -2.6 + hash(i + 11) * 5.2, z: 6.25 + hash(i + 41) * 2.1, s: 0.7 + hash(i + 71) * 0.9, c: i % 3 ? '#3f8a3e' : '#5cb85a',
   })), []);
@@ -505,7 +505,7 @@ export const SetBefore: React.FC<P> = ({ f, st }) => {
         {/* mangkuk dipegang Raka jongkok, lalu ditaruh napak tanah saat berdiri — TANPA menabur */}
         <PlaneTex t={T.garam} p={[slide(-0.34, -0.05, 195, 212), slide(0.36, 0.175, 195, 212), 7.78]} w={0.46} h={0.35} />
         <PlaneTex t={T.botol} p={[1.24, 0.26, 7.66]} w={0.3} h={0.52} />
-        <Chip text="PAK RT" bg="#7a4a2a" pos={[0.48, 1.7, 7.55]} lf={lf} at={8} w={0.46} />
+        <Chip text="PAK RT" bg="#7a4a2a" pos={[0.62, 1.72, 7.78]} lf={lf} at={8} w={0.46} />
       </>}
       {name === 's4' && <>
         <Rain f={f} />
