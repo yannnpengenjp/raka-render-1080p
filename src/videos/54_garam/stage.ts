@@ -23,9 +23,9 @@ export const stage = (f: number): Stage => {
   const { name, lf } = shotAt(f);
   const B = { carts: [], extra: [], cars: [], meters: [], things: {}, clock: 6, nStoryCars: 0 };
   if (name === 's1') return { ...B, people: [ // subuh: Raka JONGKOK menabur garam (seluruh adegan), Ibu heran berbisik
-      raka([-0.3, 0, 7.5], { dir: -1, ...seq(lf, [[0,'jongkok','neutral'],[183,'jongkok','surprised']]),
-        talk: lf < 183, gaze: lf < 183 ? [-0.85,0.55,7.0] : [0.55,0.95,7.68] }),
-      ibu([0.55, 0, 7.68], { dir: -1, ...seq(lf, [[0,'point','worried'],[120,'shakeHead','surprised'],[183,'point','worried']]),
+      raka([-0.4, 0, 7.54], { dir: -1, ...seq(lf, [[0,'jongkok','neutral'],[183,'jongkok','surprised']]),
+        talk: lf < 183, gaze: lf < 183 ? [-0.85,0.55,7.0] : [0.16,0.95,8.04] }),
+      ibu([0.16, 0, 8.04], { dir: -1, ...seq(lf, [[0,'present','worried'],[120,'shakeHead','surprised'],[183,'present','worried']]),
         talk: lf >= 183, gaze: [-0.3,0.55,7.5] }),
     ], fx: NOFX };
   if (name === 's2') return { ...B, people: [ // wide: sumur tua vs pompa mahal, tiga langkah
@@ -35,7 +35,7 @@ export const stage = (f: number): Stage => {
   if (name === 's3') return { ...B, people: [ // kontras modal: Raka jongkok pegang mangkuk (TANPA menabur), RT bangga flex
       raka([-0.34, 0, 7.5], { dir: -1, ...seq(lf, [[0,'jongkokDiam','neutral'],[200,'idle','smirk']]),
         talk: lf < 217, gaze: lf < 200 ? [-0.34,0.35,7.74] : [0.48,1.0,7.42] }),
-      rt([0.48, 0, 7.42], { ...seq(lf, [[0,'proud','proud'],[73,'flex','grin'],[217,'proud','smug']]),
+      rt([0.48, 0, 7.42], { ...seq(lf, [[0,'proud','proud'],[73,'proud','grin'],[217,'proud','smug']]),
         talk: lf >= 217, gaze: [-0.34,0.8,7.5] }),
     ], fx: NOFX };
   if (name === 's4') return { ...B, people: [ // hujan 3 hari: semua BERTEDUH di gazebo (platform y0.18), hujan deras di luar, sumur/pompa kehujanan
@@ -67,15 +67,15 @@ export const stage = (f: number): Stage => {
         gaze: [0,1.1,7.12] }),
     ], fx: NOFX };
   if (name === 's9') return { ...B, people: [ // demo 3 cara: tabur (jongkok) -> diamkan -> timba pagi -> peringatan
-      raka([-0.45, 0, 7.55], { dir: -1, ...seq(lf, [[0,'present','happy'],[44,'jongkok','neutral'],[169,'idle','closed'],[194,'timba','proud'],[306,'point','worried']]),
+      raka([-0.4, 0, 7.54], { dir: -1, ...seq(lf, [[0,'present','happy'],[44,'jongkok','neutral'],[169,'idle','closed'],[194,'timba','proud'],[306,'point','worried']]),
         talk: true, gaze: lf < 44 ? 'cam' : lf < 194 ? [-0.85,0.55,7.0] : [-0.72,0.8,7.4] }),
       rt([0.58, 0, 7.42], { dir: -1, ...seq(lf, [[0,'idle','neutral'],[138,'think','neutral'],[260,'nodHead','happy'],[380,'idle','happy']]),
         gaze: [-0.45,0.9,7.55] }),
     ], fx: NOFX };
   return { ...B, people: [ // s10: RT PEGANG mangkuk kosong dua tangan minta diajarin, Raka wave CTA
-      raka([-0.5, 0, 7.52], { ...seq(lf, [[0,'idle','happy'],[154,'present','happy'],[286,'wave','grin']]),
+      raka([-0.5, 0, 7.52], { ...seq(lf, [[0,'idle','smirk'],[154,'present','smirk'],[286,'wave','grin']]),
         talk: lf >= 154, gaze: lf >= 286 ? 'cam' : [0.58,0.9,7.48] }),
-      ibu([0.0, 0, 7.4], { dir: -1, ...seq(lf, [[0,'idle','happy'],[200,'nodHead','happy'],[286,'wave','happy']]),
+      ibu([0.0, 0, 7.4], { dir: -1, ...seq(lf, [[0,'idle','smug'],[200,'nodHead','smug'],[286,'wave','grin']]),
         gaze: lf >= 286 ? 'cam' : [0.58,0.9,7.48] }),
       rt([0.58, 0, 7.48], { dir: -1, ...seq(lf, [[0,'pegang','sad'],[116,'pegang','worried'],[170,'pegang','happy']]),
         talk: lf >= 116 && lf < 154, gaze: [-0.5,1.0,7.52] }),

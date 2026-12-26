@@ -4,7 +4,7 @@
 // Limbs use an ink layer + fill layer per segment (all inks below all fills) so joints read as one continuous stroke.
 import React from 'react';
 import * as THREE from 'three';
-import {CART_K, SK, LOOKS, FACE, Who, View, Expr, Vis, HandK, EXPR, PartTex, InkFill, limbTex, handTex, footTex, bodyTex, headTex, hatTex, eyesTex, browsTex, mouthTex, accTex, basketTex, sweatTex} from './charparts';
+import {CART_K, SK, LOOKS, FACE, Who, View, Expr, Vis, HandK, EXPR, PartTex, InkFill, limbTex, handTex, footTex, bodyTex, headTex, hatTex, eyesTex, browsTex, mouthTex, accTex, basketTex, sweatTex, PREMIUM2D} from './charparts';
 import {Character3D} from './char3d';
 
 type V3 = [number, number, number];
@@ -335,23 +335,35 @@ const ACTS: Record<ActName, (c: Ctx) => Pose> = {
   // condong ke depan; tangan kanan menabur berosilasi, tangan kiri pegang mangkuk di depan badan.
   jongkok: (c) => {
     const p = idle(c), e = sm(c.lf / 8), br = Math.sin((TAU * c.t) / 3.0 + c.s);
-    p.lL = [0.04 + 0.64 * e, -1.06 * e, 0, 0.46 * e];
-    p.lR = [0.04 + 0.56 * e, -1.0 * e, 0, 0.42 * e];
-    p.tsy = 1 - 0.28 * e + 0.012 * br * e; p.sh = -0.06 * e + 0.006 * br * e; p.hy = -0.05 * e;
-    p.tilt = 0.16 * e; p.hd = 0.1 * e + 0.015 * br * e; p.lookY = -0.03 * e; p.sq = 1 - 0.04 * e; p.x = 0;
-    const osc = Math.sin(c.f * 0.24 + c.s), osc2 = Math.cos(c.f * 0.24 + c.s);
-    p.aR = [0.3 + (0.78 + 0.38 * osc) * e, 0.2 + (0.42 + 0.26 * osc2) * e, 0.25]; p.hR = 'open';   // menabur
-    p.aL = blendArm(p.aL, armIK(0.0, 0.06, 1), e); p.hL = 'open';                                    // pegang mangkuk depan
+    // jongkok dalam terbaca: lutut splay lebar keluar, betis nyaris vertikal, kaki napak jauh terpisah,
+    // pinggul turun (bukan torso menyusut), badan condong ke bibir sumur.
+    // premium2d (v9): LEBIH DALAM — paha lebih horizontal+foreshorten (lift naik), lutut tekuk lebih,
+    // torso turun tsy 0.78->0.69 + bahu/kepala ikut turun + condong lebih; kaki tetap napak (ground-solve).
+    const d = PREMIUM2D ? 1 : 0;
+    p.lL = [0.04 + (1.08 + 0.24 * d) * e, -(0.96 + 0.18 * d) * e, 0, (0.42 + 0.17 * d) * e];
+    p.lR = [0.04 + (0.98 + 0.22 * d) * e, -(0.88 + 0.16 * d) * e, 0, (0.38 + 0.16 * d) * e];
+    p.tsy = 1 - (0.22 + 0.07 * d) * e + 0.012 * br * e; p.sh = -(0.06 + 0.028 * d) * e + 0.006 * br * e; p.hy = -(0.065 + 0.028 * d) * e;
+    p.tilt = (0.27 + 0.09 * d) * e; p.hd = 0.12 * e + 0.015 * br * e; p.lookY = -0.035 * e; p.sq = 1 - (0.02 + 0.015 * d) * e; p.x = 0;
+    // tangan kanan menabur DARI ATAS bibir sumur: lengan atas diagonal turun keluar, siku tekuk dalam,
+    // lengan bawah naik ke atas bibir, jari mencubit garam + kibasan pergelangan kecil (bukan lengan horizontal kaku).
+    // premium2d: siku tekuk lebih dalam agar tangan penabur tetap di ketinggian bibir walau torso turun.
+    const osc = Math.sin(c.f * 0.3 + c.s), flick = Math.sin(c.f * 0.3 + c.s + 1.1);
+    p.aR = blendArm(p.aR, [0.64 + 0.24 * d + 0.06 * osc, 1.95 - 0.17 * d + 0.22 * flick, 0.55 + 0.35 * flick], e); p.hR = 'open';
+    // tangan kiri bertumpu di lutut kiri (penyeimbang jongkok), bukan menggantung di tengah badan.
+    p.aL = blendArm(p.aL, [0.55 + 0.1 * d, 1.28 + 0.18 * d, 0.1], e); p.hL = 'open';
     return p;
   },
   // JONGKOK DIAM: jongkok dalam tanpa menabur — dua tangan pegang mangkuk / memeriksa ember (s3 kontras, s5 RT periksa).
   jongkokDiam: (c) => {
     const p = idle(c), e = sm(c.lf / 8), br = Math.sin((TAU * c.t) / 3.0 + c.s);
-    p.lL = [0.04 + 0.64 * e, -1.06 * e, 0, 0.46 * e];
-    p.lR = [0.04 + 0.56 * e, -1.0 * e, 0, 0.42 * e];
-    p.tsy = 1 - 0.2 * e + 0.012 * br * e; p.sh = -0.05 * e; p.hy = -0.04 * e;
-    p.tilt = 0.07 * e; p.hd = 0.1 * e; p.lookY = -0.03 * e; p.sq = 1 - 0.04 * e; p.x = 0;
-    p.aL = blendArm(p.aL, armIK(-0.02, 0.08, 1), e); p.aR = blendArm(p.aR, armIK(-0.02, 0.08, 1), e);
+    const d = PREMIUM2D ? 1 : 0;   // premium2d v9: kedalaman sama dengan jongkok di atas
+    p.lL = [0.04 + (1.08 + 0.24 * d) * e, -(0.96 + 0.18 * d) * e, 0, (0.42 + 0.17 * d) * e];
+    p.lR = [0.04 + (0.98 + 0.22 * d) * e, -(0.88 + 0.16 * d) * e, 0, (0.38 + 0.16 * d) * e];
+    p.tsy = 1 - (0.24 + 0.06 * d) * e + 0.012 * br * e; p.sh = -(0.055 + 0.028 * d) * e; p.hy = -(0.06 + 0.028 * d) * e;
+    p.tilt = (0.2 + 0.1 * d) * e; p.hd = 0.12 * e; p.lookY = -0.035 * e; p.sq = 1 - (0.02 + 0.015 * d) * e; p.x = 0;
+    // dua tangan memegang mangkuk rendah di depan lutut, siku keluar natural.
+    // premium2d: siku tekuk lebih agar tangan tetap menyentuh mangkuk walau torso turun lebih dalam.
+    p.aL = blendArm(p.aL, [0.62, 1.52, 0.15], e); p.aR = blendArm(p.aR, [0.62, 1.52, 0.15], e);
     p.hL = p.hR = 'open';
     return p;
   },

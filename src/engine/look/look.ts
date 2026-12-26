@@ -179,8 +179,8 @@ const GRADE_V5: Record<'day' | 'golden', GradeParams> = {
  *  Golden: warm-peach highlights, rose mids, violet shadows. Workshop: calmer saturation, cool shadow corners around the warm lamp pool. */
 // @ts-ignore  indoor is added below
 export const LOOK_GRADE: Record<Tod, GradeParams> = V5 ? {...GRADE_V5, workshop: GRADE_V5.day} : {
-  day: {ky: [0.0, 0.1, 0.25, 0.5, 0.76, 0.905, 0.985], sat: [1.05, 1.4, 1.22], tintS: [XV('tsb', 0.006), 0.01], tintM: [XV('tmb', 0.01), 0.002], tintH: [XV('thb', 0.006), 0.0], vig: [0.32, 0.42]}   /* v18: highlights roll off (no burnt sidewalk), lifted less-blue shadows, richer colour */,
-  golden: {ky: [0.0, 0.1, 0.26, 0.51, 0.76, 0.905, 0.985], sat: [1.02, 1.3, 1.15], tintS: [0.014, 0.012], tintM: [0.0, 0.01], tintH: [-0.01, 0.012], vig: [0.34, 0.44]},   // v18
+  day: {ky: [0.0, 0.1, 0.25, 0.5, 0.76, 0.905, 0.985], sat: PREMIUM2D ? [0.95, 1.08, 1.0] : [1.05, 1.4, 1.22], tintS: [XV('tsb', 0.006), 0.01], tintM: [XV('tmb', 0.01), 0.002], tintH: [XV('thb', 0.006), 0.0], vig: [0.32, 0.42]}   /* v18: highlights roll off (no burnt sidewalk), lifted less-blue shadows, richer colour */,
+  golden: {ky: [0.0, 0.1, 0.26, 0.51, 0.76, 0.905, 0.985], sat: PREMIUM2D ? [0.98, 1.14, 1.06] : [1.02, 1.3, 1.15], tintS: [0.014, 0.012], tintM: [0.0, 0.01], tintH: [-0.01, 0.012], vig: [0.34, 0.44]},   // v18
   workshop: {ky: [0.0, 0.08, 0.24, 0.53, 0.82, 0.95, 1], sat: [0.95, 1.05, 1.0], tintS: [0.028, 0.006], tintM: [0.008, 0.002], tintH: [-0.006, 0.006], vig: [0.46, 0.38]},
 };
 /** COLOUR v2 hue-aware vibrance (premium.ts ColourEffect). vib = [amount, chroma of full gain, fade start, fade end] (BT.709 chroma);

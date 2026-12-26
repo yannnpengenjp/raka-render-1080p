@@ -3,7 +3,7 @@ import { shotAt } from '../../engine/core/clock';
 // Langit per adegan digambar di set (subuh/siang/hujan/senja/malam); TOD engine: golden=subuh/senja, day=siang.
 export const TOD: [number, Tod][] = [
   [0,'golden'],[10.35,'day'],[20.4,'day'],[31.37,'day'],[40.54,'golden'],
-  [51.87,'golden'],[61.76,'day'],[73.53,'day'],[83.9,'golden'],[99.99,'golden'],
+  [51.87,'golden'],[61.76,'day'],[73.53,'day'],[83.9,'golden'],[99.99,'day'],
 ];
 export const INTERIOR = {
   shots: [] as string[],
