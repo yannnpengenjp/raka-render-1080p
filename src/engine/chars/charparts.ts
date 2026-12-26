@@ -586,9 +586,11 @@ export function bodyTex(who: Who, view: View): PartTex {
           fillInk(g, L.accent, 0.0065);
         }
         // placket + 3 kancing putih besar terbaca
-        lineP([[cx - 0.026, top + 0.1], [cx - 0.026, top + 0.34]], 0.005, 'rgba(36,23,38,.45)');
-        lineP([[cx + 0.026, top + 0.1], [cx + 0.026, top + 0.34]], 0.005, 'rgba(36,23,38,.45)');
-        for (const y of [top + 0.16, top + 0.24, top + 0.32]) { g.beginPath(); g.arc(cx, y, 0.017, 0, 7); fillInk(g, '#ffffff', 0.006); }
+        lineP([[cx - 0.026, top + 0.1], [cx - 0.026, top + 0.39]], 0.005, 'rgba(36,23,38,.45)');
+        lineP([[cx + 0.026, top + 0.1], [cx + 0.026, top + 0.39]], 0.005, 'rgba(36,23,38,.45)');
+        // gate9 fix: kancing diturunkan (0.16/0.24/0.32 -> 0.20/0.28/0.36) agar kancing teratas
+        // tidak tertutup cakram kepala saat jongkok; tetap 3 kancing putih terbaca.
+        for (const y of [top + 0.2, top + 0.28, top + 0.36]) { g.beginPath(); g.arc(cx, y, 0.019, 0, 7); fillInk(g, '#ffffff', 0.006); }
         // garis lengan pendek
         if (!side) for (const sg of [-1, 1]) lineP([[sg * 0.155, top + 0.09], [sg * 0.175, top + 0.2]], 0.006, 'rgba(36,23,38,.4)');
       }
@@ -675,7 +677,11 @@ function hairFront(g: G, L: Look, rx: number, ry: number) {
   const SC = 'rgba(36,23,38,.55)';   // SHAPE: strands are tapered brush strokes that follow the swoop
   if (st === 'part' || st === 'slick' || st === 'kid' || st === 'poni') { brush(g, [-rx * 0.26, -ry * 0.86], [rx * 0.25, -ry * 0.82], [rx * 0.62, -ry * 0.48], 0.002, 0.009, 0.001, SC); brush(g, [-rx * 0.05, -ry * 1.0], [rx * 0.5, -ry * 0.92], [rx * 0.86, -ry * 0.55], 0.002, 0.007, 0.001, SC); }
   if (st === 'slick') { g.beginPath(); g.moveTo(-rx * 0.5, -ry * 0.85); g.quadraticCurveTo(0, -ry * 1.05, rx * 0.5, -ry * 0.88); g.lineWidth = 0.012; g.strokeStyle = 'rgba(255,255,255,.35)'; g.stroke(); }
-  if (st === 'bob' || st === 'wave' || st === 'bun') { brush(g, [rx * 0.22, -ry * 0.82], [-rx * 0.35, -ry * 0.75], [-rx * 0.85, -ry * 0.2], 0.002, 0.008, 0.001, SC); brush(g, [rx * 0.32, -ry * 0.8], [rx * 0.8, -ry * 0.7], [rx * 0.98, -ry * 0.15], 0.002, 0.007, 0.001, SC); }
+  if (st === 'bob' || st === 'wave') { brush(g, [rx * 0.22, -ry * 0.82], [-rx * 0.35, -ry * 0.75], [-rx * 0.85, -ry * 0.2], 0.002, 0.008, 0.001, SC); brush(g, [rx * 0.32, -ry * 0.8], [rx * 0.8, -ry * 0.7], [rx * 0.98, -ry * 0.15], 0.002, 0.007, 0.001, SC); }
+  // gate9 fix: sanggul (bun) hairline-nya tinggi (batas bawah ~-0.62ry di sisi) — helai lama
+  // berakhir di -0.15ry sehingga garis diagonal bocor ke muka ibu. Helai bun kini berhenti
+  // di dalam cap rambut (-0.64ry), muka bersih.
+  if (st === 'bun') { brush(g, [rx * 0.18, -ry * 0.88], [-rx * 0.3, -ry * 0.84], [-rx * 0.72, -ry * 0.66], 0.002, 0.008, 0.001, SC); brush(g, [rx * 0.28, -ry * 0.86], [rx * 0.62, -ry * 0.8], [rx * 0.84, -ry * 0.64], 0.002, 0.007, 0.001, SC); }
   if (st === 'wave') { g.lineWidth = 0.007; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(s * rx * 1.05, -ry * 0.1); g.quadraticCurveTo(s * rx * 0.92, ry * 0.05, s * rx * 1.08, ry * 0.2); g.quadraticCurveTo(s * rx * 1.2, ry * 0.32, s * rx * 1.0, ry * 0.45); g.stroke(); } }
   if (st === 'poni') { // ahoge kecil khas Raka di ubun-ubun (patokan gambar)
     g.beginPath(); g.moveTo(rx * 0.18, -ry * 1.02); g.quadraticCurveTo(rx * 0.34, -ry * 1.22, rx * 0.5, -ry * 1.14);

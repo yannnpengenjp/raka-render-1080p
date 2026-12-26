@@ -342,15 +342,18 @@ const ACTS: Record<ActName, (c: Ctx) => Pose> = {
     const d = PREMIUM2D ? 1 : 0;
     p.lL = [0.04 + (1.08 + 0.24 * d) * e, -(0.96 + 0.18 * d) * e, 0, (0.42 + 0.17 * d) * e];
     p.lR = [0.04 + (0.98 + 0.22 * d) * e, -(0.88 + 0.16 * d) * e, 0, (0.38 + 0.16 * d) * e];
-    p.tsy = 1 - (0.22 + 0.07 * d) * e + 0.012 * br * e; p.sh = -(0.06 + 0.028 * d) * e + 0.006 * br * e; p.hy = -(0.065 + 0.028 * d) * e;
-    p.tilt = (0.27 + 0.09 * d) * e; p.hd = 0.12 * e + 0.015 * br * e; p.lookY = -0.035 * e; p.sq = 1 - (0.02 + 0.015 * d) * e; p.x = 0;
+    // gate9 fix 26 Des: torso TEGAK saat jongkok (tilt 0.36->0.09 rad, tsy 0.71->0.94) — miring
+    // ekstrem lama menenggelamkan 2 kancing polo di balik cakram kepala; jongkok terbaca dari
+    // lutut splay + pinggul turun (ground-solve), bukan torso miring/menyusut. Kepala counter-tilt.
+    p.tsy = 1 - 0.06 * e + 0.012 * br * e; p.sh = -0.02 * e + 0.006 * br * e; p.hy = -0.015 * e;
+    p.tilt = 0.09 * e; p.hd = -0.02 * e + 0.015 * br * e; p.lookY = -0.02 * e; p.sq = 1 - (0.02 + 0.015 * d) * e; p.x = 0;
     // tangan kanan menabur DARI ATAS bibir sumur: lengan atas diagonal turun keluar, siku tekuk dalam,
     // lengan bawah naik ke atas bibir, jari mencubit garam + kibasan pergelangan kecil (bukan lengan horizontal kaku).
     // premium2d: siku tekuk lebih dalam agar tangan penabur tetap di ketinggian bibir walau torso turun.
     const osc = Math.sin(c.f * 0.3 + c.s), flick = Math.sin(c.f * 0.3 + c.s + 1.1);
-    p.aR = blendArm(p.aR, [0.64 + 0.24 * d + 0.06 * osc, 1.95 - 0.17 * d + 0.22 * flick, 0.55 + 0.35 * flick], e); p.hR = 'open';
+    p.aR = blendArm(p.aR, [1.02 + 0.06 * osc, 1.62 + 0.22 * flick, 0.55 + 0.35 * flick], e); p.hR = 'open';
     // tangan kiri bertumpu di lutut kiri (penyeimbang jongkok), bukan menggantung di tengah badan.
-    p.aL = blendArm(p.aL, [0.55 + 0.1 * d, 1.28 + 0.18 * d, 0.1], e); p.hL = 'open';
+    p.aL = blendArm(p.aL, [0.72, -0.95, 0.1], e); p.hL = 'open';   // siku keluar, tangan turun bertumpu lutut (bukan menempel tokoh sebelah)
     return p;
   },
   // JONGKOK DIAM: jongkok dalam tanpa menabur — dua tangan pegang mangkuk / memeriksa ember (s3 kontras, s5 RT periksa).
@@ -359,18 +362,19 @@ const ACTS: Record<ActName, (c: Ctx) => Pose> = {
     const d = PREMIUM2D ? 1 : 0;   // premium2d v9: kedalaman sama dengan jongkok di atas
     p.lL = [0.04 + (1.08 + 0.24 * d) * e, -(0.96 + 0.18 * d) * e, 0, (0.42 + 0.17 * d) * e];
     p.lR = [0.04 + (0.98 + 0.22 * d) * e, -(0.88 + 0.16 * d) * e, 0, (0.38 + 0.16 * d) * e];
-    p.tsy = 1 - (0.24 + 0.06 * d) * e + 0.012 * br * e; p.sh = -(0.055 + 0.028 * d) * e; p.hy = -(0.06 + 0.028 * d) * e;
-    p.tilt = (0.2 + 0.1 * d) * e; p.hd = 0.12 * e; p.lookY = -0.035 * e; p.sq = 1 - (0.02 + 0.015 * d) * e; p.x = 0;
-    // dua tangan memegang mangkuk rendah di depan lutut, siku keluar natural.
-    // premium2d: siku tekuk lebih agar tangan tetap menyentuh mangkuk walau torso turun lebih dalam.
-    p.aL = blendArm(p.aL, [0.62, 1.52, 0.15], e); p.aR = blendArm(p.aR, [0.62, 1.52, 0.15], e);
+    // gate9 fix: sama seperti jongkok — torso tegak (tilt 0.30->0.07, tsy 0.70->0.94), 3 kancing terbaca.
+    p.tsy = 1 - 0.06 * e + 0.012 * br * e; p.sh = -0.02 * e; p.hy = -0.015 * e;
+    p.tilt = 0.07 * e; p.hd = -0.01 * e; p.lookY = -0.02 * e; p.sq = 1 - (0.02 + 0.015 * d) * e; p.x = 0;
+    // dua tangan turun ke depan memegang mangkuk di depan lutut (bukan terangkat ke samping).
+    p.aL = blendArm(p.aL, [0.95, -1.9, 0.15], e); p.aR = blendArm(p.aR, [0.95, -1.9, 0.15], e);   // siku keluar, lengan bawah masuk ke sisi mangkuk
     p.hL = p.hR = 'open';
     return p;
   },
   // PEGANG: dua tangan di depan badan memegang mangkuk kosong, sedikit nunduk (Pak RT minta diajarin s10).
   pegang: (c) => {
     const p = idle(c), e = sm(c.lf / 8), br = Math.sin((TAU * c.t) / 3.3 + c.s);
-    p.aL = blendArm(p.aL, armIK(-0.02, 0.16, 1), e); p.aR = blendArm(p.aR, armIK(-0.02, 0.16, 1), e);
+    // gate9: tangan terpisah di sisi mangkuk (IK lama menumpuk dua tangan di tengah = gumpalan abu)
+    p.aL = blendArm(p.aL, [0.75, -1.35, 0.1], e); p.aR = blendArm(p.aR, [0.75, -1.35, 0.1], e);
     p.hL = p.hR = 'open'; p.tsy = 0.99 + 0.01 * br; p.tilt = 0.04 * e; p.hd = 0.08 * e; p.hy = -0.015 * e; p.lookY = -0.015 * e;
     return p;
   },

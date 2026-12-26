@@ -73,11 +73,11 @@ export const stage = (f: number): Stage => {
         gaze: [-0.45,0.9,7.55] }),
     ], fx: NOFX };
   return { ...B, people: [ // s10: RT PEGANG mangkuk kosong dua tangan minta diajarin, Raka wave CTA
-      raka([-0.5, 0, 7.52], { ...seq(lf, [[0,'idle','smirk'],[154,'present','smirk'],[286,'wave','grin']]),
+      raka([-0.56, 0, 7.52], { dir: -1, ...seq(lf, [[0,'idle','smirk'],[154,'present','smirk'],[286,'wave','grin']]),   // gate9: dir sama s1/s3, plester tetap pipi kanan
         talk: lf >= 154, gaze: lf >= 286 ? 'cam' : [0.58,0.9,7.48] }),
-      ibu([0.0, 0, 7.4], { dir: -1, ...seq(lf, [[0,'idle','smug'],[200,'nodHead','smug'],[286,'wave','grin']]),
+      ibu([0.1, 0, 7.4], { dir: -1, ...seq(lf, [[0,'idle','smug'],[200,'nodHead','smug'],[286,'wave','grin']]),
         gaze: lf >= 286 ? 'cam' : [0.58,0.9,7.48] }),
-      rt([0.58, 0, 7.48], { dir: -1, ...seq(lf, [[0,'pegang','sad'],[116,'pegang','worried'],[170,'pegang','happy']]),
+      rt([0.7, 0, 7.48], { dir: -1, ...seq(lf, [[0,'pegang','sad'],[116,'pegang','worried'],[170,'pegang','happy']]),
         talk: lf >= 116 && lf < 154, gaze: [-0.5,1.0,7.52] }),
     ], fx: { ...NOFX, cta: lf >= 286 ? 1 : 0 } };
 };

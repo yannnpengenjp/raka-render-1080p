@@ -219,10 +219,10 @@ const Box: React.FC<{ p: V3; s: V3; c: string; r?: [number, number, number]; noi
   const m = useMemo(() => M(c), [c]);
   return <mesh material={m} position={p} rotation={r} layers={noink ? 3 : 0} castShadow receiveShadow><boxGeometry args={s} /></mesh>;
 };
-const Cyl: React.FC<{ p: V3; rt: number; rb: number; h: number; c: string; r?: [number, number, number]; seg?: number }> =
-  ({ p, rt, rb, h, c, r, seg = 20 }) => {
+const Cyl: React.FC<{ p: V3; rt: number; rb: number; h: number; c: string; r?: [number, number, number]; seg?: number; noink?: boolean }> =
+  ({ p, rt, rb, h, c, r, seg = 20, noink }) => {
     const m = useMemo(() => M(c), [c]);
-    return <mesh material={m} position={p} rotation={r} castShadow receiveShadow><cylinderGeometry args={[rt, rb, h, seg]} /></mesh>;
+    return <mesh material={m} position={p} rotation={r} layers={noink ? 3 : 0} castShadow receiveShadow><cylinderGeometry args={[rt, rb, h, seg]} /></mesh>;
   };
 const leafTexCache: Record<string, THREE.CanvasTexture> = {};
 const leafTex = (base: string) => leafTexCache[base] ??= tex(256, 256, (g) => {
@@ -274,8 +274,8 @@ const fgTex = () => tex(640, 560, (g) => {
   for (let i = 0; i < 72; i++) {
     const x = 14 + Math.pow(hash(i + 101), 1.35) * 604;
     const y = 542 - hash(i + 131) * 112 - (x / 640) * 46;
-    const len = (70 + hash(i + 161) * 130) * (1.08 - (x / 640) * 0.45);
-    const lean = (hash(i + 191) - 0.5) * 1.5, wdt = 13 + hash(i + 221) * 17;
+    const len = (38 + hash(i + 161) * 68) * (1.08 - (x / 640) * 0.45);   // gate9: daun foreground dipendekkan ~45%
+    const lean = (hash(i + 191) - 0.5) * 1.5, wdt = 9 + hash(i + 221) * 11;
     g.fillStyle = ['#1a4f24', '#256832', '#327a3c', '#478c44', '#205a2c'][i % 5];
     g.save(); g.translate(x, y); g.rotate(lean);
     g.beginPath(); g.moveTo(0, 0);
@@ -289,8 +289,8 @@ const fgTex = () => tex(640, 560, (g) => {
   for (let i = 0; i < 235; i++) {
     const x = 10 + Math.pow(hash(i + 301), 1.35) * 618;
     const y = 550 - hash(i + 331) * 66 - (x / 640) * 54;
-    const len = (80 + hash(i + 361) * 210) * (1.1 - (x / 640) * 0.48);
-    const bend = (hash(i + 391) - 0.5) * 190, wdt = 4.5 + hash(i + 421) * 5;
+    const len = (42 + hash(i + 361) * 104) * (1.1 - (x / 640) * 0.48);   // gate9: bilah rumput dipendekkan ~50% (bukan raksasa)
+    const bend = (hash(i + 391) - 0.5) * 110, wdt = 3.5 + hash(i + 421) * 4;
     g.fillStyle = ['#256832', '#327a3c', '#478c44', '#1a4f24', '#57a24c'][i % 5];
     g.beginPath(); g.moveTo(x - wdt, y);
     g.quadraticCurveTo(x + bend * 0.32 - wdt * 0.4, y - len * 0.62, x + bend, y - len);
@@ -310,10 +310,10 @@ const fgTex = () => tex(640, 560, (g) => {
     g.fillStyle = '#c87a1e'; g.beginPath(); g.arc(x - r * 0.12, y - r * 0.1, r * 0.18, 0, 7); g.fill();
   };
   // bunga besar di sisi luar, makin kecil & jarang ke sisi dalam (ikut taper organik)
-  flower(80, 390, 23, '#f9c4d4', '#f4a9c0'); flower(198, 450, 19, '#ffffff', '#f6e8ee');
-  flower(316, 412, 19, '#ffd97a', '#f2b234'); flower(424, 468, 14, '#f28a7a', '#e86a5a');
-  flower(516, 434, 11, '#f9c4d4', '#ffffff'); flower(142, 498, 16, '#ffd97a', '#fff3c4');
-  flower(264, 512, 13, '#ffffff', '#f7a8c4');
+  flower(80, 440, 15, '#f9c4d4', '#f4a9c0'); flower(198, 480, 13, '#ffffff', '#f6e8ee');
+  flower(316, 462, 13, '#ffd97a', '#f2b234'); flower(424, 492, 10, '#f28a7a', '#e86a5a');
+  flower(516, 478, 8, '#f9c4d4', '#ffffff'); flower(142, 512, 11, '#ffd97a', '#fff3c4');
+  flower(264, 522, 9, '#ffffff', '#f7a8c4');
   for (let i = 0; i < 30; i++) {   // kuncup/titik bunga kecil (sebelum taper)
     g.fillStyle = ['#f7a8c4', '#ffd97a', '#ffffff'][i % 3];
     g.beginPath(); g.arc(24 + Math.pow(hash(i + 501), 1.5) * 520, 360 + hash(i + 531) * 160, 4 + hash(i + 561) * 5, 0, 7); g.fill();
@@ -384,10 +384,10 @@ const TexBox: React.FC<{ p: V3; s: V3; t: THREE.CanvasTexture; r?: [number, numb
   const m = useMemo(() => lookToon({ map: t }), [t]);
   return <mesh material={m} position={p} rotation={r} castShadow receiveShadow><boxGeometry args={s} /></mesh>;
 };
-const TexCyl: React.FC<{ p: V3; rt: number; rb: number; h: number; t: THREE.CanvasTexture; seg?: number }> =
-  ({ p, rt, rb, h, t, seg = 36 }) => {
+const TexCyl: React.FC<{ p: V3; rt: number; rb: number; h: number; t: THREE.CanvasTexture; seg?: number; noink?: boolean }> =
+  ({ p, rt, rb, h, t, seg = 36, noink }) => {
     const m = useMemo(() => lookToon({ map: t }), [t]);
-    return <mesh material={m} position={p} castShadow receiveShadow><cylinderGeometry args={[rt, rb, h, seg]} /></mesh>;
+    return <mesh material={m} position={p} layers={noink ? 3 : 0} castShadow receiveShadow><cylinderGeometry args={[rt, rb, h, seg]} /></mesh>;
   };
 // Batu sumur per-blok (v9): 4 baris x 8 blok melingkar, offset selang-seling, tiap blok beda shade,
 // mortar gelap, highlight tepi atas + bayangan bawah per blok, bintik, retak rambut, lumut di baris bawah.
@@ -544,9 +544,9 @@ const Sumur: React.FC<{ f: number; timbaDown?: boolean }> = ({ f, timbaDown }) =
     <group>
       <Disc p={[-0.85, 0.015, 7.0]} r={0.72} c="#8d8172" />
       {/* badan sumur batu per-blok bertekstur (v9) — bukan silinder polos berpita */}
-      <TexCyl p={[-0.85, 0.3, 7.0]} rt={0.46} rb={0.52} h={0.6} t={stone} />
+      <TexCyl p={[-0.85, 0.3, 7.0]} rt={0.46} rb={0.52} h={0.6} t={stone} noink />   // gate9: sama, outline badan sumur bocor ke tokoh di depannya
       <Cyl p={[-0.85, 0.055, 7.0]} rt={0.545} rb={0.57} h={0.11} c="#6b5d4f" seg={36} />
-      <TexCyl p={[-0.85, 0.62, 7.0]} rt={0.52} rb={0.5} h={0.1} t={stone} />
+      <TexCyl p={[-0.85, 0.62, 7.0]} rt={0.52} rb={0.5} h={0.1} t={stone} noink />   // gate9: outline bibir sumur bocor jadi garis hitam di baju Raka s10
       <Disc p={[-0.85, 0.66, 7.0]} r={0.42} c="#1d3448" />
       <Disc p={[-0.85, 0.675, 7.0]} r={0.36} c="#5a9ec0" />
       <Disc p={[-0.97, 0.685, 7.08]} r={0.13} c="#a8dcf4" o={0.6} />
@@ -739,11 +739,11 @@ const Kampung: React.FC<{ f: number; sky: SkyKind; pumping: boolean; stream: str
       <Gazebo x={-2.05} z={6.55} f={f} />
       {/* pagar bambu */}
       {Array.from({ length: 27 }, (_, i) => -2.35 + i * 0.18).map((x, i) =>
-        <Cyl key={i} p={[x, 0.38 + (i % 3) * 0.015, 5.95]} rt={0.03} rb={0.03} h={0.78} c={i % 2 ? '#c8a868' : '#b08a4e'} seg={8} />)}
+        <Cyl key={i} p={[x, 0.38 + (i % 3) * 0.015, 5.95]} rt={0.03} rb={0.03} h={0.78} c={i % 2 ? '#c8a868' : '#b08a4e'} seg={8} noink />)}   // gate9: outline pagar bocor nembus baju tokoh
       {[-1.32, 0, 1.32].map((x, i) => (
         <group key={'rail' + i}>
-          <Box p={[x, 0.6, 5.9]} s={[2.15, 0.07, 0.05]} c="#8a6c3c" />
-          <Box p={[x, 0.25, 5.9]} s={[2.15, 0.07, 0.05]} c="#8a6c3c" />
+          <Box p={[x, 0.6, 5.9]} s={[2.15, 0.07, 0.05]} c="#8a6c3c" noink />
+          <Box p={[x, 0.25, 5.9]} s={[2.15, 0.07, 0.05]} c="#8a6c3c" noink />
         </group>
       ))}
       {/* pohon besar kiri + palem kanan */}
@@ -790,10 +790,12 @@ const Kampung: React.FC<{ f: number; sky: SkyKind; pumping: boolean; stream: str
         </group>))}
       {/* foreground rumput/bunga sudut bawah (v9): dua rumpun besar kiri-kanan + lapis kecil lebih jauh,
           tengah frame tetap bersih untuk tokoh/batu pijakan */}
-      <PlaneTex t={fg} p={[-1.58, 0.8, 9.7]} w={1.95} h={1.71} soft />
-      <PlaneTex t={fg} p={[1.62, 0.78, 9.75]} w={1.95} h={1.71} flip soft />
-      <PlaneTex t={fg} p={[-1.95, 0.5, 9.3]} w={1.25} h={1.09} soft />
-      <PlaneTex t={fg} p={[1.98, 0.48, 9.35]} w={1.25} h={1.09} flip soft />
+      {/* gate9 fix: kartu foreground dikecilkan drastis (1.95x1.71 -> 1.2x1.05) + digeser ke
+          sudut + diturunkan; rumput sudut tetap hidup tapi tidak lagi bilah raksasa menutup tokoh */}
+      <PlaneTex t={fg} p={[-1.72, 0.45, 9.55]} w={1.45} h={1.27} soft />
+      <PlaneTex t={fg} p={[1.76, 0.43, 9.6]} w={1.45} h={1.27} flip soft />
+      <PlaneTex t={fg} p={[-2.12, 0.28, 9.25]} w={0.82} h={0.72} soft />
+      <PlaneTex t={fg} p={[2.15, 0.27, 9.3]} w={0.82} h={0.72} flip soft />
       {/* taburan halus tengah-bawah (v16): bunga pipih + rumpun rumput kecil di tanah depan
           (z>=8.6, di depan batu pijakan) mengisi foreground tengah yang kosong di v15,
           ukuran membesar ke kamera, tidak menutup tokoh */}
@@ -928,8 +930,8 @@ export const SetBefore: React.FC<P> = ({ f, st }) => {
       </>}
       {name === 's10' && <>
         {/* mangkuk kosong DIPEGANG Pak RT dua tangan di depan badan (act pegang) */}
-        <PlaneTex t={T.mangkuk} p={[0.58, 0.5, 7.74]} w={0.4} h={0.25} />
-        <PlaneTex t={T.garam} p={[-0.42, 0.155, 7.84]} w={0.4} h={0.3} />
+        <PlaneTex t={T.mangkuk} p={[0.7, 0.45, 7.74]} w={0.4} h={0.25} />   // gate9: ikut RT geser + turun ke tangan pegang
+        <PlaneTex t={T.garam} p={[-0.48, 0.155, 7.84]} w={0.4} h={0.3} />
       </>}
     </group>
   );
