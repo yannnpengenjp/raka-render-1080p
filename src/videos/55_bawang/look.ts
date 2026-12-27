@@ -10,7 +10,7 @@ export const INTERIOR = {
 };
 export const MOOD = (f: number) => {
   const n = shotAt(f).name;
-  if (n==='s1') return 0.3; if (n==='s4') return 0.42; if (n==='s10') return 0.26;
-  if (n==='s5'||n==='s9') return 0.1;
+  if (n==='s1') return 0.1; if (n==='s4') return 0.3; if (n==='s10') return 0.12; // gate9: mood gelap lama bikin polo kuning s1 jadi olive gelap tak terbaca
+  if (n==='s5'||n==='s9') return 0.06;
   return 0.04;
 };

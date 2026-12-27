@@ -624,13 +624,13 @@ const Gazebo: React.FC<{ x: number; z: number; f: number }> = ({ x, z, f }) => {
 // atap seng miring di depan rumah krem Raka + embun subuh + tangga kayu bersandar napak tanah
 const AtapSeng: React.FC<{ dew: boolean }> = ({ dew }) => (
   <group>
-    <Box p={[-1.0, 1.92, 6.08]} s={[2.2, 0.05, 1.3]} c="#a8bcc4" r={[0.16, 0, 0]} noink />
+    <Box p={[-1.0, 1.92, 5.78]} s={[2.2, 0.05, 1.3]} c="#a8bcc4" r={[0.16, 0, 0]} noink />
     {Array.from({ length: 13 }, (_, i) => -1.93 + i * 0.155).map((x, i) =>
-      <Box key={i} p={[x, 1.945, 6.08]} s={[0.045, 0.035, 1.3]} c={i % 2 ? '#8aa4ae' : '#c2d4dc'} r={[0.16, 0, 0]} noink />)}
-    <Box p={[-1.0, 1.82, 6.72]} s={[2.2, 0.07, 0.06]} c="#6e8894" noink />
-    {[-1.95, -0.05].map((x, i) => <Box key={'tiang' + i} p={[x, 0.9, 6.64]} s={[0.09, 1.8, 0.09]} c="#5f4028" noink />)}
+      <Box key={i} p={[x, 1.945, 5.78]} s={[0.045, 0.035, 1.3]} c={i % 2 ? '#8aa4ae' : '#c2d4dc'} r={[0.16, 0, 0]} noink />)}
+    <Box p={[-1.0, 1.82, 6.42]} s={[2.2, 0.07, 0.06]} c="#6e8894" noink />
+    {[-1.95, -0.05].map((x, i) => <Box key={'tiang' + i} p={[x, 0.9, 6.34]} s={[0.09, 1.8, 0.09]} c="#5f4028" noink />)}
     {dew && Array.from({ length: 26 }, (_, i) => (
-      <Sph key={'embun' + i} p={[-1.85 + hash(i + 41) * 1.7, 1.99 - hash(i + 53) * 0.1, 5.68 + hash(i + 67) * 0.85]}
+      <Sph key={'embun' + i} p={[-1.85 + hash(i + 41) * 1.7, 1.99 - hash(i + 53) * 0.1, 5.38 + hash(i + 67) * 0.85]}
         s={[0.02, 0.014, 0.02]} c="#dff2fc" noink seg={8} />))}
   </group>
 );
@@ -771,7 +771,7 @@ const Kampung: React.FC<{ f: number; sky: SkyKind; name: string }> = ({ f, sky, 
       {/* rumah kiri atap merah + rumah kanan */}
       <House x={-1.92} z={5.42} w={1.72} roof="#73503e" wall="#f6ecd8" glowWin={sky !== 'siang' && sky !== 'pagi'} />
       <House x={1.86} z={5.5} w={1.56} roof="#5a4a5e" wall="#8fb6d4" glowWin={sky !== 'siang' && sky !== 'pagi'} />
-      <Gazebo x={-2.05} z={6.55} f={f} />
+      <Gazebo x={-2.3} z={6.4} f={f} />
       {/* pagar bambu */}
       {Array.from({ length: 27 }, (_, i) => -2.35 + i * 0.18).map((x, i) =>
         <Cyl key={i} p={[x, 0.38 + (i % 3) * 0.015, 5.95]} rt={0.03} rb={0.03} h={0.78} c={i % 2 ? '#c8a868' : '#b08a4e'} seg={8} noink />)}   // gate9: outline pagar bocor nembus baju tokoh
@@ -858,18 +858,18 @@ const Kampung: React.FC<{ f: number; sky: SkyKind; name: string }> = ({ f, sky, 
           <boxGeometry args={[1.3, 0.03, 0.85]} />
           <meshBasicMaterial color="#cfeaf8" transparent opacity={0.34} depthWrite={false} />
         </mesh>
-        {[-1.57, -0.43].map((x, i) => <Box key={'pel' + i} p={[x, 2.4, 6.68]} s={[0.045, 0.62, 0.045]} c="#8a6238" noink />)}
+        {[-1.57, -0.43].map((x, i) => <Box key={'pel' + i} p={[x, 2.4, 6.48]} s={[0.045, 0.62, 0.045]} c="#8a6238" noink />)}
       </>}
       {name === 's9' && ns && <> {/* naungan anyaman di atas nampan atap seng agar tidak kepanasan */}
         <Box p={[-1.0, 2.9, 6.35]} s={[1.44, 0.045, 0.95]} c="#c8a868" r={[0.14, 0, 0]} noink />
         {Array.from({ length: 7 }, (_, i) => -1.6 + i * 0.2).map((x, i) =>
           <Box key={'naung' + i} p={[x, 2.92, 6.35]} s={[0.07, 0.05, 0.9]} c={i % 2 ? '#a87a42' : '#dcbc7e'} r={[0.14, 0, 0]} noink />)}
-        {[-1.6, -0.4].map((x, i) => <Box key={'ntiang' + i} p={[x, 2.48, 6.72]} s={[0.05, 0.78, 0.05]} c="#8a6238" noink />)}
+        {[-1.6, -0.4].map((x, i) => <Box key={'ntiang' + i} p={[x, 2.48, 6.48]} s={[0.05, 0.78, 0.05]} c="#8a6238" noink />)}
       </>}
-      {ps && <PlaneTex t={T['pot_' + ps]} p={[0.88, 0.46, 7.05]} w={1.0} h={0.92} />}
-      {(name === 's3' || name === 's4' || name === 's6') && <Disc p={[0.88, 0.02, 7.35]} r={0.62} c="#5a7a96" o={0.75} />}
-      {name !== 's1' && <PlaneTex t={T.karung_pupuk} p={[1.56, 0.35, 7.18]} w={0.55} h={0.7} />}
-      {name === 's6' && <PlaneTex t={T.karung_tanah} p={[1.56, 0.35, 7.42]} w={0.55} h={0.7} rz={-0.05} />}
+      {ps && <PlaneTex t={T['pot_' + ps]} p={[0.66, 0.46, 7.05]} w={1.0} h={0.92} />}
+      {(name === 's3' || name === 's4' || name === 's6') && <Disc p={[0.66, 0.02, 7.35]} r={0.62} c="#5a7a96" o={0.75} />}
+      {name !== 's1' && <PlaneTex t={T.karung_pupuk} p={[1.14, 0.35, 7.18]} w={0.55} h={0.7} />}
+      {name === 's6' && <PlaneTex t={T.karung_tanah} p={[1.2, 0.35, 7.42]} w={0.55} h={0.7} rz={-0.05} />}
     </group>
   );
 };
@@ -879,7 +879,7 @@ const Rain: React.FC<{ f: number }> = ({ f }) => {
   const m = useMemo(() => new THREE.MeshBasicMaterial({ color: '#cfe4f2', transparent: true, opacity: 0.75 }), []);
   return <group>
     {Array.from({ length: 150 }, (_, i) => {
-      const x = -1.1 + hash(i + 51) * 3.9, z = 6.7 + hash(i + 81) * 2.3;
+      const x = -1.4 + hash(i + 51) * 3.6, z = 6.5 + hash(i + 81) * 1.6;
       const y = 3.1 - (((f * 0.16 + hash(i + 91) * 3.1) % 3.1));
       return <mesh key={i} material={m} position={[x + y * 0.08, y, z]} rotation={[0, 0, 0.22]}><boxGeometry args={[0.012, 0.17, 0.012]} /></mesh>;
     })}
@@ -919,40 +919,42 @@ export const SetBefore: React.FC<P> = ({ f, st }) => {
     <group>
       <Kampung f={f} sky={SKY[name]} name={name} />
       {name === 's1' && <> {/* nampan bibit DIPEGANG Raka di tangga menuju atap */}
-        <PlaneTex t={T.nampan_bibit} p={[-0.55, 1.52, 7.08]} w={0.95} h={0.58} />
+        <PlaneTex t={T.nampan_bibit} p={[-0.64, 1.2, 6.95]} w={0.74} h={0.45} />
       </>}
       {name === 's3' && <> {/* RT siram berkali-kali (gayung miring di tangan) vs Raka siram secukupnya + drainase menetes */}
-        <PlaneTex t={T.gayung} p={[0.58, 1.06, 7.62]} w={0.52} h={0.42} rz={-0.38} flip />
-        <Drops f={f} from={[0.9, 1.22, 7.45]} to={[0.94, 0.96, 7.12]} n={20} arc={0.02} />
-        {lf >= 160 && lf < 300 && <>
-          <PlaneTex t={T.gayung} p={[-0.98, 2.12, 7.02]} w={0.42} h={0.34} rz={0.55} />
-          <Drops f={f} from={[-1.18, 2.22, 6.9]} to={[-1.02, 2.62, 6.45]} n={18} arc={0.1} />
-          <Drops f={f} from={[-1.0, 2.02, 6.62]} to={[-1.0, 1.9, 6.68]} n={10} arc={0} />
+        {lf < 300 && <>
+          <PlaneTex t={T.gayung} p={[0.58, 0.88, 7.62]} w={0.5} h={0.4} rz={-0.7} />
+          <Drops f={f} from={[0.34, 1.02, 7.45]} to={[0.42, 0.9, 7.12]} n={10} arc={0.03} />
+        </>}
+        {lf >= 176 && lf < 300 && <>
+          <PlaneTex t={T.gayung} p={[-1.02, 2.26, 6.9]} w={0.44} h={0.36} rz={0.5} />
+          <Drops f={f} from={[-1.24, 2.5, 6.8]} to={[-1.1, 2.48, 6.45]} n={10} arc={0.02} />
+          <Drops f={f} from={[-1.0, 2.02, 6.62]} to={[-1.0, 1.9, 6.68]} n={8} arc={0} />
         </>}
       </>}
       {name === 's4' && <Rain f={f} />}
       {name === 's5' && <> {/* keranjang panen NAPAK tanah di depan Raka */}
-        <PlaneTex t={T.keranjang} p={[-0.55, 0.34, 7.98]} w={0.78} h={0.64} />
-        <Burst pos={[0.88, 0.75, 7.2]} lf={lf} at={8} s={0.45} />
+        <PlaneTex t={T.keranjang} p={[-0.62, 0.34, 7.98]} w={0.78} h={0.64} />
+        <Burst pos={[0.66, 0.75, 7.2]} lf={lf} at={8} s={0.45} />
       </>}
       {name === 's6' && <> {/* pupuk ditabur RT ke pot yang tetap menggenang */}
-        {lf < 150 && <Drops f={f} from={[0.58, 1.02, 7.55]} to={[0.9, 0.92, 7.12]} col="#e8dcc0" n={24} arc={0.02} />}
+        {lf < 150 && <Drops f={f} from={[0.5, 1.02, 7.55]} to={[0.68, 0.92, 7.12]} col="#e8dcc0" n={24} arc={0.02} />}
       </>}
-      {name === 's7' && <Card t={T.cardTanah} pos={[0, 1.24, 7.12]} w={1.16} h={1.16} lf={lf} at={16} from={[-1.0, 2.35, 6.4]} />}
-      {name === 's8' && <Card t={T.cardSepatu} pos={[0, 1.24, 7.12]} w={1.16} h={1.16} lf={lf} at={12} />}
+      {name === 's7' && <Card t={T.cardTanah} pos={[0, 1.24, 7.12]} w={1.02} h={1.02} lf={lf} at={16} from={[-1.0, 2.35, 6.4]} />}
+      {name === 's8' && <Card t={T.cardSepatu} pos={[0, 1.24, 7.12]} w={1.02} h={1.02} lf={lf} at={12} />}
       {name === 's9' && <> {/* siram pagi secukupnya + 3 kunci berurutan */}
-        {lf >= 170 && lf < 268 && <>
-          <PlaneTex t={T.gayung} p={[-0.98, 2.12, 7.02]} w={0.42} h={0.34} rz={0.55} />
-          <Drops f={f} from={[-1.18, 2.22, 6.9]} to={[-1.02, 2.62, 6.45]} n={18} arc={0.1} />
-          <Drops f={f} from={[-1.0, 2.02, 6.62]} to={[-1.0, 1.9, 6.68]} n={10} arc={0} />
+        {lf >= 184 && lf < 268 && <>
+          <PlaneTex t={T.gayung} p={[-1.02, 2.26, 6.9]} w={0.44} h={0.36} rz={0.5} />
+          <Drops f={f} from={[-1.24, 2.5, 6.8]} to={[-1.1, 2.48, 6.45]} n={10} arc={0.02} />
+          <Drops f={f} from={[-1.0, 2.02, 6.62]} to={[-1.0, 1.9, 6.68]} n={8} arc={0} />
         </>}
-        <Card t={T.demo1} pos={[0.5, 2.38, 7.3]} w={1.15} h={0.5} lf={lf} at={24} />
-        {lf >= 110 && <Card t={T.demo2} pos={[0.5, 2.38, 7.3]} w={1.15} h={0.5} lf={lf} at={110} />}
-        {lf >= 196 && <Card t={T.demo3} pos={[0.5, 2.38, 7.3]} w={1.15} h={0.5} lf={lf} at={196} />}
+        <Card t={T.demo1} pos={[0.2, 2.42, 7.3]} w={0.92} h={0.44} lf={lf} at={24} />
+        {lf >= 110 && <Card t={T.demo2} pos={[0.2, 2.42, 7.3]} w={0.92} h={0.44} lf={lf} at={110} />}
+        {lf >= 196 && <Card t={T.demo3} pos={[0.2, 2.42, 7.3]} w={0.92} h={0.44} lf={lf} at={196} />}
       </>}
       {name === 's10' && <> {/* nampan kosong DIPEGANG Pak RT dua tangan; lampu teras gazebo menyala senja */}
-        <PlaneTex t={T.nampan_kosong} p={[0.68, 0.52, 7.82]} w={0.64} h={0.4} />
-        <Glow p={[-2.05, 1.42, 6.72]} s={1.15} />
+        <PlaneTex t={T.nampan_kosong} p={[0.55, 0.52, 7.82]} w={0.6} h={0.38} />
+        <Glow p={[-2.3, 1.42, 6.57]} s={1.15} />
         <Glow p={[-1.0, 1.68, 6.78]} s={1.0} />
         <Glow p={[2.24, 1.76, 7.06]} s={1.0} />
       </>}
