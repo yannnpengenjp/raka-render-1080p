@@ -636,10 +636,10 @@ const AtapSeng: React.FC<{ dew: boolean }> = ({ dew }) => (
 );
 const Tangga: React.FC = () => (
   <group>
-    {[-0.87, -0.23].map((x, i) =>
+    {[-0.97, -0.13].map((x, i) =>
       <Box key={i} p={[x, 0.98, 6.58]} s={[0.07, 2.25, 0.07]} c="#8a6238" r={[0.4, 0, 0]} noink />)}
     {[0.3, 0.6, 0.9, 1.2, 1.5, 1.78].map((y, i) =>
-      <Cyl key={'anak' + i} p={[-0.55, y, 6.97 - y * 0.42]} rt={0.032} rb={0.032} h={0.68} c="#a87a42" r={[0, 0, Math.PI / 2]} seg={10} noink />)}
+      <Cyl key={'anak' + i} p={[-0.55, y, 6.97 - y * 0.42]} rt={0.032} rb={0.032} h={0.88} c="#a87a42" r={[0, 0, Math.PI / 2]} seg={10} noink />)}
   </group>
 );
 // tetes air lengkung deterministik dari A ke B (siram gayung / drainase jatuh)
@@ -866,10 +866,10 @@ const Kampung: React.FC<{ f: number; sky: SkyKind; name: string }> = ({ f, sky, 
           <Box key={'naung' + i} p={[x, 2.92, 6.35]} s={[0.07, 0.05, 0.9]} c={i % 2 ? '#a87a42' : '#dcbc7e'} r={[0.14, 0, 0]} noink />)}
         {[-1.6, -0.4].map((x, i) => <Box key={'ntiang' + i} p={[x, 2.48, 6.48]} s={[0.05, 0.78, 0.05]} c="#8a6238" noink />)}
       </>}
-      {ps && <PlaneTex t={T['pot_' + ps]} p={[0.66, 0.46, 7.05]} w={1.0} h={0.92} />}
-      {(name === 's3' || name === 's4' || name === 's6') && <Disc p={[0.66, 0.02, 7.35]} r={0.62} c="#5a7a96" o={0.75} />}
-      {name !== 's1' && <PlaneTex t={T.karung_pupuk} p={[1.14, 0.35, 7.18]} w={0.55} h={0.7} />}
-      {name === 's6' && <PlaneTex t={T.karung_tanah} p={[1.2, 0.35, 7.42]} w={0.55} h={0.7} rz={-0.05} />}
+      {ps && <PlaneTex t={T['pot_' + ps]} p={[0.56, 0.46, 7.05]} w={1.0} h={0.92} />}
+      {(name === 's3' || name === 's4' || name === 's6') && <Disc p={[0.56, 0.02, 7.35]} r={0.62} c="#5a7a96" o={0.75} />}
+      {['s2','s3','s6'].includes(name) && <PlaneTex t={T.karung_pupuk} p={[1.05, 0.33, 7.2]} w={0.5} h={0.7} />}
+      {name === 's6' && <PlaneTex t={T.karung_tanah} p={[1.08, 0.33, 7.42]} w={0.5} h={0.7} rz={-0.05} />}
     </group>
   );
 };

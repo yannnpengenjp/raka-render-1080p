@@ -8,7 +8,7 @@ export const PROPS: Props = {
   pot: [POT, [0.5, 0.46, 0.15]],
   keranjang: [KERANJANG, [0.39, 0.32, 0.15]],
   card: [CARD, [0.51, 0.51, 0.05]],
-  karung: [[1.14, 0.35, 7.18], [0.28, 0.35, 0.12]],
+  karung: [[1.05, 0.33, 7.2], [0.25, 0.33, 0.12]],
   demo: [[0.2, 2.42, 7.3], [0.46, 0.22, 0.05]],
 };
 export const KICKS: import('../../engine/camera/takes_api').Kick[] = [];
@@ -41,7 +41,7 @@ export const TAKES: Take[] = [
   // s5: umbi RT busuk -> panen Raka + Ibu heran
   { name: 's5', keys: [
     K(1346 / 30, ['pakrtgaram', 'prop:pot'], 'MCU', 6, 1, 37, { track: 6, push: 1.08, sy: -0.18, sx: 0.02 }),
-    K(48.1, ['raka', 'ibutetangga'], 'MCU', -6, 1, 37, { track: 6, push: 1.1, sy: 0.06, sx: 0.08, move: 'dolly', dur: 0.8 }),
+    K(48.1, ['raka', 'ibutetangga', 'pakrtgaram'], 'MCU', -6, 1, 37, { track: 6, push: 1.02, sy: 0.06, sx: 0.0, move: 'dolly', dur: 0.8 }),
   ] },
   // s6: Raka MASUK frame utuh di tangga kiri + RT frustrasi pot kanan
   { name: 's6', keys: [K(1661 / 30, ['raka', 'pakrtgaram'], 'MCU', 6, 1, 37, { track: 6, push: 1.1, sy: 0.02, sx: -0.05 })] },

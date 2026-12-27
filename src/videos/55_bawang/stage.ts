@@ -6,7 +6,7 @@ import { PersonP, seq } from '../../engine/chars/rig';
 import type { CarP, MeterP, Things } from '../../engine/kits/downtown/street';
 import type { CartP } from '../../engine/kits/grocery/store';
 export const NAMPAN: V3 = [-1.0, 2.35, 6.35];
-export const POT: V3 =[0.66, 0.46, 7.05];
+export const POT: V3 =[0.56, 0.46, 7.05];
 export const KERANJANG: V3 = [-0.62, 0.3, 7.95];
 export const CARD: V3 = [0, 1.24, 7.12];
 const P = (who: string) => (p: V3, o: Partial<PersonP> & { act?: any; expr?: any }): PersonP =>
@@ -40,9 +40,9 @@ export const stage = (f: number): Stage => {
         talk: lf < 112, sweat: lf >= 305, gaze: [0.66,0.55,7.05] }),
     ], fx: NOFX };
   if (name === 's4') return { ...B, people: [ // hujan deras: BERTEDUH gazebo, pot RT tergenang di luar, nampan berpelindung transparan
-      raka([-0.98, 0, 6.65], { ...seq(lf, [[0,'idle','worried'],[174,'point','neutral'],[286,'idle','smirk']]),
+      raka([-0.62, 0, 7.55], { ...seq(lf, [[0,'idle','worried'],[174,'point','neutral'],[286,'idle','smirk']]),
         talk: lf >= 157 && lf < 286, gaze: [-1.0,2.35,6.35] }),
-      rt([-0.32, 0, 6.65], { ...seq(lf, [[0,'shock','shock'],[122,'genggam','worried'],[286,'genggam','sad']]),
+      rt([0.08, 0, 7.55], { ...seq(lf, [[0,'shock','shock'],[122,'genggam','worried'],[286,'genggam','sad']]),
         talk: lf >= 286, sweat: lf < 30, gaze: [0.66,0.5,7.05] }),
     ], fx: NOFX };
   if (name === 's5') return { ...B, people: [ // pagi cerah: panen bawang segar, umbi RT busuk, Ibu heran
@@ -50,7 +50,7 @@ export const stage = (f: number): Stage => {
         talk: lf < 247, gaze: lf < 166 ? [-0.62,0.35,7.95] : [0.02,1.0,7.6] }),
       ibu([0.02, 0, 7.6], { dir: -1, ...seq(lf, [[0,'idle','surprised'],[247,'present','surprised']]),
         talk: lf >= 247, gaze: [-0.62,0.6,7.7] }),
-      rt([0.34, 0, 7.65], { dir: -1, ...seq(lf, [[0,'jongkokDiam','worried'],[166,'slump','sad']]),
+      rt([0.26, 0, 7.5], { dir: -1, ...seq(lf, [[0,'jongkokDiam','worried'],[166,'slump','sad']]),
         sweat: lf < 26, gaze: [0.66,0.4,7.05] }),
     ], fx: NOFX };
   if (name === 's6') return { ...B, people: [ // eskalasi: RT tambah pupuk/ganti tanah mahal tetap genang, garuk kepala; Raka tenang di tangga
