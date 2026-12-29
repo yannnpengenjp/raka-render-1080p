@@ -24,7 +24,7 @@ export const TAKES: Take[] = [
   ] },
   // s2: RT bangga kulkas terbuka -> trio saat Raka bertanya (23.45dtk)
   { name: 's2', keys: [
-    K(471 / 30, ['pakrtgaram', 'prop:kulkas'], 'MCU', 5, 1, 37, { track: 6, push: 1.14, sy: 0.00, sx: -0.06 }),
+    K(471 / 30, ['raka', 'ibutetangga', 'pakrtgaram', 'prop:kulkas'], 'MCU', 5, 1, 37, { track: 6, push: 1.04, sy: -0.14, sx: 0.0 }),
     K(23.45, ['raka', 'ibutetangga', 'pakrtgaram'], 'MCU', -3, 1, 37, { track: 6, push: 1.14, sy: -0.08, sx: 0.0, move: 'dolly', dur: 0.8 }),
   ] },
   // s3: kulkas berkedip RT -> Raka tegur -> Raka catat wadah -> RT punchline

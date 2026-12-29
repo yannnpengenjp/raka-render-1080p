@@ -262,25 +262,25 @@ const kacamataTex = () => tex(720, 360, (g) => { // kacamata berembun: lensa bur
   g.clearRect(0, 0, 720, 360);
   const lens = (cx: number) => {
     const grad = g.createRadialGradient(cx - 40, 130, 20, cx, 180, 170);
-    grad.addColorStop(0, 'rgba(214,238,250,0.97)'); grad.addColorStop(0.7, 'rgba(158,202,230,0.95)'); grad.addColorStop(1, 'rgba(110,168,208,0.97)');
-    g.fillStyle = grad; rr(g, cx - 150, 52, 300, 256, 90); g.fill();
-    g.strokeStyle = '#241726'; g.lineWidth = 30; rr(g, cx - 150, 52, 300, 256, 90); g.stroke();
+    grad.addColorStop(0, 'rgba(214,240,252,0.94)'); grad.addColorStop(0.7, 'rgba(158,206,238,0.92)'); grad.addColorStop(1, 'rgba(112,176,222,0.95)');
+    g.fillStyle = grad; rr(g, cx - 138, 78, 276, 204, 84); g.fill();
+    g.strokeStyle = '#241726'; g.lineWidth = 17; rr(g, cx - 138, 78, 276, 204, 84); g.stroke();
     // tetes embun + jalur tetesan
     for (let i = 0; i < 42; i++) {
-      const x = cx - 128 + hash(i + cx) * 256, y = 76 + hash(i * 3 + cx) * 208;
+      const x = cx - 116 + hash(i + cx) * 232, y = 98 + hash(i * 3 + cx) * 164;
       g.fillStyle = 'rgba(255,255,255,0.85)'; g.beginPath(); g.arc(x, y, 4 + hash(i * 7) * 9, 0, 7); g.fill();
       g.fillStyle = 'rgba(120,170,205,0.5)'; g.beginPath(); g.arc(x + 3, y + 4, 3 + hash(i * 7) * 6, 0, 7); g.fill();
     }
     g.strokeStyle = 'rgba(255,255,255,0.75)'; g.lineWidth = 9; g.lineCap = 'round';
-    [-70, 10, 84].forEach((dx) => { g.beginPath(); g.moveTo(cx + dx, 96);
-      g.quadraticCurveTo(cx + dx + 14, 180, cx + dx - 6, 272); g.stroke(); });
+    [-64, 8, 76].forEach((dx) => { g.beginPath(); g.moveTo(cx + dx, 112);
+      g.quadraticCurveTo(cx + dx + 12, 180, cx + dx - 5, 252); g.stroke(); });
   };
   lens(186); lens(534);
-  g.strokeStyle = '#241726'; g.lineWidth = 22; g.lineCap = 'round';
-  g.beginPath(); g.moveTo(336, 130); g.quadraticCurveTo(360, 104, 384, 130); g.stroke(); // jembatan
-  g.lineWidth = 18;
-  g.beginPath(); g.moveTo(38, 110); g.lineTo(2, 76); g.stroke(); // tangkai
-  g.beginPath(); g.moveTo(682, 110); g.lineTo(718, 76); g.stroke();
+  g.strokeStyle = '#241726'; g.lineWidth = 15; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(324, 138); g.quadraticCurveTo(360, 112, 396, 138); g.stroke(); // jembatan
+  g.lineWidth = 13;
+  g.beginPath(); g.moveTo(50, 126); g.quadraticCurveTo(18, 108, 4, 78); g.stroke(); // tangkai
+  g.beginPath(); g.moveTo(670, 126); g.quadraticCurveTo(702, 108, 716, 78); g.stroke();
 });
 // Kartu edukasi s7: telur BESAR pori-pori + embun, banner TERASA SEJUK BELUM TENTU AMAN
 const cardTelurTex = () => tex(760, 760, (g) => {
@@ -967,8 +967,8 @@ export const SetBefore: React.FC<P> = ({ f, st }) => {
         <Burst pos={[-0.88, 0.72, 7.3]} lf={lf} at={8} s={0.45} />
       </>}
       {name === 's7' && <Card t={T.cardTelur} pos={[0, 1.28, 7.12]} w={0.94} h={0.94} lf={lf} at={16} from={[-0.88, 0.4, 7.2]} />}
-      {name === 's8' && <> {/* kacamata berembun DIPEGANG Raka di depan dada, di bawah muka */}
-        <PlaneTex t={T.kacamata} p={[-0.55, 0.7, 7.92]} w={0.68} h={0.34} />
+      {name === 's8' && <> {/* kacamata berembun DIPAKAI Raka di mata, embun terbaca */}
+        <PlaneTex t={T.kacamata} p={[-0.55, 1.09, 7.94]} w={0.44} h={0.22} />
       </>}
       {name === 's9' && <> {/* dapur 3 kunci berurutan */}
         {lf < 102 && <Card t={T.demo1} pos={[0.25, 2.02, 7.3]} w={0.92} h={0.44} lf={lf} at={40} />}

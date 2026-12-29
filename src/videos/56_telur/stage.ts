@@ -79,7 +79,7 @@ export const stage = (f: number): Stage => {
         talk: false, gaze: CARD }),
     ], fx: NOFX };
   if (name === 's8') return { ...B, people: [ // kacamata berembun; Raka presenter 0-121; Ibu "Lho kok berembun?" 121-155; Raka 155-235; RT "Jadi telur juga bisa begitu?" 235-290; Raka 290-384
-      raka([-0.55, 0, 7.52], { dir: -1, ...seq(lf, [[0,'pegang','neutral'],[290,'pegang','happy']]),
+      raka([-0.55, 0, 7.52], { dir: -1, ...seq(lf, [[0,'present','neutral'],[290,'present','happy']]),
         talk: lf < 121 || (lf >= 155 && lf < 235) || (lf >= 290 && lf < 384), gaze: lf < 155 ? [-0.55,0.62,7.86] : [0.05,1.0,7.45] }),
       ibu([0.0, 0, 7.45], { dir: -1, ...seq(lf, [[0,'present','surprised'],[121,'shock','surprised'],[235,'think','surprised']]),
         talk: lf >= 121 && lf < 155, gaze: [-0.55,0.7,7.8] }),
