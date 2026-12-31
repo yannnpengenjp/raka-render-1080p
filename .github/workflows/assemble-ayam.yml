@@ -1,0 +1,37 @@
+name: Assemble Ayam 57
+on:
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ayam-scene-*
+          run-id: 52951289727
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: scenes
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ayam-scene-*
+          run-id: 52982157047
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: scenes
+      - name: Gabung 10 adegan
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          ls -R scenes
+          mkdir -p output
+          : > concat.txt
+          for j in 1 2 3 4 5 6 7 8 91 92 10; do echo "file 'scenes/ayam-scene-$j/scene-$j.mp4'" >> concat.txt; done
+          cat concat.txt
+          ffmpeg -y -f concat -safe 0 -i concat.txt -c copy output/57_ayam_silent.mp4 || ffmpeg -y -f concat -safe 0 -i concat.txt -c:v libx264 -crf 18 -preset veryfast output/57_ayam_silent.mp4
+          ffprobe -v error -show_entries stream=width,height,r_frame_rate,nb_frames -show_entries format=duration,size -of default=noprint_wrappers=1 output/57_ayam_silent.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 57_ayam-scenes-silent-1080p
+          path: output/57_ayam_silent.mp4
+          retention-days: 30
