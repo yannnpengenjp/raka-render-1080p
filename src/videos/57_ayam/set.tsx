@@ -1000,8 +1000,8 @@ function props() {
 export const SetBefore: React.FC<P> = ({ f, st }) => {
   const { name, lf } = shotAt(f);
   const T = props();
-  const grillL: Record<string,string> = {s1:'gosong',s2:'mengilap',s3:'pucat',s4:'mengilap',s5:'gelap',s6:'gelap',s7:'gelap'};
-  const grillR: Record<string,string> = {s1:'keemasan',s2:'pucat',s3:'pucat',s4:'pucat',s5:'pucat',s6:'keemasan',s7:'keemasan'};
+  const grillL: Record<string,string> = {s1:'gosong',s2:'pucat',s3:'pucat',s4:'mengilap',s5:'gelap',s6:'gelap'};
+  const grillR: Record<string,string> = {s2:'pucat',s3:'pucat',s4:'pucat',s5:'pucat',s6:'keemasan'};
   return (
     <group>
       <Kampung f={f} sky={SKY[name]} name={name} />
@@ -1014,11 +1014,11 @@ export const SetBefore: React.FC<P> = ({ f, st }) => {
       {(name==='s7'||name==='s8'||name==='s9') && <>
         <Box p={[0,0.5,7.9]} s={[1.7,0.08,0.5]} c="#8a6238" noink />
         {[-0.75,0.75].map((x,i)=><Box key={'kaki'+i} p={[x,0.25,7.9]} s={[0.08,0.5,0.08]} c="#5f4028" noink />)}
-        <PlaneTex t={name==='s7'?T.plateDark:T.plateB} p={[-0.42,0.68,8.02]} w={0.62} h={0.47} />
-        <PlaneTex t={name==='s7'?T.plateGold:T.plateA} p={[0.42,0.68,8.02]} w={0.62} h={0.47} />
+        <PlaneTex t={name==='s8'?T.plateB:T.plateDark} p={[-0.42,0.68,8.02]} w={name==='s8'?0.46:0.62} h={name==='s8'?0.35:0.47} />
+        <PlaneTex t={name==='s8'?T.plateA:T.plateGold} p={[0.42,0.68,8.02]} w={name==='s8'?0.46:0.62} h={name==='s8'?0.35:0.47} />
       </>}
       {name==='s10' && <>
-        <PlaneTex t={T.basin} p={[-0.68,0.4,7.95]} w={0.85} h={0.63} />
+        <PlaneTex t={T.basin} p={[-0.5,0.38,7.95]} w={0.72} h={0.54} />
         <Box p={[0.68,0.5,7.9]} s={[0.95,0.08,0.5]} c="#8a6238" noink />
         <PlaneTex t={T.plateGold} p={[0.68,0.7,8.02]} w={0.66} h={0.5} />
       </>}

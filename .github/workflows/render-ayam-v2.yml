@@ -1,0 +1,67 @@
+name: Render Ayam 57 V2 Script Persis
+on:
+  workflow_dispatch:
+jobs:
+  scene:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {scene: 1, a: 0, b: 350}
+          - {scene: 2, a: 351, b: 834}
+          - {scene: 31, a: 835, b: 1258}
+          - {scene: 32, a: 1259, b: 1681}
+          - {scene: 4, a: 1682, b: 2101}
+          - {scene: 5, a: 2102, b: 2673}
+          - {scene: 6, a: 2674, b: 3117}
+          - {scene: 7, a: 3118, b: 3445}
+          - {scene: 8, a: 3446, b: 3649}
+          - {scene: 91, a: 3650, b: 4222}
+          - {scene: 92, a: 4223, b: 4795}
+          - {scene: 101, a: 4796, b: 5067}
+          - {scene: 102, a: 5068, b: 5338}
+    env:
+      VIDEO: 57_ayam
+      REMOTION_LOOK: lite
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - name: ffmpeg + Chrome libs
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64 libpango-1.0-0 libcairo2 libatspi2.0-0 || true
+      - run: npm ci --no-audit --no-fund && npx remotion browser ensure
+      - name: Render bagian ${{ matrix.scene }} frame ${{ matrix.a }}-${{ matrix.b }}
+        run: |
+          mkdir -p output tmp
+          BASE="npx remotion render src/index.ts Preview output/scene-${{ matrix.scene }}.mp4 --codec h264 --concurrency=2 --frames=${{ matrix.a }}-${{ matrix.b }} --muted --scale=2 --timeout=120000 --props='{\"exp\":\"premium2d\"}'"
+          TMPDIR="$PWD/tmp" timeout 7200 bash -c "$BASE --gl=angle" || TMPDIR="$PWD/tmp" timeout 7200 bash -c "$BASE"
+          ffprobe -v error -show_entries stream=width,height,nb_frames -of csv=p=0 output/scene-${{ matrix.scene }}.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ayamv2-scene-${{ matrix.scene }}
+          path: output/scene-${{ matrix.scene }}.mp4
+          retention-days: 7
+  assemble:
+    needs: scene
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {path: scenes}
+      - name: Gabung semua bagian silent 1080p
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          mkdir -p output
+          : > concat.txt
+          for j in 1 2 31 32 4 5 6 7 8 91 92 101 102; do echo "file 'scenes/ayamv2-scene-$j/scene-$j.mp4'" >> concat.txt; done
+          ffmpeg -y -f concat -safe 0 -i concat.txt -c copy output/57_ayam_silent.mp4 || ffmpeg -y -f concat -safe 0 -i concat.txt -c:v libx264 -crf 18 -preset veryfast output/57_ayam_silent.mp4
+          ffprobe -v error -show_entries stream=width,height,r_frame_rate,nb_frames -show_entries format=duration,size -of default=noprint_wrappers=1 output/57_ayam_silent.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 57_ayam-v2-silent-1080p
+          path: output/57_ayam_silent.mp4
+          retention-days: 30
