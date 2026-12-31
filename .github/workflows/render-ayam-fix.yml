@@ -1,0 +1,46 @@
+name: Render Ayam 57 Fix
+on:
+  workflow_dispatch:
+jobs:
+  scene:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {scene: 31, a: 829, b: 1213}
+          - {scene: 32, a: 1214, b: 1597}
+          - {scene: 51, a: 2014, b: 2298}
+          - {scene: 52, a: 2299, b: 2583}
+          - {scene: 61, a: 2584, b: 2803}
+          - {scene: 62, a: 2804, b: 3022}
+          - {scene: 81, a: 3346, b: 3445}
+          - {scene: 82, a: 3446, b: 3544}
+          - {scene: 91, a: 3545, b: 4114}
+          - {scene: 92, a: 4115, b: 4683}
+          - {scene: 101, a: 4684, b: 4954}
+          - {scene: 102, a: 4955, b: 5225}
+    env:
+      VIDEO: 57_ayam
+      REMOTION_LOOK: lite
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - name: ffmpeg + Chrome libs
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64 libpango-1.0-0 libcairo2 libatspi2.0-0 || true
+      - run: npm ci --no-audit --no-fund && npx remotion browser ensure
+      - name: Render adegan ${{ matrix.scene }} frame ${{ matrix.a }}-${{ matrix.b }}
+        run: |
+          mkdir -p output tmp
+          BASE="npx remotion render src/index.ts Preview output/scene-${{ matrix.scene }}.mp4 --codec h264 --concurrency=2 --frames=${{ matrix.a }}-${{ matrix.b }} --muted --scale=2 --timeout=120000 --props='{\"exp\":\"premium2d\"}'"
+          TMPDIR="$PWD/tmp" timeout 7200 bash -c "$BASE --gl=angle" || TMPDIR="$PWD/tmp" timeout 7200 bash -c "$BASE"
+          ffprobe -v error -show_entries stream=width,height,nb_frames -of csv=p=0 output/scene-${{ matrix.scene }}.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ayam-scene-${{ matrix.scene }}
+          path: output/scene-${{ matrix.scene }}.mp4
+          retention-days: 7

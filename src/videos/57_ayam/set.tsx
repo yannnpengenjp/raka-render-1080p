@@ -856,7 +856,7 @@ const Kampung: React.FC<{ f: number; sky: SkyKind; name: string }> = ({ f, sky, 
           c={i % 3 ? '#2f7a34' : '#3d9142'} o={0.3} />;
       })}
       {wadahTampil && <PlaneTex t={T.wadah} p={[-0.88, 0.32, 7.18]} w={1.0} h={0.64} />}
-      {(name === 's3' || name === 's5') && <PlaneTex t={T.termo} p={[-1.18, 0.7, 7.34]} w={0.2} h={0.54} rz={0.08} />}
+      {false && <PlaneTex t={T.termo} p={[-1.18, 0.7, 7.34]} w={0.2} h={0.54} rz={0.08} />}
       {ks && (name === 's6'
         ? <PlaneTex t={T.kulkas_baru} p={[0.72, 1.04, 6.92]} w={0.92} h={2.08} />
         : <PlaneTex t={T['kulkas_' + ks]} p={[0.78, 0.95, 6.95]} w={0.84} h={1.9} />)}
@@ -1018,9 +1018,9 @@ export const SetBefore: React.FC<P> = ({ f, st }) => {
         <PlaneTex t={name==='s7'?T.plateGold:T.plateA} p={[0.42,0.68,8.02]} w={0.62} h={0.47} />
       </>}
       {name==='s10' && <>
-        <PlaneTex t={T.basin} p={[-0.85,0.4,7.95]} w={0.95} h={0.63} />
-        <Box p={[0.85,0.5,7.9]} s={[0.95,0.08,0.5]} c="#8a6238" noink />
-        <PlaneTex t={T.plateGold} p={[0.85,0.7,8.02]} w={0.66} h={0.5} />
+        <PlaneTex t={T.basin} p={[-0.68,0.4,7.95]} w={0.85} h={0.63} />
+        <Box p={[0.68,0.5,7.9]} s={[0.95,0.08,0.5]} c="#8a6238" noink />
+        <PlaneTex t={T.plateGold} p={[0.68,0.7,8.02]} w={0.66} h={0.5} />
       </>}
       {name==='s9' && lf>330 && <Burst pos={[0.72,1.35,7.6]} lf={lf} at={340} s={0.5} />}
     </group>
