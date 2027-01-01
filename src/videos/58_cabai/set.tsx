@@ -1090,7 +1090,7 @@ export const SetBefore: React.FC<P> = ({ f, st }) => {
     <group>
       <Kampung f={f} sky={SKY[name]} name={name} />
       {pot[name] && <PlaneTex t={T[pot[name]]} p={[-0.78,0.62,7.9]} w={1.02} h={1.28} />}
-      {(name==='s8'||name==='s9') ? <PlaneTex t={T[wadah[name]]} p={[0.70,0.58,7.9]} w={0.94} h={1.18} /> : <PlaneTex t={T[wadah[name]]} p={[0.78,0.62,7.9]} w={1.02} h={1.28} />}
+      {name==='s10' ? <PlaneTex t={T[wadah[name]]} p={[0.88,0.5,7.9]} w={0.78} h={0.98} /> : (name==='s8'||name==='s9') ? <PlaneTex t={T[wadah[name]]} p={[0.70,0.58,7.9]} w={0.94} h={1.18} /> : <PlaneTex t={T[wadah[name]]} p={[0.78,0.62,7.9]} w={1.02} h={1.28} />}
       {(name==='s8'||name==='s9') && <PlaneTex t={T.keranjangCabai} p={[0.35,0.3,8.15]} w={0.62} h={0.49} />}
       {name==='s10' && <PlaneTex t={T.spare} p={[-0.55,0.42,8.05]} w={0.95} h={0.83} />}
     </group>
