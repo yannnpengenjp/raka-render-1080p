@@ -9,16 +9,16 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {scene: 1, a: 0, b: 388}
-          - {scene: 2, a: 389, b: 981}
-          - {scene: 3, a: 982, b: 1370}
-          - {scene: 4, a: 1371, b: 1779}
-          - {scene: 5, a: 1780, b: 2197}
-          - {scene: 6, a: 2198, b: 2670}
-          - {scene: 7, a: 2671, b: 3372}
-          - {scene: 8, a: 3373, b: 3848}
-          - {scene: 9, a: 3849, b: 4595}
-          - {scene: 10, a: 4596, b: 5196}
+          - {scene: 1, a: 0, b: 404}
+          - {scene: 2, a: 405, b: 1035}
+          - {scene: 3, a: 1036, b: 1420}
+          - {scene: 4, a: 1421, b: 1845}
+          - {scene: 5, a: 1846, b: 2274}
+          - {scene: 6, a: 2275, b: 2763}
+          - {scene: 7, a: 2764, b: 3478}
+          - {scene: 8, a: 3479, b: 3964}
+          - {scene: 9, a: 3965, b: 4732}
+          - {scene: 10, a: 4733, b: 5349}
     env:
       VIDEO: 58_cabai
       REMOTION_LOOK: lite

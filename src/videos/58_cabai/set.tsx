@@ -987,16 +987,35 @@ function plantTex(kind:string){return tex(640,800,(g)=>{
  const big=kind.startsWith('pot'), stage=kind.split('_')[1];
  const cx=320, topY=big?470:500, botY=big?740:720, topW=big?230:190, botW=big?170:150;
  // tanaman bertahap
- const hgt:Record<string,number>={kosong:0,bibit:230,segar:340,kuning:300,stres:280,kecil:300,panen:450};
+ const hgt:Record<string,number>={kosong:0,bibit:230,segar:340,kuning:300,stres:280,kecil:300,panen:395};
  const h=hgt[stage]||0;
- if(h>0){ g.strokeStyle='#2e6b2e';g.lineWidth=14;g.lineCap='round';
-  g.beginPath();g.moveTo(cx,topY);g.quadraticCurveTo(cx-14,topY-h*0.55,cx,topY-h);g.stroke();
-  const sick=['kuning','stres','kecil'].includes(stage);
-  const leafCols=sick?['#c8b84a','#a8a03e','#8a9440']:['#2f8a3a','#43a84c','#5cb85a'];
-  const n=stage==='panen'?16:stage==='bibit'?6:11;
-  for(let i=0;i<n;i++){const u=i/(n-1||1),y=topY-30-u*(h-50),side=i%2?1:-1,len=(stage==='panen'?120:88)*(0.55+0.6*Math.sin(u*Math.PI));
-   g.fillStyle=leafCols[i%3];g.beginPath();g.ellipse(cx+side*len*0.55,y,len*0.55,20,side*-0.45,0,7);g.fill();
-   g.strokeStyle='rgba(20,60,25,0.55)';g.lineWidth=4;g.stroke();}
+ if(h>0){ const sick=['kuning','stres','kecil'].includes(stage);
+  const leafCols=sick?['#b8a83e','#c8b84a','#8a9440','#d8c85e']:['#1f6b2e','#2f8a3a','#43a84c','#5cb85a','#74c96a'];
+  const rnd=(s:number)=>{const v=Math.sin(s*127.1+kind.length*311.7)*43758.5453;return v-Math.floor(v);};
+  // batang bercabang menyebar (bukan satu tiang daun berderet)
+  const branches=stage==='bibit'?3:5;
+  const tips:[number,number][]=[];
+  g.lineCap='round';
+  for(let b=0;b<branches;b++){const spread=(b/(branches-1)-0.5)*2, bh=h*(0.62+0.38*(1-Math.abs(spread)))*(0.9+rnd(b+3)*0.18);
+   const tx=cx+spread*(stage==='panen'?105:78)*(0.8+rnd(b+7)*0.4), ty=topY-bh;
+   g.strokeStyle=sick?'#6b6b2e':'#2e6b2e';g.lineWidth=stage==='bibit'?8:11-Math.abs(spread)*3;
+   g.beginPath();g.moveTo(cx+(rnd(b+11)-0.5)*16,topY+4);
+   g.quadraticCurveTo(cx+spread*36,topY-bh*0.55,tx,ty);g.stroke();tips.push([tx,ty]);}
+  // daun runcing bervariasi: posisi acak deterministik di sepanjang cabang, sudut & ukuran beda-beda
+  const n=stage==='panen'?54:stage==='bibit'?14:38;
+  const leaf=(x:number,y:number,len:number,ang:number,col:string)=>{
+   g.save();g.translate(x,y);g.rotate(ang);g.fillStyle=col;
+   g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(len*0.45,-len*0.44,len,0);
+   g.quadraticCurveTo(len*0.45,len*0.40,0,0);g.fill();
+   g.strokeStyle='rgba(18,52,22,0.6)';g.lineWidth=3;g.stroke();
+   g.strokeStyle='rgba(230,255,220,0.35)';g.lineWidth=2.5;
+   g.beginPath();g.moveTo(4,0);g.quadraticCurveTo(len*0.5,-len*0.05,len-5,0);g.stroke();g.restore();};
+  for(let i=0;i<n;i++){const b=i%branches,[tx,ty]=tips[b],u=0.25+rnd(i+21)*0.75;
+   const x=cx+(tx-cx)*u+(rnd(i+31)-0.5)*30, y=topY+(ty-topY)*u+(rnd(i+41)-0.5)*34;
+   const droop=sick?0.55:0, side=x<cx?-1:1;
+   const ang=(side<0?Math.PI:0)+side*(-0.55+rnd(i+51)*0.85)+droop*side;
+   const len=(stage==='panen'?118:stage==='bibit'?70:94)*(0.65+rnd(i+61)*0.7)*(1.15-u*0.35);
+   leaf(x,y,len,ang,leafCols[Math.floor(rnd(i+71)*leafCols.length)]);}
   if(stage==='panen'){for(let i=0;i<9;i++){const x=cx+[-110,-60,0,60,110,-85,85,-30,35][i],y=topY-120-(i%4)*62;
    g.fillStyle='#d92b1e';g.beginPath();g.ellipse(x,y,17,44,(i%3-1)*0.35,0,7);g.fill();
    g.strokeStyle='#7a140c';g.lineWidth=4;g.stroke();
@@ -1071,7 +1090,7 @@ export const SetBefore: React.FC<P> = ({ f, st }) => {
     <group>
       <Kampung f={f} sky={SKY[name]} name={name} />
       {pot[name] && <PlaneTex t={T[pot[name]]} p={[-0.78,0.62,7.9]} w={1.02} h={1.28} />}
-      <PlaneTex t={T[wadah[name]]} p={[0.78,0.62,7.9]} w={1.02} h={1.28} />
+      {(name==='s8'||name==='s9') ? <PlaneTex t={T[wadah[name]]} p={[0.70,0.58,7.9]} w={0.94} h={1.18} /> : <PlaneTex t={T[wadah[name]]} p={[0.78,0.62,7.9]} w={1.02} h={1.28} />}
       {name==='s8' && <PlaneTex t={T.keranjangCabai} p={[0.35,0.3,8.15]} w={0.62} h={0.49} />}
       {name==='s10' && <PlaneTex t={T.spare} p={[-0.55,0.42,8.05]} w={0.95} h={0.83} />}
     </group>
