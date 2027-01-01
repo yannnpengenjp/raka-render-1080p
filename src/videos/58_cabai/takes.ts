@@ -14,6 +14,6 @@ export const TAKES: Take[] = [
  {name:'s6',keys:[K(75.849,['pakrtgaram', 'raka'],'MCU',4,1,37,{track:6,push:1.24,sy:-0.04,sx:0})] },
  {name:'s7',keys:[K(92.147,['pakrtgaram', 'raka'],'MCU',-4,1,37,{track:6,push:1.24,sy:-0.04,sx:0})] },
  {name:'s8',keys:[K(115.962,['pakrtgaram', 'raka', 'wadah'],'MS',4,1,37,{track:6,push:1.04,sy:-0.04,sx:0.08})] },
- {name:'s9',keys:[K(132.183,['pakrtgaram', 'raka', 'wadah'],'MS',-4,1,37,{track:6,push:1.04,sy:-0.04,sx:0.08})] },
+ {name:'s9',keys:[K(132.183,['pakrtgaram', 'raka', 'wadah'],'MS',4,1,37,{track:6,push:1.04,sy:-0.04,sx:0.08})] },
  {name:'s10',keys:[K(157.752,['pakrtgaram', 'raka'],'MCU',4,1,37,{track:6,push:1.24,sy:-0.04,sx:0})] },
 ];

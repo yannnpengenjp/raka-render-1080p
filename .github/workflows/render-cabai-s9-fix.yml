@@ -1,0 +1,22 @@
+name: Render Cabai Scene9 Fix
+on: {workflow_dispatch: {}}
+jobs:
+  scene9:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env: {VIDEO: 58_cabai, REMOTION_LOOK: lite}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64 libpango-1.0-0 libcairo2 libatspi2.0-0 || true
+      - run: npm ci --no-audit --no-fund && npx remotion browser ensure
+      - run: |
+          mkdir -p output tmp
+          BASE="npx remotion render src/index.ts Preview output/scene-9.mp4 --codec h264 --concurrency=2 --frames=3965-4732 --muted --scale=2 --timeout=120000 --props='{\"exp\":\"premium2d\"}'"
+          TMPDIR="$PWD/tmp" timeout 5400 bash -c "$BASE --gl=angle" || TMPDIR="$PWD/tmp" timeout 5400 bash -c "$BASE"
+          ffprobe -v error -show_entries stream=width,height,nb_frames -of csv=p=0 output/scene-9.mp4
+      - uses: actions/upload-artifact@v4
+        with: {name: cabai-scene-9-fix, path: output/scene-9.mp4, retention-days: 7}
