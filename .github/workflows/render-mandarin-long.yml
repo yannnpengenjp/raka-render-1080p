@@ -1,5 +1,6 @@
 name: Render Mandarin Long Tes
-on: {workflow_dispatch: {}}
+"on":
+  workflow_dispatch:
 jobs:
   chunk:
     runs-on: ubuntu-latest
