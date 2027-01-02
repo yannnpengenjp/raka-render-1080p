@@ -26,4 +26,7 @@ jobs:
           TMPDIR="$PWD/tmp" timeout 4800 bash -c "$BASE --gl=angle" || TMPDIR="$PWD/tmp" timeout 4800 bash -c "$BASE"
           ffprobe -v error -show_entries stream=width,height,nb_frames -of csv=p=0 output/part-${{ matrix.part }}.mp4
       - uses: actions/upload-artifact@v4
-        with: {name: mandarin-part-${{ matrix.part }}, path: output/part-${{ matrix.part }}.mp4, retention-days: 7}
+        with:
+          name: mandarin-part-${{ matrix.part }}
+          path: output/part-${{ matrix.part }}.mp4
+          retention-days: 7
