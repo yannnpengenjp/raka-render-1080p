@@ -1,0 +1,12 @@
+import { V3 } from '../../engine/core/clock';
+export const WORDS: [string, number, number][] = [["Zǎo", 0.4, 0.728], ["shang", 0.728, 1.219], ["hǎo,", 1.219, 1.629], ["Raka!", 1.629, 2.12], ["Nǐ", 2.6, 2.96], ["chī", 2.96, 3.44], ["fàn", 3.44, 3.92], ["le", 3.92, 4.28], ["ma?", 4.28, 4.76], ["Lho,", 5.4, 5.794], ["kok", 5.794, 6.109], ["semua", 6.109, 6.582], ["bahasa", 6.582, 7.133], ["Mandarin?!", 7.133, 8.0]];
+export const CAPS: [number, number][] = [];
+export const WORDS_REAL: [string, number, number][] = WORDS;
+export const SHOT_START: Record<string, number> = {"s1":0};
+export const SHOT_REAL: Record<string, number> = {"s1":0};
+export const OLD_TOTAL = 300;
+export const END_REAL = 10;
+export const VOICE_END = 10;
+export const WARP: [number, number][] = [[0,0],[10,10]];
+export const warp = (t: number) => t;
+export const NARRATION: { shot: string; text: string }[] = [{"shot":"s1","text":"VO: Mandarin tes long"}];

@@ -14,6 +14,6 @@ Config.overrideWebpackConfig((c) => {
   const full = process.env.REMOTION_LOOK === 'full';
   const chibi = process.env.REMOTION_LOOK === 'chibi';   // tes rig chibi 20 Des 2026 (chars_chibi)
   const swap = full ? 'chars_full' : chibi ? 'chars_chibi' : null;
-  const plugins = swap ? [...(c.plugins ?? []), new webpack.NormalModuleReplacementPlugin(/(^|\/)chars\/(rig|charparts|faceLight)$/, (r: any) => { r.request = r.request.replace(/chars\/(rig|charparts|faceLight)$/, swap + '/$1'); })] : c.plugins;
+  const plugins = [new webpack.DefinePlugin({'process.env.VIDEO': JSON.stringify(v)}), ...(swap ? [...(c.plugins ?? []), new webpack.NormalModuleReplacementPlugin(/(^|\/)chars\/(rig|charparts|faceLight)$/, (r: any) => { r.request = r.request.replace(/chars\/(rig|charparts|faceLight)$/, swap + '/$1'); })] : (c.plugins ?? []))];
   return {...c, plugins, resolve: {...c.resolve, alias: {...(c.resolve?.alias ?? {}), '@story': path.resolve(process.cwd(), 'src/videos', v)}}};
 });

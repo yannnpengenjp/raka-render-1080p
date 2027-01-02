@@ -2,6 +2,6 @@
 import {Composition} from 'remotion';
 import {Video, TOTAL} from './engine/render/Video';
 export const Root = () => (<>
-  <Composition id="Video" component={Video} durationInFrames={TOTAL} fps={30} width={1080} height={1920} />
-  <Composition id="Preview" component={Video} durationInFrames={TOTAL} fps={30} width={540} height={960} />
+  <Composition id="Video" component={Video} durationInFrames={TOTAL} fps={30} width={process.env.VIDEO==='59_mandarin'?1920:1080} height={process.env.VIDEO==='59_mandarin'?1080:1920} />
+  <Composition id="Preview" component={Video} durationInFrames={TOTAL} fps={30} width={process.env.VIDEO==='59_mandarin'?960:540} height={process.env.VIDEO==='59_mandarin'?540:960} />
 </>);
